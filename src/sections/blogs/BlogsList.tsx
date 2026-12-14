@@ -103,7 +103,7 @@ export default function BlogsList() {
   }, []);
 
   return (
-    <section className="w-full bg-[#FAF8F5] py-24 md:py-40 px-6 lg:px-12">
+    <section className="w-full bg-[#FAF8F5] py-24 md:py-40 lg:py-24 xl:py-28 2xl:py-40 px-6 lg:px-12">
       <div className="container mx-auto max-w-7xl">
         <motion.div
           variants={containerVariants}
@@ -140,7 +140,7 @@ export default function BlogsList() {
                       {blog.date}
                     </span>
                   </div>
-                  <h3 className="font-helvetica font-bold text-2xl md:text-3xl leading-[1.1] text-[#111] mb-6 lg:group-hover:text-[#CD1D1D] transition-colors duration-300">
+                  <h3 className="font-helvetica font-bold text-2xl md:text-3xl lg:text-[1.35rem] xl:text-2xl 2xl:text-3xl leading-[1.15] 2xl:leading-[1.1] text-[#111] mb-6 lg:mb-4 2xl:mb-6 lg:group-hover:text-[#CD1D1D] transition-colors duration-300">
                     {blog.title}
                   </h3>
                   

@@ -156,9 +156,9 @@ export default function ProgrammesListingPage() {
         EXPLORE
       </div>
 
-      <section className="pt-24 md:pt-32 relative z-20">
+      <section className="pt-24 md:pt-32 lg:pt-16 xl:pt-20 2xl:pt-32 relative z-20">
         {/* Back to Home Button */}
-        <div className="px-6 md:px-16 mb-6">
+        <div className="px-6 md:px-16 lg:px-8 2xl:px-16 mb-6 lg:mb-4 2xl:mb-6">
           <Link 
             href="/" 
             className="group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-none bg-[#111] lg:hover:bg-[#CD1D1D] text-white transition-all shadow-sm border border-[#111] font-helvetica font-bold text-xs sm:text-sm tracking-wider uppercase"
@@ -174,7 +174,7 @@ export default function ProgrammesListingPage() {
         <div className="relative w-full overflow-hidden flex border-b-[3px] border-[#111] pb-2 md:pb-4 mb-2 perspective-1000">
           <div ref={marqueeRef} className="flex whitespace-nowrap min-w-fit origin-left">
              {[...Array(6)].map((_, i) => (
-               <h1 key={i} className="font-helvetica font-bold text-[16vw] leading-[0.8] tracking-normal px-12 md:px-16 text-[#111]">
+               <h1 key={i} className="font-helvetica font-bold text-[16vw] lg:text-[10.5vw] xl:text-[11vw] 2xl:text-[16vw] leading-[0.8] tracking-normal px-12 md:px-16 text-[#111]">
                  Our Programmes
                </h1>
              ))}
@@ -183,21 +183,21 @@ export default function ProgrammesListingPage() {
         
         {/* Sub Header Toolbar */}
         <div className="w-full px-4 md:px-8 py-3 md:py-4 flex flex-col md:flex-row items-start md:items-center justify-between border-b-[2px] border-[#111]/10 gap-4 md:gap-0">
-          <div className="font-helvetica font-bold text-lg md:text-xl min-w-[80px]">
+          <div className="font-helvetica font-bold text-lg md:text-xl lg:text-base xl:text-lg 2xl:text-xl min-w-[80px]">
             ({programs.length})
           </div>
-          <div className="font-helvetica font-bold text-lg md:text-xl text-left md:text-center flex-1">
+          <div className="font-helvetica font-bold text-lg md:text-xl lg:text-base xl:text-lg 2xl:text-xl text-left md:text-center flex-1">
             Transformational Programs for Ambitious Leaders
           </div>
           <div className="w-full md:w-auto flex justify-start md:justify-end">
-            <button className="bg-[#CD1D1D] text-white font-helvetica font-black text-2xl uppercase tracking-tight px-6 py-2 rounded-full lg:hover:bg-black transition-colors shadow-lg">
+            <button className="bg-[#CD1D1D] text-white font-helvetica font-black text-2xl lg:text-base xl:text-lg 2xl:text-2xl uppercase tracking-tight px-6 py-2 rounded-full lg:hover:bg-black transition-colors shadow-lg">
               VIEW ROADMAP
             </button>
           </div>
         </div>
         
         {/* Grid of Cards */}
-        <div className="program-grid w-full px-4 md:px-8 mt-12 md:mt-24 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-y-16">
+        <div className="program-grid w-full px-4 md:px-8 mt-12 md:mt-24 lg:mt-14 xl:mt-16 2xl:mt-24 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-y-16 lg:gap-y-10 xl:gap-y-12 2xl:gap-y-16">
            {programs.map((company, i) => {
              const defaultImg1 = programImages[(i * 2) % programImages.length];
              const defaultImg2 = programImages[(i * 2 + 1) % programImages.length];
@@ -221,18 +221,18 @@ export default function ProgrammesListingPage() {
                   </div>
 
                   {/* Main Card */}
-                  <div className="relative z-10 bg-[#FAF8F5] border-[2px] border-[#e4e0d5] rounded-[2rem] p-8 md:p-10 flex flex-col justify-between transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] lg:group-hover:-translate-y-12 lg:group-hover:-rotate-2 lg:group-hover:scale-[1.03] lg:group-hover:shadow-[0_40px_80px_rgba(0,0,0,0.15)] lg:group-hover:border-[#111] h-full min-h-[380px] md:min-h-[420px] w-full transform-gpu origin-bottom">
+                  <div className="relative z-10 bg-[#FAF8F5] border-[2px] border-[#e4e0d5] rounded-[2rem] p-8 md:p-10 lg:p-7 xl:p-8 2xl:p-10 flex flex-col justify-between transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] lg:group-hover:-translate-y-12 lg:group-hover:-rotate-2 lg:group-hover:scale-[1.03] lg:group-hover:shadow-[0_40px_80px_rgba(0,0,0,0.15)] lg:group-hover:border-[#111] h-full min-h-[380px] md:min-h-[420px] lg:min-h-[320px] xl:min-h-[350px] 2xl:min-h-[420px] w-full transform-gpu origin-bottom">
                     <div>
-                      <div className="mb-10 text-[#111]">
+                      <div className="mb-10 lg:mb-6 xl:mb-7 2xl:mb-10 text-[#111]">
                         <AbstractIcon index={i} />
                       </div>
-                      <h2 className="font-helvetica font-bold text-3xl md:text-4xl leading-[0.9] tracking-normal mb-6 text-[#111]">
+                      <h2 className="font-helvetica font-bold text-3xl md:text-4xl lg:text-2xl xl:text-[1.7rem] 2xl:text-4xl leading-[0.95] 2xl:leading-[0.9] tracking-normal mb-6 lg:mb-4 2xl:mb-6 text-[#111]">
                           {company.name}
                       </h2>
                     </div>
                     
                     <div>
-                      <p className="font-helvetica font-medium text-zinc-600 text-sm md:text-base leading-relaxed line-clamp-4">
+                      <p className="font-helvetica font-medium text-zinc-600 text-sm md:text-base lg:text-[13.5px] xl:text-[14.5px] 2xl:text-base leading-relaxed line-clamp-4">
                         {company.description}
                       </p>
                     </div>

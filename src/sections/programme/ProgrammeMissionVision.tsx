@@ -111,11 +111,11 @@ export default function ProgrammeMissionVision({ company }: { company: CompanyDa
             )}
 
             {/* Buttons */}
-            <div className="flex flex-row items-center gap-3 w-full">
-              <button className="bg-[#111] lg:hover:bg-[#CD1D1D] text-white font-helvetica font-medium uppercase tracking-wider text-[10px] md:text-xs px-5 py-3 md:px-6 md:py-3.5 rounded-full transition-colors duration-300 whitespace-nowrap">
+            <div className="flex flex-wrap lg:flex-nowrap items-center gap-3 w-full">
+              <button className="bg-[#111] lg:hover:bg-[#CD1D1D] text-white font-helvetica font-medium uppercase tracking-wider text-[10px] md:text-xs lg:text-[11px] 2xl:text-xs px-5 py-3 md:px-6 md:py-3.5 lg:px-4 lg:py-3 2xl:px-6 2xl:py-3.5 rounded-full transition-colors duration-300 whitespace-nowrap">
                 Join The {company.name} Program
               </button>
-              <button className="bg-transparent lg:hover:bg-zinc-100 text-[#111] border border-black/20 font-helvetica font-medium uppercase tracking-wider text-[10px] md:text-xs px-5 py-3 md:px-6 md:py-3.5 rounded-full transition-colors duration-300 flex items-center gap-2 whitespace-nowrap">
+              <button className="bg-transparent lg:hover:bg-zinc-100 text-[#111] border border-black/20 font-helvetica font-medium uppercase tracking-wider text-[10px] md:text-xs lg:text-[11px] 2xl:text-xs px-5 py-3 md:px-6 md:py-3.5 lg:px-4 lg:py-3 2xl:px-6 2xl:py-3.5 rounded-full transition-colors duration-300 flex items-center gap-2 whitespace-nowrap">
                 Brochure
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />

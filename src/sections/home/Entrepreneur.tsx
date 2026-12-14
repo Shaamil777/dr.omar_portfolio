@@ -225,19 +225,19 @@ export default function Entrepreneur() {
       </div>
 
       {/* Header Container */}
-      <div className="px-6 md:px-12 lg:px-24 w-full flex-shrink-0 relative z-10">
+      <div className="px-6 md:px-12 lg:px-14 xl:px-16 2xl:px-24 w-full flex-shrink-0 relative z-10">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-2 md:mb-3 lg:mb-2">
-          <h2 className="text-3xl md:text-4xl lg:text-[2.5rem] xl:text-5xl font-bold uppercase leading-[0.9] tracking-normal max-w-[1000px]" style={{fontFamily: "var(--font-helvetica, sans-serif)"}}>
+          <h2 className="text-3xl md:text-4xl lg:text-[clamp(26px,2.3vw,38px)] 2xl:text-5xl font-bold uppercase leading-[0.95] 2xl:leading-[0.9] tracking-normal max-w-[1000px]" style={{fontFamily: "var(--font-helvetica, sans-serif)"}}>
             BUILDING VENTURES THAT CONNECT, PERFORM, AND MOVE PEOPLE
           </h2>
-          <span className="text-xl md:text-2xl lg:text-2xl xl:text-3xl font-bold uppercase tracking-wide mt-4 md:mt-0 md:pl-8 whitespace-nowrap" style={{fontFamily: "var(--font-helvetica, sans-serif)"}}>
+          <span className="text-xl md:text-2xl lg:text-lg xl:text-xl 2xl:text-3xl font-bold uppercase tracking-wide mt-4 md:mt-0 md:pl-8 whitespace-nowrap" style={{fontFamily: "var(--font-helvetica, sans-serif)"}}>
             THE WORK
           </span>
         </div>
         
         <div className="w-full h-[2px] bg-white/30 mb-2 md:mb-3 lg:mb-2"></div>
         
-        <div className="flex justify-between items-center text-xs md:text-sm lg:text-base font-bold mb-4 md:mb-8 lg:mb-4 tracking-tight">
+        <div className="flex justify-between items-center text-xs md:text-sm lg:text-xs xl:text-sm 2xl:text-base font-bold mb-4 md:mb-8 lg:mb-3 xl:mb-4 2xl:mb-4 tracking-tight">
           <span>What we&apos;ve built</span>
           <span className="text-right font-courier tracking-widest whitespace-nowrap min-w-fit">
             {activeIndex.toString().padStart(2, '0')} / {companies.length.toString().padStart(2, '0')}
@@ -246,15 +246,15 @@ export default function Entrepreneur() {
       </div>
 
       {/* GSAP Track Container */}
-      <div className="pl-6 md:pl-12 lg:pl-24 pb-4 md:pb-6 lg:pb-4 flex-1 flex items-center min-h-0 relative z-10">
-        <div ref={trackRef} className="flex gap-4 md:gap-12 w-[max-content] items-start">
+      <div className="pl-6 md:pl-12 lg:pl-14 xl:pl-16 2xl:pl-24 pb-4 md:pb-6 lg:pb-4 flex-1 flex items-center min-h-0 relative z-10">
+        <div ref={trackRef} className="flex gap-4 md:gap-12 lg:gap-10 2xl:gap-12 w-[max-content] items-start">
           {companies.map((company) => (
             <div 
               key={company.id} 
-              className="entrepreneur-card w-[85vw] md:w-[75vw] lg:w-[45vw] xl:w-[50vw] flex flex-col shrink-0 group cursor-none"
+              className="entrepreneur-card w-[85vw] md:w-[75vw] lg:w-[46vw] xl:w-[46vw] 2xl:w-[50vw] flex flex-col shrink-0 group cursor-none"
             >
               <div className="card-inner flex flex-col w-full origin-bottom transform-gpu">
-                <div className="relative w-full aspect-[4/3] md:aspect-[16/10] lg:aspect-[16/9] max-h-[42vh] md:max-h-[48vh] lg:max-h-[44vh] xl:max-h-[48vh] rounded-2xl md:rounded-[2rem] overflow-hidden mb-3 md:mb-4 lg:mb-3 xl:mb-6 bg-zinc-800 shadow-[0_10px_30px_rgba(0,0,0,0.2)] md:shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
+                <div className="relative w-full aspect-[4/3] md:aspect-[16/10] lg:aspect-[16/9] max-h-[42vh] md:max-h-[48vh] lg:max-h-[38vh] xl:max-h-[42vh] 2xl:max-h-[48vh] rounded-none overflow-hidden mb-3 md:mb-4 lg:mb-3 xl:mb-4 2xl:mb-6 bg-zinc-800 shadow-[0_10px_30px_rgba(0,0,0,0.2)] md:shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
                   <div className="parallax-wrapper absolute top-0 left-[-5%] w-[110%] h-full">
                     <Image 
                       src={company.image} 
@@ -267,21 +267,21 @@ export default function Entrepreneur() {
                   </div>
                 </div>
                 
-                <div className="card-content flex flex-col-reverse lg:flex-row gap-3 md:gap-6 lg:gap-4 xl:gap-8 justify-between items-start lg:items-center mt-1">
+                <div className="card-content flex flex-col-reverse lg:flex-row gap-3 md:gap-6 lg:gap-4 xl:gap-6 2xl:gap-8 justify-between items-start lg:items-center mt-1">
                   {/* Left Side: Title & Description */}
-                  <div className="flex flex-col gap-1 md:gap-3 lg:gap-2 xl:gap-4 lg:w-[65%]">
-                    <h3 className="text-2xl md:text-3xl lg:text-[1.75rem] xl:text-4xl font-bold uppercase tracking-wide leading-[0.9]" style={{fontFamily: "var(--font-helvetica, sans-serif)"}}>
+                  <div className="flex flex-col gap-1 md:gap-3 lg:gap-1.5 xl:gap-2 2xl:gap-4 lg:w-[68%] 2xl:w-[65%]">
+                    <h3 className="text-2xl md:text-3xl lg:text-[clamp(20px,1.75vw,30px)] 2xl:text-4xl font-bold uppercase tracking-wide leading-[0.95] 2xl:leading-[0.9]" style={{fontFamily: "var(--font-helvetica, sans-serif)"}}>
                       {company.name}
                     </h3>
-                    <p className="text-white/70 text-xs md:text-base lg:text-lg font-medium leading-relaxed max-w-2xl line-clamp-3 md:line-clamp-none">
+                    <p className="text-white/70 text-xs md:text-base lg:text-[clamp(13px,0.95vw,16px)] 2xl:text-lg font-medium leading-relaxed max-w-2xl line-clamp-3 md:line-clamp-none">
                       {company.description}
                     </p>
                   </div>
                   
                   {/* Right Side: Larger Logo */}
-                  <div className="w-full lg:w-[35%] flex justify-start lg:justify-end">
+                  <div className="w-full lg:w-[32%] 2xl:w-[35%] flex justify-start lg:justify-end">
                     {company.logo && (
-                      <div className="relative h-12 w-36 md:h-20 md:w-56 lg:h-24 lg:w-64 drop-shadow-[0_4px_16px_rgba(0,0,0,0.3)]">
+                      <div className="relative h-12 w-36 md:h-20 md:w-56 lg:h-16 lg:w-40 xl:h-20 xl:w-48 2xl:h-24 2xl:w-64 drop-shadow-[0_4px_16px_rgba(0,0,0,0.3)]">
                         <Image 
                           src={company.logo} 
                           alt={`${company.name} logo`} 

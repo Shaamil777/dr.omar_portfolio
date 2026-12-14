@@ -42,13 +42,13 @@ export default function BlogsCta() {
   return (
     <section
       onMouseMove={handleMouseMove}
-      className="relative w-full bg-[#111] flex flex-col items-center justify-center overflow-hidden py-32 md:py-48 group cursor-default"
+      className="relative w-full bg-[#111] flex flex-col items-center justify-center overflow-hidden py-32 md:py-48 lg:py-28 xl:py-32 2xl:py-48 group cursor-default"
     >
       <div ref={textWrapperRef} className="relative z-0 px-4 md:px-0 flex flex-col items-center justify-center h-full w-full">
         
         {/* Base Dim Text */}
         <h2
-          className="relative z-0 text-[18vw] sm:text-[14vw] md:text-[10vw] leading-[0.85] font-black uppercase text-center tracking-tight pointer-events-none select-none transition-opacity duration-300 bg-[length:12px_12px] md:bg-[length:24px_24px]"
+          className="relative z-0 text-[18vw] sm:text-[14vw] md:text-[10vw] lg:text-[8.5vw] 2xl:text-[10vw] leading-[0.85] font-black uppercase text-center tracking-tight pointer-events-none select-none transition-opacity duration-300 bg-[length:12px_12px] md:bg-[length:24px_24px]"
           style={{
             WebkitTextFillColor: "transparent",
             WebkitBackgroundClip: "text",
@@ -63,7 +63,7 @@ export default function BlogsCta() {
 
         {/* Spotlight Bright Text */}
         <h2
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full z-10 text-[18vw] sm:text-[14vw] md:text-[10vw] leading-[0.85] font-black uppercase text-center tracking-tight pointer-events-none select-none opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center bg-[length:12px_12px] md:bg-[length:24px_24px]"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full z-10 text-[18vw] sm:text-[14vw] md:text-[10vw] lg:text-[8.5vw] 2xl:text-[10vw] leading-[0.85] font-black uppercase text-center tracking-tight pointer-events-none select-none opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center bg-[length:12px_12px] md:bg-[length:24px_24px]"
           style={{
             WebkitTextFillColor: "transparent",
             WebkitBackgroundClip: "text",
@@ -78,9 +78,9 @@ export default function BlogsCta() {
           AN UPDATE.
         </h2>
         
-        <div className="relative z-20 mt-12 md:mt-20">
+        <div className="relative z-20 mt-12 md:mt-20 lg:mt-12 2xl:mt-20">
           <Link href="/contact">
-            <button className="bg-white text-[#111] font-helvetica font-black text-xl md:text-2xl uppercase tracking-tight px-10 py-4 rounded-full lg:hover:bg-[#CD1D1D] lg:hover:text-white transition-all duration-300 shadow-xl lg:hover:shadow-[#CD1D1D]/20 lg:hover:scale-105 active:scale-95">
+            <button className="bg-white text-[#111] font-helvetica font-black text-xl md:text-2xl lg:text-lg xl:text-xl 2xl:text-2xl uppercase tracking-tight px-10 py-4 lg:px-8 lg:py-3.5 2xl:px-10 2xl:py-4 rounded-full lg:hover:bg-[#CD1D1D] lg:hover:text-white transition-all duration-300 shadow-xl lg:hover:shadow-[#CD1D1D]/20 lg:hover:scale-105 active:scale-95">
               SUBSCRIBE NOW
             </button>
           </Link>

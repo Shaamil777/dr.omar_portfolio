@@ -72,18 +72,18 @@ export default function ProgrammeFeatures({ company }: { company: CompanyData })
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-[#FAF8F5] text-[#111] py-24 md:py-32 lg:py-40 relative z-10"
+      className="w-full bg-[#FAF8F5] text-[#111] py-24 md:py-32 lg:py-24 xl:py-28 2xl:py-40 relative z-10"
     >
       <div className="container mx-auto px-6 lg:px-12 max-w-[100rem]">
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-12 xl:gap-16 2xl:gap-24 items-start">
           
           {/* Left Column: Sticky Header & Media Player */}
-          <div className="lg:col-span-5 lg:sticky lg:top-32 flex flex-col editorial-anim z-20">
-            <span className="font-courier text-xs md:text-sm uppercase tracking-[0.3em] text-[#CD1D1D] font-bold mb-6 block"> 
+          <div className="lg:col-span-5 lg:sticky lg:top-24 2xl:top-32 flex flex-col editorial-anim z-20">
+            <span className="font-courier text-xs md:text-sm uppercase tracking-[0.3em] text-[#CD1D1D] font-bold mb-6 lg:mb-4 2xl:mb-6 block"> 
               {company.ecosystemTagline || "WHAT YOU GET"} 
             </span>
-            <h2 className="font-helvetica text-5xl md:text-6xl lg:text-[80px] font-bold tracking-tighter leading-[0.9] text-[#111] uppercase mb-12">
+            <h2 className="font-helvetica text-5xl md:text-6xl lg:text-[clamp(36px,3.4vw,60px)] 2xl:text-[80px] font-bold tracking-tighter leading-[0.94] 2xl:leading-[0.9] text-[#111] uppercase mb-12 lg:mb-8 2xl:mb-12">
               {company.ecosystemTitle || "The Ecosystem"}
             </h2>
             
@@ -107,26 +107,26 @@ export default function ProgrammeFeatures({ company }: { company: CompanyData })
           </div>
 
           {/* Right Column: Editorial Typography List */}
-          <div className="lg:col-span-7 flex flex-col pt-4 lg:pt-32 z-10">
+          <div className="lg:col-span-7 flex flex-col pt-4 lg:pt-16 xl:pt-20 2xl:pt-32 z-10">
             {features.map((feature, idx) => (
               <div 
                 key={idx} 
-                className="editorial-anim group relative border-t border-black/10 py-10 md:py-14 flex flex-col cursor-crosshair hover:bg-white transition-colors duration-500 px-4 md:px-8 -mx-4 md:-mx-8 first:border-t-0 lg:first:border-t"
+                className="editorial-anim group relative border-t border-black/10 py-10 md:py-14 lg:py-8 xl:py-10 2xl:py-14 flex flex-col cursor-crosshair hover:bg-white transition-colors duration-500 px-4 md:px-8 -mx-4 md:-mx-8 first:border-t-0 lg:first:border-t"
               >
                 <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-4 md:gap-8 relative z-10">
-                  <div className="flex items-baseline gap-6 md:gap-10">
-                    <span className="font-courier text-lg md:text-xl text-zinc-300 font-bold tracking-widest group-hover:text-[#CD1D1D] transition-colors duration-500">
+                  <div className="flex items-baseline gap-6 md:gap-10 lg:gap-6 2xl:gap-10">
+                    <span className="font-courier text-lg md:text-xl lg:text-base 2xl:text-xl text-zinc-300 font-bold tracking-widest group-hover:text-[#CD1D1D] transition-colors duration-500">
                       {(idx + 1).toString().padStart(2, '0')}
                     </span>
-                    <h3 className="font-helvetica text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-[#111] group-hover:text-[#CD1D1D] transition-colors duration-500">
+                    <h3 className="font-helvetica text-4xl md:text-5xl lg:text-[clamp(26px,2.2vw,42px)] 2xl:text-6xl font-bold tracking-tighter text-[#111] group-hover:text-[#CD1D1D] transition-colors duration-500">
                       {feature.title}
                     </h3>
                   </div>
                 </div>
                 
                 {/* Expandable Content Area on Hover */}
-                <div className="mt-6 md:mt-8 pl-0 md:pl-[4.5rem] lg:pl-[5.5rem] grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                  <p className="font-helvetica text-base md:text-lg text-zinc-500 font-light leading-relaxed max-w-sm group-hover:text-[#111] transition-colors duration-500">
+                <div className="mt-6 md:mt-8 lg:mt-4 2xl:mt-8 pl-0 md:pl-[4.5rem] lg:pl-[3.5rem] 2xl:pl-[5.5rem] grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                  <p className="font-helvetica text-base md:text-lg lg:text-sm xl:text-[15px] 2xl:text-lg text-zinc-500 font-light leading-relaxed max-w-sm group-hover:text-[#111] transition-colors duration-500">
                     {feature.description}
                   </p>
                   <div className="relative w-full aspect-[16/9] rounded-sm overflow-hidden opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-700 origin-left hidden md:block">

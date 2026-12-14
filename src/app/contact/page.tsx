@@ -18,9 +18,9 @@ export default function ContactPage() {
       
       <ContactHero />
       
-      <section className="py-20 bg-[#FAF8F5]">
-        <div className="container mx-auto px-6 lg:px-24 max-w-[100rem]">
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-20">
+      <section className="py-20 lg:py-14 2xl:py-20 bg-[#FAF8F5]">
+        <div className="container mx-auto px-6 lg:px-14 xl:px-16 2xl:px-24 max-w-[100rem]">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-14 2xl:gap-20">
             <div className="lg:col-span-2 order-2 lg:order-1">
               <ContactInfo />
             </div>

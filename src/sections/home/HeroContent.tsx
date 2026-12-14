@@ -78,22 +78,22 @@ const HeroContent = forwardRef<HTMLDivElement>((props, ref) => {
         </div>
 
         {/* BOTTOM ROW (Huge Text) */}
-        <div className="w-full pl-4 sm:pl-6 md:pl-10 pb-8 sm:pb-12 md:pb-16 z-20 overflow-hidden">
+        <div className="w-full pl-4 sm:pl-6 md:pl-10 lg:pl-8 xl:pl-10 2xl:pl-10 pb-8 sm:pb-12 md:pb-16 lg:pb-8 xl:pb-10 2xl:pb-16 z-20 overflow-hidden">
            {/* Top margin line above the text */}
-           <div className="border-t border-white/20 pt-4 sm:pt-6 md:pt-8 w-full max-w-[95%]">
+           <div className="border-t border-white/20 pt-4 sm:pt-6 md:pt-8 lg:pt-4 xl:pt-5 2xl:pt-8 w-full max-w-[95%]">
              <div 
-               className="flex flex-col text-left font-helvetica font-bold text-[28px] leading-[1] xs:text-[8vw] sm:text-[38px] md:text-[50px] lg:text-[60px] xl:text-[68px] uppercase sm:leading-[0.95] md:leading-[1.1] lg:leading-[1.1] tracking-tight hero-text-content w-full max-w-none"
+               className="flex flex-col text-left font-helvetica font-bold text-[28px] leading-[1] xs:text-[8vw] sm:text-[38px] md:text-[50px] lg:text-[clamp(32px,3.2vw,48px)] 2xl:text-[clamp(50px,3.45vw,68px)] uppercase sm:leading-[0.95] md:leading-[1.1] lg:leading-[1.08] 2xl:leading-[1.1] tracking-tight hero-text-content w-full max-w-none"
                style={{ wordSpacing: '0.15em' }}
              >
-               <div className="flex flex-wrap items-center gap-x-4 md:gap-x-6">
+               <div className="flex flex-wrap items-center gap-x-4 md:gap-x-6 lg:gap-x-3 xl:gap-x-4 2xl:gap-x-6">
                  <span className="hero-word inline-block">YOU ARE EXECUTING</span>
                  <RedactedText text="CRITICAL" className="hero-word inline-block" />
                  <RedactedText text="MULTI-MILLION" className="hero-word inline-block" />
                </div>
                
-               <div className="mt-1 md:mt-3 whitespace-nowrap hero-word inline-block">DOLLAR SCALING DECISIONS</div>
+               <div className="mt-1 md:mt-3 lg:mt-1.5 xl:mt-2 2xl:mt-3 whitespace-nowrap hero-word inline-block">DOLLAR SCALING DECISIONS</div>
                
-               <div className="flex flex-wrap items-center gap-x-4 md:gap-x-6 mt-1 md:mt-3">
+               <div className="flex flex-wrap items-center gap-x-4 md:gap-x-6 lg:gap-x-3 xl:gap-x-4 2xl:gap-x-6 mt-1 md:mt-3 lg:mt-1.5 xl:mt-2 2xl:mt-3">
                  <span className="hero-word inline-block">ON</span>
                  <RedactedText text="DANGEROUSLY" className="hero-word inline-block" />
                  <RedactedText text="ISOLATED" className="hero-word inline-block" />

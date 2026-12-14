@@ -43,7 +43,7 @@ export default function BlogsHero() {
   }, []);
 
   return (
-    <section ref={containerRef} className="relative w-full min-h-[90vh] md:min-h-[100vh] flex flex-col justify-center bg-[#FAF8F5] overflow-hidden pt-32 pb-10 md:pb-20">
+    <section ref={containerRef} className="relative w-full min-h-[90vh] md:min-h-[100vh] lg:min-h-0 2xl:min-h-[100vh] flex flex-col justify-center bg-[#FAF8F5] overflow-hidden pt-32 lg:pt-24 xl:pt-28 2xl:pt-32 pb-10 md:pb-20 lg:pb-14 2xl:pb-20">
       
       {/* Background Decor */}
       <div className="absolute top-0 right-0 w-[40vw] h-[40vw] bg-[#CD1D1D]/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3 z-0 pointer-events-none" />
@@ -51,7 +51,7 @@ export default function BlogsHero() {
       <div className="hero-content-wrapper relative z-10 container mx-auto px-6 lg:px-12 flex flex-col">
         
         {/* Top Tagline */}
-        <div className="flex items-center gap-4 mb-8 md:mb-12 hero-text perspective-1000 origin-bottom">
+        <div className="flex items-center gap-4 mb-8 md:mb-12 lg:mb-6 2xl:mb-12 hero-text perspective-1000 origin-bottom">
           <div className="w-12 h-[2px] bg-[#CD1D1D]" />
           <span className="font-courier text-xs md:text-sm uppercase tracking-[0.3em] text-[#CD1D1D] font-bold">
             INSIGHTS & PERSPECTIVES
@@ -59,25 +59,25 @@ export default function BlogsHero() {
         </div>
 
         {/* Main Title Layout */}
-        <div ref={textRef} className="flex flex-col mb-12">
-          <h1 className="hero-text perspective-1000 origin-bottom font-helvetica text-6xl sm:text-7xl md:text-8xl lg:text-[10rem] font-bold tracking-tighter leading-[0.85] text-[#111] uppercase mb-2 md:mb-4">
+        <div ref={textRef} className="flex flex-col mb-12 lg:mb-8 2xl:mb-12">
+          <h1 className="hero-text perspective-1000 origin-bottom font-helvetica text-6xl sm:text-7xl md:text-8xl lg:text-[clamp(64px,6vw,108px)] 2xl:text-[10rem] font-bold tracking-tighter leading-[0.88] 2xl:leading-[0.85] text-[#111] uppercase mb-2 md:mb-4">
             The Latest
           </h1>
-          <div className="flex flex-col lg:flex-row items-start lg:items-center gap-6 lg:gap-10">
-            <h1 className="hero-text perspective-1000 origin-bottom font-helvetica text-6xl sm:text-7xl md:text-8xl lg:text-[10rem] font-bold tracking-tighter leading-[0.85] text-[#111] uppercase">
+          <div className="flex flex-col lg:flex-row items-start lg:items-center gap-6 lg:gap-8 2xl:gap-10">
+            <h1 className="hero-text perspective-1000 origin-bottom font-helvetica text-6xl sm:text-7xl md:text-8xl lg:text-[clamp(64px,6vw,108px)] 2xl:text-[10rem] font-bold tracking-tighter leading-[0.88] 2xl:leading-[0.85] text-[#111] uppercase shrink-0">
               Thoughts.
             </h1>
-            <p className="hero-text perspective-1000 origin-bottom font-helvetica text-sm md:text-base lg:text-lg text-[#111]/70 font-medium tracking-wide max-w-sm lg:mt-4">
+            <p className="hero-text perspective-1000 origin-bottom font-helvetica text-sm md:text-base lg:text-[15px] xl:text-base 2xl:text-lg text-[#111]/70 font-medium tracking-wide max-w-sm lg:mt-2 2xl:mt-4">
               Deep dives into leadership, enterprise protection, and purpose-driven organizations by Dr. Omar.
             </p>
           </div>
         </div>
 
         {/* Divider */}
-        <div ref={lineRef} className="w-full h-[2px] bg-[#111]/10 origin-left mb-10 md:mb-16" />
+        <div ref={lineRef} className="w-full h-[2px] bg-[#111]/10 origin-left mb-10 md:mb-16 lg:mb-8 2xl:mb-16" />
 
         {/* Featured / Accent Image */}
-        <div className="hero-image relative w-full h-[25vh] md:h-[40vh] rounded-[2rem] overflow-hidden group cursor-pointer shadow-2xl">
+        <div className="hero-image relative w-full h-[25vh] md:h-[40vh] lg:h-[36vh] 2xl:h-[40vh] rounded-[2rem] overflow-hidden group cursor-pointer shadow-2xl">
           <Image 
             src="https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=2000"
             alt="Blogs Featured"

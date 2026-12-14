@@ -79,7 +79,7 @@ export default function ProgrammeAbout({ company }: { company: CompanyData }) {
         <div className="absolute inset-0 bg-black/80 z-10" />
       </div>
 
-      <div className="container mx-auto px-6 lg:px-24 max-w-[100rem] relative z-20">
+      <div className="container mx-auto px-6 lg:px-14 xl:px-16 2xl:px-24 max-w-[100rem] relative z-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 relative">
           
           {/* Decorative red line acting as a divider/accent */}
@@ -91,7 +91,7 @@ export default function ProgrammeAbout({ company }: { company: CompanyData }) {
           {/* Left Column (3 cols) — Sticky Label */}
           <div className="lg:col-span-3">
             <div className="sticky top-32" ref={titleRef}>
-              <h2 className="text-sm md:text-base font-bold tracking-[0.3em] text-zinc-400 uppercase">
+              <h2 className="text-sm md:text-base lg:text-sm 2xl:text-base font-bold tracking-[0.3em] text-zinc-400 uppercase">
                 {company.aboutTitle || `About ${company.name}`}
               </h2>
             </div>
@@ -102,7 +102,7 @@ export default function ProgrammeAbout({ company }: { company: CompanyData }) {
             <div className="border-l-[3px] border-[#CD1D1D] pl-5 md:pl-8 flex flex-col gap-6 md:gap-8">
               <p 
                 ref={p1Ref}
-                className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-helvetica font-bold text-white leading-[1.3] tracking-tight"
+                className="text-xl sm:text-2xl md:text-3xl lg:text-[1.65rem] xl:text-[1.85rem] 2xl:text-4xl font-helvetica font-bold text-white leading-[1.32] 2xl:leading-[1.3] tracking-tight"
               >
                 {p1Text}
               </p>
@@ -110,7 +110,7 @@ export default function ProgrammeAbout({ company }: { company: CompanyData }) {
               {p2Text && (
                 <p 
                   ref={p2Ref}
-                  className="text-base sm:text-lg md:text-xl font-helvetica font-normal text-zinc-300 leading-relaxed max-w-4xl"
+                  className="text-base sm:text-lg md:text-xl lg:text-base xl:text-[17px] 2xl:text-xl font-helvetica font-normal text-zinc-300 leading-relaxed max-w-4xl"
                 >
                   {p2Text}
                 </p>

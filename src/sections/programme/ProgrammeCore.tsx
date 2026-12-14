@@ -59,24 +59,23 @@ export default function ProgrammeCore({ company }: { company: CompanyData }) {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-[#FAF8F5] text-[#111] py-32 md:py-48 relative z-10 overflow-hidden border-t-2 border-[#111]"
+      className="w-full bg-[#FAF8F5] text-[#111] py-32 md:py-48 lg:py-28 xl:py-32 2xl:py-48 relative z-10 overflow-hidden border-t-2 border-[#111]"
     >
       <div className="container mx-auto px-6 flex flex-col items-center justify-center text-center relative z-20">
         
-        <span className="text-sm md:text-base font-bold tracking-[0.3em] text-zinc-400 uppercase mb-8 block"> {closingTag} </span>
+        <span className="text-sm md:text-base font-bold tracking-[0.3em] text-zinc-400 uppercase mb-8 lg:mb-5 2xl:mb-8 block"> {closingTag} </span>
         
         {/* Massive Clipped Typography */}
         <h2 
           ref={textRef}
-          className="font-helvetica font-bold tracking-tighter leading-[0.88] text-[#111] mb-12 select-none"
-          style={{ fontSize: "clamp(2.5rem, 9vw, 9.5rem)" }}
+          className="font-helvetica font-bold tracking-tighter leading-[0.9] 2xl:leading-[0.88] text-[#111] mb-12 lg:mb-8 2xl:mb-12 select-none text-[clamp(2.5rem,9vw,9.5rem)] lg:text-[clamp(56px,5.2vw,96px)] 2xl:text-[clamp(2.5rem,9vw,9.5rem)]"
         >
           {headingLines.map((line, i) => (
             <span key={i} className="block">{line}</span>
           ))}
         </h2>
         
-        <p className="font-helvetica text-lg md:text-xl text-zinc-600 max-w-2xl mb-16 leading-relaxed">
+        <p className="font-helvetica text-lg md:text-xl lg:text-base xl:text-lg 2xl:text-xl text-zinc-600 max-w-2xl mb-16 lg:mb-10 2xl:mb-16 leading-relaxed">
           {closingDesc}
         </p>
 

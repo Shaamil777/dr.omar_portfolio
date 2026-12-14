@@ -49,18 +49,18 @@ export default function About() {
   const personParallax = useTransform(rowProgress, [0, 1], ["10%", "-10%"]);
 
   return (
-    <section id="about" ref={containerRef} className="bg-[#FAF8F5] text-zinc-950 py-16 md:py-32 px-6 md:px-12 lg:px-24 min-h-screen flex flex-col justify-center overflow-hidden">
+    <section id="about" ref={containerRef} className="bg-[#FAF8F5] text-zinc-950 py-16 md:py-32 lg:py-20 xl:py-24 2xl:py-32 px-6 md:px-12 lg:px-14 xl:px-16 2xl:px-24 min-h-screen flex flex-col justify-center overflow-hidden">
       <div className="max-w-[100rem] mx-auto w-full">
-        <h2 className="text-sm md:text-base font-bold tracking-[0.3em] text-zinc-400 mb-16 uppercase">
+        <h2 className="text-sm md:text-base lg:text-xs xl:text-sm 2xl:text-base font-bold tracking-[0.3em] text-zinc-400 mb-16 lg:mb-8 xl:mb-10 2xl:mb-16 uppercase">
           About Dr. Omar
         </h2>
 
-        <div className="mb-8 md:mb-16 border-b border-black/10 pb-8">
+        <div className="mb-8 md:mb-16 lg:mb-10 xl:mb-12 2xl:mb-16 border-b border-black/10 pb-8 lg:pb-6 xl:pb-7 2xl:pb-8">
           {textLines.map((line, index) => (
             <div key={index} className={`overflow-hidden ${line.indent}`}>
               <motion.h3
                 style={{ y: line.y, opacity: line.opacity }}
-                className="font-helvetica text-[7vw] sm:text-[6.5vw] md:text-[6vw] lg:text-[5vw] xl:text-[80px] 2xl:text-[90px] font-bold uppercase tracking-normal leading-[0.9] text-[#111] whitespace-nowrap"
+                className="font-helvetica text-[7vw] sm:text-[6.5vw] md:text-[6vw] lg:text-[clamp(36px,3.8vw,64px)] 2xl:text-[90px] font-bold uppercase tracking-normal leading-[0.95] 2xl:leading-[0.9] text-[#111] whitespace-nowrap"
               >
                 {line.text}
               </motion.h3>
@@ -68,7 +68,7 @@ export default function About() {
           ))}
         </div>
 
-        <div ref={rowRef} className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center mt-6">
+        <div ref={rowRef} className="flex flex-col lg:flex-row gap-12 lg:gap-10 xl:gap-12 2xl:gap-16 items-center mt-6 lg:mt-4 2xl:mt-6">
           {/* Content with staggered reveal animations */}
           <div className="w-full lg:w-1/2 flex flex-col gap-6 z-10 relative">
             {/* Anchor Heading & Micro Decoration */}
@@ -89,7 +89,7 @@ export default function About() {
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.5, ease: "easeOut", delay: 0.1 }}
-                className="text-base sm:text-lg md:text-xl font-helvetica font-normal text-zinc-600 leading-relaxed"
+                className="text-base sm:text-lg md:text-xl lg:text-[clamp(14px,1.05vw,16.5px)] 2xl:text-xl font-helvetica font-normal text-zinc-600 leading-relaxed"
               >
                 For over 20 years, Dr. Abdussalam Omar has helped entrepreneurs, executives, and organizations unlock their full potential through leadership coaching, human transformation, branding, and strategic business development.
               </motion.p>
@@ -98,7 +98,8 @@ export default function About() {
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.5, ease: "easeOut", delay: 0.2 }}
-                className="text-lg sm:text-xl md:text-2xl font-helvetica font-medium italic text-[#111] leading-snug mt-2 md:mt-4"
+                style={{ fontFamily: '"Times New Roman", Times, Georgia, serif' }}
+                className="text-lg sm:text-xl md:text-2xl lg:text-[clamp(17px,1.35vw,21px)] 2xl:text-2xl font-normal italic text-[#111] leading-snug mt-2 md:mt-4 lg:mt-2 2xl:mt-4"
               >
                 "His philosophy is simple: transform people first, and lasting success will follow."
               </motion.p>
@@ -143,12 +144,12 @@ export default function About() {
           </div>
 
           {/* Image Area with Parallax and Reveal */}
-          <div className="w-full lg:w-1/2 relative flex justify-center items-end min-h-[350px] sm:min-h-[500px] lg:min-h-[950px] mt-8 lg:-mt-96">
+          <div className="w-full lg:w-1/2 relative flex justify-center items-end min-h-[350px] sm:min-h-[500px] lg:min-h-[500px] xl:min-h-[560px] 2xl:min-h-[950px] mt-8 lg:-mt-20 xl:-mt-28 2xl:-mt-96">
             
             {/* Person Container (Portrait fades up) */}
             <motion.div 
               style={{ y: personParallax }}
-              className="relative z-10 flex flex-col items-center w-[95%] sm:w-[80%] lg:w-[75%] translate-y-4 lg:translate-y-12 mb-0 sm:mb-4 lg:mb-10"
+              className="relative z-10 flex flex-col items-center w-[95%] sm:w-[80%] lg:w-[70%] xl:w-[72%] 2xl:w-[75%] translate-y-4 lg:translate-y-4 2xl:translate-y-12 mb-0 sm:mb-4 lg:mb-4 2xl:mb-10"
             >
               <img 
                 src="/images/home/dr_line2.png" 

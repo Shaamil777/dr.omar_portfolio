@@ -120,7 +120,7 @@ export default function ProgrammeStory({ company }: { company: CompanyData }) {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-[#FAF8F5] text-[#111] py-24 md:py-32 lg:py-40 relative z-20 overflow-hidden"
+      className="w-full bg-[#FAF8F5] text-[#111] py-24 md:py-32 lg:py-24 xl:py-28 2xl:py-40 relative z-20 overflow-hidden"
     >
       {/* Subtle Dot Grid Background */}
       <div 
@@ -138,15 +138,15 @@ export default function ProgrammeStory({ company }: { company: CompanyData }) {
       <div className="container mx-auto px-6 lg:px-12 2xl:px-24 max-w-[100rem] relative z-10">
         
         {/* Section Header */}
-        <div ref={headerRef} className="mb-20 md:mb-28 lg:mb-32">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-end">
+        <div ref={headerRef} className="mb-20 md:mb-28 lg:mb-20 2xl:mb-32">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 2xl:gap-16 items-end">
             <div className="lg:col-span-8">
-              <h2 className="font-helvetica text-4xl sm:text-5xl md:text-6xl lg:text-[76px] font-bold tracking-tighter leading-[0.95] text-[#111] uppercase">
+              <h2 className="font-helvetica text-4xl sm:text-5xl md:text-6xl lg:text-[clamp(36px,3.6vw,60px)] 2xl:text-[76px] font-bold tracking-tighter leading-[0.96] 2xl:leading-[0.95] text-[#111] uppercase">
                 {heading}
               </h2>
             </div>
             <div className="lg:col-span-4">
-              <p className="font-helvetica text-base md:text-lg text-zinc-600 font-light leading-relaxed">
+              <p className="font-helvetica text-base md:text-lg lg:text-[15px] xl:text-base 2xl:text-lg text-zinc-600 font-light leading-relaxed">
                 {description}
               </p>
             </div>
@@ -154,7 +154,7 @@ export default function ProgrammeStory({ company }: { company: CompanyData }) {
         </div>
 
         {/* Alternating Story Chapters */}
-        <div className="flex flex-col gap-24 md:gap-36 lg:gap-40 relative">
+        <div className="flex flex-col gap-24 md:gap-36 lg:gap-24 xl:gap-28 2xl:gap-40 relative">
           
           {chapters.map((chapter, idx) => {
             const isEven = idx % 2 === 0;

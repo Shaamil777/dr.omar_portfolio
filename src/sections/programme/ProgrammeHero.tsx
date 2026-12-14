@@ -127,8 +127,9 @@ export default function ProgrammeHero({ company }: { company: CompanyData }) {
 
   useEffect(() => {
     const updateGridSnap = () => {
-      // Aim for right ~55% of screen, but snap EXACTLY to the 80px grid
-      const targetLeft = window.innerWidth * 0.45;
+      // Aim for right ~55% of screen on desktop, ~50% on MacBook so title never overlaps image
+      const ratio = window.innerWidth >= 1024 && window.innerWidth < 1536 ? 0.5 : 0.45;
+      const targetLeft = window.innerWidth * ratio;
       setLeftPos(Math.floor(targetLeft / 80) * 80);
     };
 
@@ -217,22 +218,22 @@ export default function ProgrammeHero({ company }: { company: CompanyData }) {
       className="h-screen w-full bg-transparent text-[#111] relative flex items-center"
     >
       {/* Accent: Vertical red line on the left edge */}
-      <div className="absolute left-6 lg:left-24 top-0 bottom-0 w-[2px] bg-[#CD1D1D]/20 z-0" />
+      <div className="absolute left-6 lg:left-14 xl:left-16 2xl:left-24 top-0 bottom-0 w-[2px] bg-[#CD1D1D]/20 z-0" />
 
       {/* Accent: Horizontal red line across center */}
       <div className="absolute left-0 right-0 top-1/2 h-[1px] bg-[#CD1D1D]/10 z-0" />
 
       {/* Main Content */}
-      <div className="container mx-auto px-6 lg:px-24 max-w-[100rem] relative z-20 w-full">
+      <div className="container mx-auto px-6 lg:px-14 xl:px-16 2xl:px-24 max-w-[100rem] relative z-20 w-full lg:pb-12 2xl:pb-0">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
 
           {/* Left Column — 7 cols */}
-          <div className="lg:col-span-7 flex flex-col">
+          <div className="lg:col-span-6 2xl:col-span-7 flex flex-col">
 
             {/* Tag */}
             <div
               ref={tagRef}
-              className="flex items-center gap-3 mb-6 lg:mb-10 font-courier text-xs md:text-sm text-zinc-400 tracking-[0.25em] uppercase font-bold opacity-0"
+              className="flex items-center gap-3 mb-6 lg:mb-5 xl:mb-6 2xl:mb-10 font-courier text-xs md:text-sm lg:text-xs 2xl:text-sm text-zinc-400 tracking-[0.25em] uppercase font-bold opacity-0"
             >
               <div className="w-2 h-2 bg-[#CD1D1D] rounded-full" />
               <span>{data.tagline}</span>
@@ -240,12 +241,12 @@ export default function ProgrammeHero({ company }: { company: CompanyData }) {
             </div>
 
             {/* Title */}
-            <h1 className="font-helvetica font-bold tracking-tight leading-[0.85] mb-0 perspective-[800px]">
+            <h1 className="font-helvetica font-bold tracking-tight leading-[0.88] 2xl:leading-[0.85] mb-0 perspective-[800px]">
               {data.fullName.map((word, i) => (
                 <span
                   key={i}
                   ref={(el) => { titleLineRefs.current[i] = el; }}
-                  className="block text-[14vw] sm:text-[11vw] md:text-[9vw] lg:text-[6.5vw] xl:text-[5.8vw] text-[#111] opacity-0 will-change-transform"
+                  className="block text-[14vw] sm:text-[11vw] md:text-[9vw] lg:text-[4.4vw] 2xl:text-[5.8vw] text-[#111] opacity-0 will-change-transform"
                   style={{ transformOrigin: "left center" }}
                 >
                   {word.includes("®") ? (
@@ -266,20 +267,20 @@ export default function ProgrammeHero({ company }: { company: CompanyData }) {
             {/* Red Accent Line */}
             <div
               ref={lineRef}
-              className="w-16 h-[3px] bg-[#CD1D1D] mt-6 lg:mt-8 mb-5 lg:mb-6 origin-left"
+              className="w-16 h-[3px] bg-[#CD1D1D] mt-6 lg:mt-5 xl:mt-6 2xl:mt-8 mb-5 lg:mb-4 2xl:mb-6 origin-left"
               style={{ transform: "scaleX(0)" }}
             />
 
             {/* Description */}
             <p
               ref={descRef}
-              className="font-helvetica font-medium text-zinc-500 text-sm md:text-base lg:text-lg leading-relaxed max-w-xl opacity-0"
+              className="font-helvetica font-medium text-zinc-500 text-sm md:text-base lg:text-[15px] xl:text-base 2xl:text-lg leading-relaxed max-w-xl opacity-0"
             >
               {data.shortDescription}
             </p>
 
             {/* Chips */}
-            <div ref={chipsRef} className="flex flex-wrap gap-3 mt-6 lg:mt-10 max-w-lg">
+            <div ref={chipsRef} className="flex flex-wrap gap-3 mt-6 lg:mt-5 xl:mt-6 2xl:mt-10 max-w-lg">
               {data.chips.map((chip) => (
                 <span
                   key={chip}

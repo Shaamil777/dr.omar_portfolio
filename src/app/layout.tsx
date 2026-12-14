@@ -26,12 +26,12 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth bg-zinc-950 text-white">
       <body className={`${poppins.className} ${poppins.variable} antialiased min-h-screen flex flex-col`}>
-        <CustomCursor />
         <ScrollRestoration />
         <SmoothScrollProvider>
           <div className="flex-1">{children}</div>
           <Footer />
         </SmoothScrollProvider>
+        <CustomCursor />
       </body>
     </html>
   );

@@ -74,31 +74,31 @@ export default function AboutStats() {
 
       <div className="container mx-auto px-6 lg:px-12 max-w-[100rem] relative z-10">
         
-        <div className="mb-8 md:mb-12 flex flex-col items-center text-center">
+        <div className="mb-8 md:mb-12 lg:mb-10 2xl:mb-12 flex flex-col items-center text-center">
           <span className="font-courier text-xs md:text-sm uppercase tracking-[0.3em] text-[#CD1D1D] font-bold mb-3 block"> IMPACT AT A GLANCE </span>
-          <h2 className="font-helvetica text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[0.9] text-white">
+          <h2 className="font-helvetica text-4xl md:text-5xl lg:text-[2.75rem] xl:text-5xl 2xl:text-6xl font-bold tracking-tight leading-[0.95] 2xl:leading-[0.9] text-white">
             Scale <span>by the</span> Numbers
           </h2>
-          <p className="font-helvetica text-white/60 text-base md:text-lg max-w-2xl mt-4">
+          <p className="font-helvetica text-white/60 text-base md:text-lg lg:text-sm xl:text-base 2xl:text-lg max-w-2xl mt-4">
             Every coaching engagement reflects Dr. Omar&apos;s belief that sustainable success begins with transforming people before transforming businesses.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 sm:gap-x-8 gap-y-6 md:gap-y-10 lg:gap-y-12 mb-8 md:mb-12">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 sm:gap-x-8 gap-y-6 md:gap-y-10 lg:gap-y-8 xl:gap-y-10 2xl:gap-y-12 mb-8 md:mb-12">
           {stats.map((stat, index) => (
             <div key={index} className="stat-card flex flex-col items-center text-center">
               <div className="flex items-baseline justify-center mb-1">
                 <span 
-                  className="stat-value font-helvetica text-3xl sm:text-4xl md:text-5xl lg:text-[5.5rem] font-black leading-none text-white tracking-tighter"
+                  className="stat-value font-helvetica text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] xl:text-[4.25rem] 2xl:text-[5.5rem] font-black leading-none text-white tracking-tighter"
                   data-target={stat.value}
                 >
                   {stat.value.toLocaleString()}
                 </span>
-                <span className="font-helvetica text-2xl sm:text-3xl md:text-4xl lg:text-[3.5rem] font-black text-[#CD1D1D] ml-1">
+                <span className="font-helvetica text-2xl sm:text-3xl md:text-4xl lg:text-[2.25rem] xl:text-[2.75rem] 2xl:text-[3.5rem] font-black text-[#CD1D1D] ml-1">
                   {stat.suffix}
                 </span>
               </div>
-              <p className="font-courier font-bold text-xs sm:text-sm md:text-base uppercase tracking-widest text-white/60 max-w-[140px] sm:max-w-[160px] md:max-w-xs">
+              <p className="font-courier font-bold text-xs sm:text-sm md:text-base lg:text-xs xl:text-sm 2xl:text-base uppercase tracking-widest text-white/60 max-w-[140px] sm:max-w-[160px] md:max-w-xs">
                 {stat.label}
               </p>
             </div>
@@ -106,15 +106,15 @@ export default function AboutStats() {
         </div>
 
         {/* Featured 7th Stat Card */}
-        <div className="stat-card p-5 sm:p-6 md:p-8 rounded-[24px] sm:rounded-[32px] bg-white/[0.03] border border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 md:gap-6 max-w-5xl mx-auto backdrop-blur-sm">
+        <div className="stat-card p-5 sm:p-6 md:p-8 lg:p-6 xl:p-7 2xl:p-8 rounded-[24px] sm:rounded-[32px] bg-white/[0.03] border border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 md:gap-6 max-w-5xl mx-auto backdrop-blur-sm">
           <div className="flex items-baseline justify-center shrink-0">
             <span 
-              className="stat-value font-helvetica text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black leading-none text-white tracking-tighter"
+              className="stat-value font-helvetica text-4xl sm:text-5xl md:text-7xl lg:text-[3.75rem] xl:text-[4.5rem] 2xl:text-8xl font-black leading-none text-white tracking-tighter"
               data-target="1500"
             >
               1,500
             </span>
-            <span className="font-helvetica text-3xl sm:text-4xl md:text-6xl font-black text-[#CD1D1D] ml-1">
+            <span className="font-helvetica text-3xl sm:text-4xl md:text-6xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-black text-[#CD1D1D] ml-1">
               +
             </span>
           </div>

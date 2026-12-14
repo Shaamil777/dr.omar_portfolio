@@ -26,7 +26,7 @@ export default async function BlogPostPage({
   const paragraphs = blog.content ? blog.content.split("\n\n") : [];
 
   return (
-    <article className="min-h-screen bg-[#FAF8F5] text-[#111] pt-32 pb-40 px-6 lg:px-12 relative">
+    <article className="min-h-screen bg-[#FAF8F5] text-[#111] pt-32 lg:pt-24 xl:pt-28 2xl:pt-32 pb-40 lg:pb-28 2xl:pb-40 px-6 lg:px-12 relative">
       {/* Back button */}
       <div className="fixed top-6 left-6 sm:top-8 sm:left-10 z-[100]">
         <Link
@@ -57,13 +57,13 @@ export default async function BlogPostPage({
         </div>
 
         {/* Title */}
-        <h1 className="font-helvetica font-black text-3xl sm:text-5xl lg:text-6xl text-[#111] tracking-tight leading-[1.05] mb-8">
+        <h1 className="font-helvetica font-black text-3xl sm:text-5xl lg:text-[2.65rem] xl:text-5xl 2xl:text-6xl text-[#111] tracking-tight leading-[1.08] 2xl:leading-[1.05] mb-8 lg:mb-6 2xl:mb-8">
           {blog.title}
         </h1>
 
         {/* Excerpt / Lead */}
         {blog.excerpt && (
-          <p className="font-helvetica text-lg sm:text-2xl text-zinc-600 font-medium leading-relaxed mb-10 border-l-4 border-[#CD1D1D] pl-6 italic">
+          <p className="font-helvetica text-lg sm:text-2xl lg:text-xl 2xl:text-2xl text-zinc-600 font-medium leading-relaxed mb-10 lg:mb-8 2xl:mb-10 border-l-4 border-[#CD1D1D] pl-6 italic">
             {blog.excerpt}
           </p>
         )}

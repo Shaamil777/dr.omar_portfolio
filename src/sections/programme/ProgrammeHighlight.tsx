@@ -300,8 +300,8 @@ export default function ProgrammeHighlight({ company }: { company: CompanyData }
         </div>
 
         {/* Top Header Fixed overlay */}
-        <div className="absolute top-8 sm:top-10 md:top-16 left-0 w-full px-5 sm:px-8 lg:px-24 max-w-[100rem] mx-auto z-20 flex justify-center md:justify-between items-center pointer-events-none">
-            <span className="font-courier text-xs sm:text-sm uppercase tracking-[0.25em] md:tracking-[0.3em] text-[#CD1D1D] font-bold block text-center md:text-left drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]"> 
+        <div className="absolute top-8 sm:top-10 md:top-16 lg:top-10 2xl:top-16 left-0 right-0 w-full px-5 sm:px-8 lg:px-16 2xl:px-24 max-w-[100rem] mx-auto z-20 flex justify-center md:justify-between items-center pointer-events-none">
+            <span className="font-courier text-xs sm:text-sm uppercase tracking-[0.25em] md:tracking-[0.3em] text-[#CD1D1D] font-bold block text-center md:text-left lg:ml-44 2xl:ml-0 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]"> 
               {company.pillarsTagline || "THE CORE FRAMEWORK"} 
             </span>
             <span className="font-helvetica text-xs md:text-sm text-zinc-300 font-bold hidden md:block uppercase tracking-widest drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
@@ -326,24 +326,24 @@ export default function ProgrammeHighlight({ company }: { company: CompanyData }
               </div>
 
               {/* Progress Counter */}
-              <div className="font-courier text-[#CD1D1D] font-bold text-sm sm:text-base mb-3 sm:mb-4 md:mb-6 tracking-[0.2em] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+              <div className="font-courier text-[#CD1D1D] font-bold text-sm sm:text-base mb-3 sm:mb-4 md:mb-6 lg:mb-4 2xl:mb-6 tracking-[0.2em] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
                 0{index + 1} / 0{pillars.length}
               </div>
 
               {/* Massive Title */}
-              <h3 className="font-helvetica text-3xl sm:text-4xl md:text-5xl lg:text-[4.5rem] font-bold tracking-tight text-white mb-3 sm:mb-5 md:mb-8 leading-[1.08] sm:leading-[1.05] md:leading-[0.95] max-w-sm sm:max-w-xl md:max-w-4xl drop-shadow-[0_4px_20px_rgba(0,0,0,0.95)]">
+              <h3 className="font-helvetica text-3xl sm:text-4xl md:text-5xl lg:text-[3rem] xl:text-[3.5rem] 2xl:text-[4.5rem] font-bold tracking-tight text-white mb-3 sm:mb-5 md:mb-8 lg:mb-5 2xl:mb-8 leading-[1.08] sm:leading-[1.05] md:leading-[0.98] 2xl:leading-[0.95] max-w-sm sm:max-w-xl md:max-w-4xl drop-shadow-[0_4px_20px_rgba(0,0,0,0.95)]">
                 {pillar.title}
               </h3>
 
               {/* Focus Badge */}
-              <div className="inline-block border border-white/20 bg-black/60 rounded-full px-5 sm:px-6 py-2 backdrop-blur-md mb-4 sm:mb-5 md:mb-8 shadow-2xl max-w-[94vw] sm:max-w-lg">
+              <div className="inline-block border border-white/20 bg-black/60 rounded-full px-5 sm:px-6 py-2 backdrop-blur-md mb-4 sm:mb-5 md:mb-8 lg:mb-5 2xl:mb-8 shadow-2xl max-w-[94vw] sm:max-w-lg">
                 <span className="font-courier text-xs sm:text-sm uppercase tracking-wider sm:tracking-widest text-zinc-200 leading-tight block sm:inline">
                   Focus: <strong className="text-white">{pillar.focus}</strong>
                 </span>
               </div>
 
               {/* Concept Paragraph */}
-              <p className="font-helvetica text-base sm:text-lg md:text-xl lg:text-2xl text-zinc-200/95 max-w-md sm:max-w-xl md:max-w-3xl leading-relaxed font-normal sm:font-medium drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)] px-1 sm:px-0">
+              <p className="font-helvetica text-base sm:text-lg md:text-xl lg:text-lg xl:text-xl 2xl:text-2xl text-zinc-200/95 max-w-md sm:max-w-xl md:max-w-3xl leading-relaxed font-normal sm:font-medium drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)] px-1 sm:px-0">
                 {pillar.concept}
               </p>
             </div>

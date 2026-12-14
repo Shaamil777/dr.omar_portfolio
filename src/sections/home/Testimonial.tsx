@@ -88,30 +88,30 @@ export default function Testimonial() {
   }, []);
 
   return (
-    <section ref={containerRef} id="testimonials" className="w-full bg-[#FAF8F5] text-[#111] relative pt-24 md:pt-48 pb-32 border-t-2 border-[#111]/5">
+    <section ref={containerRef} id="testimonials" className="w-full bg-[#FAF8F5] text-[#111] relative pt-24 md:pt-48 lg:pt-28 xl:pt-32 2xl:pt-48 pb-32 lg:pb-24 2xl:pb-32 border-t-2 border-[#111]/5">
       
       {/* Background massive typography watermark */}
       <div className="absolute top-10 left-0 w-full overflow-hidden pointer-events-none select-none opacity-[0.03] z-0 flex justify-center">
-        <h1 className="font-helvetica font-black text-[14vw] leading-none whitespace-nowrap">
+        <h1 className="font-helvetica font-black text-[14vw] lg:text-[11vw] 2xl:text-[14vw] leading-none whitespace-nowrap">
           TESTIMONIALS
         </h1>
       </div>
 
-      <div className="max-w-[1500px] w-full mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 relative z-10">
+      <div className="max-w-[1500px] w-full mx-auto px-6 md:px-12 lg:px-12 2xl:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 xl:gap-16 2xl:gap-24 relative z-10">
         
         {/* Desktop Left Pinned Area */}
         <div className="hidden lg:block lg:col-span-4 relative h-full">
-          <div className="sticky top-[15vh] h-[75vh] flex flex-col justify-between">
+          <div className="sticky top-[12vh] 2xl:top-[15vh] h-[78vh] 2xl:h-[75vh] flex flex-col justify-between">
             <div>
-              <h2 className="font-helvetica font-bold text-5xl xl:text-6xl uppercase leading-[0.85] tracking-normal mb-6">
+              <h2 className="font-helvetica font-bold text-5xl lg:text-[2.5rem] xl:text-[2.85rem] 2xl:text-6xl uppercase leading-[0.88] 2xl:leading-[0.85] tracking-normal mb-6 lg:mb-4 2xl:mb-6">
                 IMPACT<br/>REALIZED
               </h2>
-              <p className="font-helvetica font-medium text-lg text-zinc-500 max-w-sm">
+              <p className="font-helvetica font-medium text-lg lg:text-sm xl:text-[15px] 2xl:text-lg text-zinc-500 max-w-sm">
                 The transformation our clients experience is the ultimate measure of our success.
               </p>
             </div>
             
-            <div className="relative w-full aspect-[4/5] overflow-hidden rounded-[2rem] bg-zinc-200 mt-12 shadow-2xl">
+            <div className="relative w-full aspect-[4/5] lg:max-h-[46vh] xl:max-h-[48vh] 2xl:max-h-none overflow-hidden rounded-[2rem] bg-zinc-200 mt-12 lg:mt-6 xl:mt-8 2xl:mt-12 shadow-2xl">
                {testimonials.map((t, i) => (
                  <div key={t.id} className={`client-image absolute inset-0 ${i === 0 ? 'opacity-100 scale-100' : 'opacity-0 scale-95'} transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)]`}>
                    <Image src={t.image} alt={t.name} fill className="object-cover grayscale lg:hover:grayscale-0 transition-all duration-700" />
@@ -133,19 +133,19 @@ export default function Testimonial() {
               </p>
           </div>
           
-          <div className="flex flex-col gap-20 sm:gap-24 md:gap-[24vh] lg:py-[18vh]">
+          <div className="flex flex-col gap-20 sm:gap-24 md:gap-[24vh] lg:gap-[18vh] 2xl:gap-[24vh] lg:py-[12vh] 2xl:py-[18vh]">
             {testimonials.map((t) => (
               <div key={t.id} className="quote-block flex flex-col transition-all cursor-none">
                 <div className="lg:hidden w-16 h-16 relative rounded-full overflow-hidden mb-6 bg-zinc-200 shadow-lg">
                   <Image src={t.image} alt={t.name} fill className="object-cover grayscale" />
                 </div>
                 
-                <h3 className="font-helvetica font-bold text-xl sm:text-2xl md:text-3xl lg:text-[2.25rem] leading-[1.15] tracking-normal mb-6 md:mb-8 text-[#111]">
+                <h3 className="font-helvetica font-bold text-xl sm:text-2xl md:text-3xl lg:text-[1.55rem] xl:text-[1.8rem] 2xl:text-[2.25rem] leading-[1.2] 2xl:leading-[1.15] tracking-normal mb-6 md:mb-8 lg:mb-5 2xl:mb-8 text-[#111]">
                   &ldquo;{t.quote}&rdquo;
                 </h3>
                 
                 <div className="flex flex-col gap-1 border-l-4 border-[#CD1D1D] pl-6 py-1">
-                  <span className="font-courier font-bold text-lg sm:text-xl tracking-wider uppercase">{t.name}</span>
+                  <span className="font-courier font-bold text-lg sm:text-xl lg:text-base xl:text-lg 2xl:text-xl tracking-wider uppercase">{t.name}</span>
                   <span className="font-helvetica font-medium text-zinc-500 uppercase text-xs sm:text-sm tracking-wide">{t.position}</span>
                 </div>
               </div>

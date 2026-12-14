@@ -183,7 +183,7 @@ export default function Footer() {
       <div className="absolute top-0 left-0 w-full h-full z-10 pointer-events-none">
         {/* Upper Band */}
         <div
-          className="absolute top-[10%] md:top-[5%] bg-white border-y-2 border-black py-4 md:py-8 z-10 shadow-[0_10px_40px_rgba(0,0,0,0.5)]"
+          className="absolute top-[10%] md:top-[5%] lg:top-[3%] 2xl:top-[5%] bg-white border-y-2 border-black py-4 md:py-8 lg:py-4 xl:py-5 2xl:py-8 z-10 shadow-[0_10px_40px_rgba(0,0,0,0.5)]"
           style={{ width: "200%", left: "-50%", transform: "rotate(-1.5deg)" }}
         >
           <div ref={band1Ref} className="flex gap-4 md:gap-8 items-center whitespace-nowrap">
@@ -207,7 +207,7 @@ export default function Footer() {
 
         {/* Lower Band */}
         <div
-          className="absolute top-[18%] md:top-[18%] bg-white border-y-2 border-black py-4 md:py-8 z-20 shadow-[0_10px_40px_rgba(0,0,0,0.5)]"
+          className="absolute top-[18%] md:top-[18%] lg:top-[16%] 2xl:top-[18%] bg-white border-y-2 border-black py-4 md:py-8 lg:py-4 xl:py-5 2xl:py-8 z-20 shadow-[0_10px_40px_rgba(0,0,0,0.5)]"
           style={{ width: "200%", left: "-50%", transform: "rotate(1deg)" }}
         >
           <div ref={band2Ref} className="flex gap-4 md:gap-8 items-center whitespace-nowrap">
@@ -231,13 +231,13 @@ export default function Footer() {
       </div>
 
       {/* Footer Content */}
-      <div className="relative z-30 flex-grow w-full flex flex-col justify-end pt-[45vh] md:pt-[50vh] pb-8 px-6 md:px-12 pointer-events-auto">
-        <div className="max-w-[100rem] mx-auto w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 border-t border-white/10 pt-10 md:pt-16">
+      <div className="relative z-30 flex-grow w-full flex flex-col justify-end pt-[45vh] md:pt-[50vh] lg:pt-[46vh] xl:pt-[48vh] 2xl:pt-[50vh] pb-8 px-6 md:px-12 pointer-events-auto">
+        <div className="max-w-[100rem] mx-auto w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 border-t border-white/10 pt-10 md:pt-16 lg:pt-10 2xl:pt-16">
           
           {/* Brand & Newsletter */}
-          <div className="flex flex-col gap-6 lg:col-span-4 pr-0 lg:pr-10">
-            <h3 className="font-helvetica font-black text-4xl md:text-5xl uppercase tracking-tighter text-white">DR. OMAR<span className="text-[#CD1D1D]">.</span></h3>
-            <p className="font-helvetica text-zinc-400 text-sm md:text-base leading-relaxed">
+          <div className="flex flex-col gap-6 lg:gap-4 2xl:gap-6 lg:col-span-4 pr-0 lg:pr-10">
+            <h3 className="font-helvetica font-black text-4xl md:text-5xl lg:text-4xl 2xl:text-5xl uppercase tracking-tighter text-white">DR. OMAR<span className="text-[#CD1D1D]">.</span></h3>
+            <p className="font-helvetica text-zinc-400 text-sm md:text-base lg:text-sm 2xl:text-base leading-relaxed">
               Global Leadership Coach, NLP Expert, and Life Transformation Specialist. Empowering individuals and organizations to achieve their highest potential through deep immersion.
             </p>
           </div>
@@ -321,7 +321,7 @@ export default function Footer() {
           
         </div>
         
-        <div className="max-w-[100rem] mx-auto w-full flex flex-col md:flex-row justify-between items-center mt-16 md:mt-24 pt-8 border-t border-white/10 text-zinc-500 text-xs md:text-sm font-helvetica">
+        <div className="max-w-[100rem] mx-auto w-full flex flex-col md:flex-row justify-between items-center mt-16 md:mt-24 lg:mt-12 2xl:mt-24 pt-8 lg:pt-6 2xl:pt-8 border-t border-white/10 text-zinc-500 text-xs md:text-sm font-helvetica">
           <p className="text-center md:text-left mb-6 md:mb-0">© {new Date().getFullYear()} Dr. Abdussalam Omar. All Rights Reserved.</p>
           <div className="flex flex-wrap justify-center md:justify-end gap-6 md:gap-8">
             <a href="#" className="lg:hover:text-white transition-colors font-medium">Privacy Policy</a>

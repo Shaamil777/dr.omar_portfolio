@@ -5,6 +5,8 @@ import { motion, useMotionValue, useSpring } from "framer-motion";
 import { usePathname } from "next/navigation";
 
 export default function CustomCursor() {
+  const [mounted, setMounted] = useState(false);
+  const [isFinePointer, setIsFinePointer] = useState(false);
   const [isHoveringLink, setIsHoveringLink] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -20,13 +22,15 @@ export default function CustomCursor() {
   const smoothY = useSpring(mouseY, springConfig);
 
   useEffect(() => {
-    // Disable on touch devices
-    if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) return;
+    setMounted(true);
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    setIsFinePointer(finePointer);
+    if (!finePointer) return;
 
-    const moveCursor = (e: MouseEvent) => {
+    const moveCursor = (e: MouseEvent | PointerEvent) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
-      if (!isVisible) setIsVisible(true);
+      setIsVisible(true);
 
       // Hide the global cursor if we are over a section that has its own custom huge cursor
       const target = e.target as HTMLElement;
@@ -43,7 +47,8 @@ export default function CustomCursor() {
     const handleLinkHoverStart = () => setIsHoveringLink(true);
     const handleLinkHoverEnd = () => setIsHoveringLink(false);
 
-    window.addEventListener("mousemove", moveCursor);
+    window.addEventListener("mousemove", moveCursor, { passive: true });
+    window.addEventListener("pointermove", moveCursor, { passive: true });
     document.addEventListener("mouseleave", handleMouseLeave);
     document.addEventListener("mouseenter", handleMouseEnter);
 
@@ -69,6 +74,7 @@ export default function CustomCursor() {
 
     return () => {
       window.removeEventListener("mousemove", moveCursor);
+      window.removeEventListener("pointermove", moveCursor);
       document.removeEventListener("mouseleave", handleMouseLeave);
       document.removeEventListener("mouseenter", handleMouseEnter);
       observer.disconnect();
@@ -79,10 +85,10 @@ export default function CustomCursor() {
         el.removeEventListener("mouseleave", handleLinkHoverEnd);
       });
     };
-  }, [mouseX, mouseY, isVisible, pathname]);
+  }, [mouseX, mouseY, pathname]);
 
-  if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) {
-    return null; // Do not render on mobile
+  if (!mounted || !isFinePointer) {
+    return null;
   }
 
   if (pathname?.startsWith("/admin")) {
@@ -93,7 +99,7 @@ export default function CustomCursor() {
     <>
       {/* Outer trailing ring */}
       <motion.div
-        className="fixed top-0 left-0 w-10 h-10 border-[1.5px] border-white rounded-full pointer-events-none z-[9999] mix-blend-difference"
+        className="fixed top-0 left-0 w-10 h-10 border-[1.5px] border-white rounded-full pointer-events-none z-[99998] mix-blend-difference will-change-transform"
         style={{
           x: smoothX,
           y: smoothY,
@@ -102,7 +108,7 @@ export default function CustomCursor() {
         }}
         animate={{
           scale: isHidden ? 0 : (isHoveringLink ? 1.8 : 1),
-          opacity: isVisible && !isHidden ? (isHoveringLink ? 0.8 : 0.5) : 0,
+          opacity: isVisible && !isHidden ? (isHoveringLink ? 0.9 : 0.8) : 0,
           backgroundColor: isHoveringLink ? "rgba(255, 255, 255, 1)" : "rgba(255, 255, 255, 0)",
         }}
         transition={{ duration: 0.3, ease: "easeOut" }}
@@ -110,7 +116,7 @@ export default function CustomCursor() {
       
       {/* Inner precise dot */}
       <motion.div
-        className="fixed top-0 left-0 w-2.5 h-2.5 bg-white rounded-full pointer-events-none z-[10000] mix-blend-difference"
+        className="fixed top-0 left-0 w-2.5 h-2.5 bg-white rounded-full pointer-events-none z-[99999] mix-blend-difference will-change-transform"
         style={{
           x: mouseX,
           y: mouseY,

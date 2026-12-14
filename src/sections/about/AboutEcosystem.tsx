@@ -19,7 +19,7 @@ export default function AboutEcosystem() {
       bgImage: "/images/about/hea.webp",
       bgPosition: "object-[center_20%] md:object-[center_25%]",
       logo: (
-        <div className="relative h-24 w-72 md:h-32 md:w-96 lg:h-40 lg:w-[400px] drop-shadow-[0_4px_16px_rgba(0,0,0,0.4)]">
+        <div className="relative h-24 w-72 md:h-32 md:w-96 lg:h-28 lg:w-72 xl:h-32 xl:w-80 2xl:h-40 2xl:w-[400px] drop-shadow-[0_4px_16px_rgba(0,0,0,0.4)]">
           <Image 
             src="/logos/HEA/hea_light.png" 
             alt="HEA Logo" 
@@ -42,7 +42,7 @@ export default function AboutEcosystem() {
       bgPosition: "object-[center_20%] md:object-[center_25%]",
       logo: (
         <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <span className="font-helvetica font-black text-[2.75rem] md:text-5xl tracking-tighter text-white leading-none">
+          <span className="font-helvetica font-black text-[2.75rem] md:text-5xl lg:text-4xl xl:text-[2.6rem] 2xl:text-5xl tracking-tighter text-white leading-none">
             Brandmount<sup className="text-xl -top-4 md:-top-5 ml-1">®</sup>
           </span>
           <span className="font-helvetica font-light text-base md:text-lg text-white/90 mt-1 tracking-wide">
@@ -57,7 +57,7 @@ export default function AboutEcosystem() {
       tagline: "From Ideas to IPO®",
       bgImage: "/images/about/oathman.webp",
       logo: (
-        <div className="relative h-20 w-64 md:h-28 md:w-80 lg:h-36 lg:w-[350px]">
+        <div className="relative h-20 w-64 md:h-28 md:w-80 lg:h-24 lg:w-64 xl:h-28 xl:w-72 2xl:h-36 2xl:w-[350px]">
           <Image 
             src="/logos/OATHMEN/oathmen_light.png" 
             alt="OATHMEN Logo" 
@@ -109,11 +109,11 @@ export default function AboutEcosystem() {
 
       <div className="container mx-auto px-6 lg:px-12 max-w-[100rem] relative z-10">
         {/* Section Header */}
-        <div className="eco-row mb-20 md:mb-28 max-w-7xl">
-          <h2 className="font-helvetica text-5xl md:text-7xl lg:text-[7.5rem] font-bold tracking-tighter leading-[0.9] text-white uppercase mb-8 md:mb-12">
+        <div className="eco-row mb-20 md:mb-28 lg:mb-16 xl:mb-20 2xl:mb-28 max-w-7xl">
+          <h2 className="font-helvetica text-5xl md:text-7xl lg:text-[clamp(48px,4.5vw,84px)] 2xl:text-[7.5rem] font-bold tracking-tighter leading-[0.94] 2xl:leading-[0.9] text-white uppercase mb-8 md:mb-12 lg:mb-6 2xl:mb-12">
             Organizations<br />Founded
           </h2>
-          <p className="font-helvetica text-sm md:text-base lg:text-lg text-white/80 font-light leading-relaxed">
+          <p className="font-helvetica text-sm md:text-base lg:text-[clamp(14px,1vw,16.5px)] 2xl:text-lg text-white/80 font-light leading-relaxed">
             Driven by a vision to create lasting impact beyond individual coaching, Dr. Abdussalam Omar has established a group of purpose-driven organizations that together form a complete ecosystem for leadership development, entrepreneurship, branding, business growth, and human transformation. Each organization addresses a different stage of personal, professional, or business development while working towards one common mission—developing better people, stronger leaders, sustainable businesses, and healthier communities.
           </p>
         </div>
@@ -141,7 +141,7 @@ export default function AboutEcosystem() {
             )}
 
             {/* Content Container (Matches page padding) */}
-            <div className="container mx-auto px-6 lg:px-12 max-w-[100rem] relative z-10 flex flex-col lg:flex-row lg:items-center lg:gap-16 py-16 lg:py-24 min-h-[40vh] lg:min-h-[50vh]">
+            <div className="container mx-auto px-6 lg:px-12 max-w-[100rem] relative z-10 flex flex-col lg:flex-row lg:items-center lg:gap-12 2xl:gap-16 py-16 lg:py-16 xl:py-20 2xl:py-24 min-h-[40vh] lg:min-h-[38vh] 2xl:min-h-[50vh]">
               {/* Logo Column */}
               <div className="w-full lg:w-[35%] flex-shrink-0 flex flex-col items-center lg:items-start justify-center lg:pt-1 min-h-[70px] lg:min-h-0 border-b border-white/10 lg:border-none pb-5 lg:pb-0 mb-5 lg:mb-0 relative z-10">
                 {org.logo}
