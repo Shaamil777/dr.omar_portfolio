@@ -52,8 +52,8 @@ const programImages = [
 
 const programCustomImages: Record<string, [string, string]> = {
   business_immersion: [
-    "/images/programmes/bi/bi1.webp",
-    "/images/programmes/bi/bi2.webp",
+    "/images/programmes/highlite1.webp",
+    "/images/programmes/highlite2.webp",
   ],
 };
 

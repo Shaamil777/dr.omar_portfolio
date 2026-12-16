@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 
@@ -56,7 +57,7 @@ export default function AboutCta({ hideQuote = false }: { hideQuote?: boolean })
           </h2>
           
           {/* Unique Massive Circular Button */}
-          <button className="group relative inline-flex flex-col items-center justify-center w-40 h-40 sm:w-48 sm:h-48 md:w-64 md:h-64 lg:w-48 lg:h-48 xl:w-52 xl:h-52 2xl:w-64 2xl:h-64 bg-[#CD1D1D] text-white font-helvetica font-bold uppercase tracking-widest text-xs sm:text-sm md:text-base lg:text-xs xl:text-sm 2xl:text-base rounded-full transition-transform lg:hover:scale-[1.1] duration-700 ease-out shadow-2xl shadow-[#CD1D1D]/30 mt-4 md:mt-8 lg:mt-4 2xl:mt-8">
+          <Link href="/contact" className="group relative inline-flex flex-col items-center justify-center w-40 h-40 sm:w-48 sm:h-48 md:w-64 md:h-64 lg:w-48 lg:h-48 xl:w-52 xl:h-52 2xl:w-64 2xl:h-64 bg-[#CD1D1D] text-white font-helvetica font-bold uppercase tracking-widest text-xs sm:text-sm md:text-base lg:text-xs xl:text-sm 2xl:text-base rounded-full transition-transform lg:hover:scale-[1.1] duration-700 ease-out shadow-2xl shadow-[#CD1D1D]/30 mt-4 md:mt-8 lg:mt-4 2xl:mt-8">
             {/* Hover Expansion Background */}
             <div className="absolute inset-0 bg-[#0a0a0a] rounded-full scale-0 lg:group-hover:scale-100 transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] origin-center" />
             
@@ -67,7 +68,7 @@ export default function AboutCta({ hideQuote = false }: { hideQuote?: boolean })
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </span>
-          </button>
+          </Link>
 
         </div>
       </div>

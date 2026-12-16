@@ -34,10 +34,10 @@ const companies = [
     id: "business_immersion",
     name: "BUSINESS IMMERSION", 
     description: "A residential program exclusively designed for business owners and leaders, focusing on productivity and leadership.",
-    image: "/images/programmes/bi/bi1.webp",
+    image: "/images/programmes/highlite1.webp",
     logo: "/logos/BI/bi_light.png", 
     color: "#1B2E3C", 
-    imagePosition: "center 68%",
+    imagePosition: "center 30%",
   },
   {
     id: "oathmen",

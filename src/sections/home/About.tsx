@@ -126,18 +126,18 @@ export default function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.5, ease: "easeOut", delay: 0.5 }}
-              className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-6 md:mt-8 w-full"
+              className="flex flex-col sm:flex-row gap-3 sm:gap-4 lg:gap-3 2xl:gap-4 mt-6 md:mt-8 w-full"
             >
               {/* Primary Button */}
-              <Link href="/about" className="bg-[#111] text-white px-6 py-3 md:px-7 md:py-3.5 rounded-xl shadow-md lg:hover:bg-[#CD1D1D] lg:hover:shadow-xl lg:hover:-translate-y-0.5 transition-all font-helvetica font-bold uppercase tracking-wider text-xs sm:text-sm md:text-base leading-none flex items-center justify-center w-full sm:w-auto">
+              <Link href="/about" className="bg-[#111] text-white px-6 py-3 md:px-7 md:py-3.5 lg:px-5 lg:py-3 xl:px-6 xl:py-3.5 2xl:px-7 2xl:py-3.5 rounded-xl shadow-md lg:hover:bg-[#CD1D1D] lg:hover:shadow-xl lg:hover:-translate-y-0.5 transition-all font-helvetica font-bold uppercase tracking-wider text-xs sm:text-sm md:text-base lg:text-xs xl:text-sm 2xl:text-base leading-none flex items-center justify-center whitespace-nowrap shrink-0 w-full sm:w-auto">
                 EXPLORE JOURNEY
-                <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 ml-2 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
               </Link>
 
               {/* Secondary Button */}
-              <Link href="/contact" className="bg-transparent border-2 border-[#111] text-[#111] px-6 py-3 md:px-7 md:py-3.5 rounded-xl lg:hover:bg-black/5 lg:hover:-translate-y-0.5 transition-all font-helvetica font-bold uppercase tracking-wider text-xs sm:text-sm md:text-base leading-none flex items-center justify-center w-full sm:w-auto mt-2 sm:mt-0">
+              <Link href="/contact" className="bg-transparent border-2 border-[#111] text-[#111] px-6 py-3 md:px-7 md:py-3.5 lg:px-5 lg:py-3 xl:px-6 xl:py-3.5 2xl:px-7 2xl:py-3.5 rounded-xl lg:hover:bg-black/5 lg:hover:-translate-y-0.5 transition-all font-helvetica font-bold uppercase tracking-wider text-xs sm:text-sm md:text-base lg:text-xs xl:text-sm 2xl:text-base leading-none flex items-center justify-center whitespace-nowrap shrink-0 w-full sm:w-auto mt-2 sm:mt-0">
                 BOOK CONSULTATION
               </Link>
             </motion.div>

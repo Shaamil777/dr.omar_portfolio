@@ -385,7 +385,7 @@ export const allCatalogCompanies: CompanyData[] = [
     slug: "business_immersion",
     name: "Business Immersion",
     description: "A high-velocity residential program exclusively designed for business owners and enterprise leaders focusing on systems, scalability, and execution.",
-    aboutImage: "/images/programmes/bi/bi1.webp",
+    aboutImage: "/images/programmes/highlite1.webp",
     aboutParagraphs: [
       "Business Immersion (BI) is an intensive, closed-door residential program curated for founders and executive leaders who demand rapid operational breakthroughs.",
       "Through immersive simulations, strategic restructuring workshops, and peer masterminds, participants step out of operational firefighting to architect self-sustaining business machines."
