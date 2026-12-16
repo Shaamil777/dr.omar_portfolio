@@ -29,8 +29,8 @@
     "mission": "To provide an immersive, year-long mentorship platform that integrates business systems, leadership intelligence, and personal mastery enabling entrepreneurs to scale sustainably with integrity and impact.",
     "vision": "To build a global community of ethical and visionary entrepreneurs who create businesses that serve humanity, sustain growth across generations, and embody the principles of purpose, peace, and prosperity.",
     "missionVisionImages": [
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=600",
-      "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=600"
+      "/images/generated/scene-1.jpg",
+      "/images/generated/scene-3.jpg"
     ],
     "pillarsTagline": "THE CORE FRAMEWORK",
     "pillarsSubtitle": "BCC Pillars",
@@ -66,43 +66,43 @@
     ],
     "ecosystemTagline": "WHAT YOU GET",
     "ecosystemTitle": "The Ecosystem",
-    "ecosystemMediaImage": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&q=80&w=1200",
+    "ecosystemMediaImage": "/images/generated/scene-6.jpg",
     "features": [
       {
         "icon": "users",
         "title": "Global Mastermind",
         "description": "Join an elite network of visionary founders and industry leaders from across the globe.",
-        "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800"
+        "image": "/images/generated/scene-1.jpg"
       },
       {
         "icon": "target",
         "title": "Strategic Mentorship",
         "description": "1-on-1 guidance from veterans who have scaled multi-million dollar enterprises.",
-        "image": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800"
+        "image": "/images/generated/scene-3.jpg"
       },
       {
         "icon": "trending-up",
         "title": "Valuation Restructuring",
         "description": "Optimize your business model to attract high-tier investors and maximize exit multiples.",
-        "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800"
+        "image": "/images/generated/scene-4.jpg"
       },
       {
         "icon": "shield",
         "title": "Ethical Leadership",
         "description": "Build a lasting legacy rooted in purpose, balance, and unwavering integrity.",
-        "image": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=800"
+        "image": "/images/generated/scene-4.jpg"
       },
       {
         "icon": "zap",
         "title": "Rapid Execution",
         "description": "Implement proven frameworks to accelerate growth and bypass years of trial and error.",
-        "image": "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&q=80&w=800"
+        "image": "/images/blogs/blog-3.jpg"
       },
       {
         "icon": "globe",
         "title": "International Retreats",
         "description": "Exclusive invites to closed-door networking events in premium global locations.",
-        "image": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=800"
+        "image": "/images/generated/scene-5.jpg"
       }
     ],
     "ownedCompaniesTagline": "Dr. Omar's Ecosystem",
@@ -158,28 +158,28 @@
         "name": "Sarah Jenkins",
         "role": "CEO, TechFlow",
         "quote": "BCC completely rewired how I approach scaling. We 10x'd our valuation in under 14 months.",
-        "image": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200",
+        "image": "/images/generated/portrait-4.jpg",
         "rating": 5
       },
       {
         "name": "Ahmed Al-Fayed",
         "role": "Founder, Zenith Capital",
         "quote": "The network alone is worth a million dollars. The mentorship is simply priceless.",
-        "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=200",
+        "image": "/images/generated/portrait-1.jpg",
         "rating": 5
       },
       {
         "name": "Elena Rostova",
         "role": "Director, InnovateX",
         "quote": "I finally have clarity. I'm no longer working in my business, I'm working on my legacy.",
-        "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=200",
+        "image": "/images/generated/portrait-2.jpg",
         "rating": 5
       },
       {
         "name": "Marcus Thorne",
         "role": "Partner, V-Ventures",
         "quote": "The ethical leadership framework taught here is the missing link in modern entrepreneurship.",
-        "image": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200",
+        "image": "/images/generated/portrait-3.jpg",
         "rating": 5
       }
     ],
@@ -187,19 +187,19 @@
       {
         "title": "The 5 Pillars of Scaling Without Losing Your Soul",
         "category": "LEADERSHIP",
-        "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=600",
+        "image": "/images/generated/scene-1.jpg",
         "date": "OCT 12, 2026"
       },
       {
         "title": "How to Restructure Your Cap Table for Series A",
         "category": "FINANCE",
-        "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=600",
+        "image": "/images/generated/scene-4.jpg",
         "date": "SEP 28, 2026"
       },
       {
         "title": "Building a Board of Directors That Actually Helps",
         "category": "STRATEGY",
-        "image": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=600",
+        "image": "/images/generated/scene-3.jpg",
         "date": "SEP 05, 2026"
       }
     ],
@@ -278,22 +278,22 @@
     ],
     "gallery": [
       {
-        "url": "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80&w=800",
+        "url": "/images/generated/scene-3.jpg",
         "alt": "Mentorship Session",
         "caption": "01 // ONE-ON-ONE MENTORSHIP"
       },
       {
-        "url": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800",
+        "url": "/images/generated/scene-3.jpg",
         "alt": "Masterclass",
         "caption": "02 // GLOBAL MASTERCLASS"
       },
       {
-        "url": "https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&q=80&w=800",
+        "url": "/images/generated/scene-6.jpg",
         "alt": "Networking",
         "caption": "03 // EXECUTIVE RETREAT"
       },
       {
-        "url": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800",
+        "url": "/images/generated/scene-1.jpg",
         "alt": "Strategy",
         "caption": "04 // STRATEGY PLANNING"
       }
@@ -359,8 +359,8 @@
     "mission": "To provide an immersive, year-long mentorship platform that integrates business systems, leadership intelligence, and personal mastery enabling entrepreneurs to scale sustainably with integrity and impact.",
     "vision": "To build a global community of ethical and visionary entrepreneurs who create businesses that serve humanity, sustain growth across generations, and embody the principles of purpose, peace, and prosperity",
     "missionVisionImages": [
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=600",
-      "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=600"
+      "/images/generated/scene-1.jpg",
+      "/images/generated/scene-3.jpg"
     ],
     "pillarsTagline": "THE INNOVATION PILLARS",
     "pillarsSubtitle": "Dummy Programme Pillars",
@@ -396,43 +396,43 @@
     ],
     "ecosystemTagline": "EXCLUSIVE DUMMY ECOSYSTEM",
     "ecosystemTitle": "The Innovation Framework",
-    "ecosystemMediaImage": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&q=80&w=1200",
+    "ecosystemMediaImage": "/images/generated/scene-6.jpg",
     "features": [
       {
         "icon": "users",
         "title": "Executive AI Mastermind",
         "description": "A customized high-impact peer network for exponential tech leadership.",
-        "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800"
+        "image": "/images/generated/scene-1.jpg"
       },
       {
         "icon": "target",
         "title": "Venture Acceleration Labs",
         "description": "Direct incubation pipelines for fast-growing portfolio ventures.",
-        "image": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800"
+        "image": "/images/generated/scene-3.jpg"
       },
       {
         "icon": "trending-up",
         "title": "Valuation Restructuring",
         "description": "Optimize your business model to attract high-tier investors and maximize exit multiples.",
-        "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800"
+        "image": "/images/generated/scene-4.jpg"
       },
       {
         "icon": "shield",
         "title": "Ethical Leadership",
         "description": "Build a lasting legacy rooted in purpose, balance, and unwavering integrity.",
-        "image": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=800"
+        "image": "/images/generated/scene-4.jpg"
       },
       {
         "icon": "zap",
         "title": "Rapid Execution",
         "description": "Implement proven frameworks to accelerate growth and bypass years of trial and error.",
-        "image": "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&q=80&w=800"
+        "image": "/images/blogs/blog-3.jpg"
       },
       {
         "icon": "globe",
         "title": "International Retreats",
         "description": "Exclusive invites to closed-door networking events in premium global locations.",
-        "image": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=800"
+        "image": "/images/generated/scene-5.jpg"
       }
     ],
     "ownedCompaniesTagline": "Dr. Omar's Ecosystem",
@@ -488,28 +488,28 @@
         "name": "Sarah Jenkins",
         "role": "CEO, TechFlow",
         "quote": "BCC completely rewired how I approach scaling. We 10x'd our valuation in under 14 months.",
-        "image": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200",
+        "image": "/images/generated/portrait-4.jpg",
         "rating": 5
       },
       {
         "name": "Ahmed Al-Fayed",
         "role": "Founder, Zenith Capital",
         "quote": "The network alone is worth a million dollars. The mentorship is simply priceless.",
-        "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=200",
+        "image": "/images/generated/portrait-1.jpg",
         "rating": 5
       },
       {
         "name": "Elena Rostova",
         "role": "Director, InnovateX",
         "quote": "I finally have clarity. I'm no longer working in my business, I'm working on my legacy.",
-        "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=200",
+        "image": "/images/generated/portrait-2.jpg",
         "rating": 5
       },
       {
         "name": "Marcus Thorne",
         "role": "Partner, V-Ventures",
         "quote": "The ethical leadership framework taught here is the missing link in modern entrepreneurship.",
-        "image": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200",
+        "image": "/images/generated/portrait-3.jpg",
         "rating": 5
       }
     ],
@@ -517,19 +517,19 @@
       {
         "title": "The 5 Pillars of Scaling Without Losing Your Soul",
         "category": "LEADERSHIP",
-        "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=600",
+        "image": "/images/generated/scene-1.jpg",
         "date": "OCT 12, 2026"
       },
       {
         "title": "How to Restructure Your Cap Table for Series A",
         "category": "FINANCE",
-        "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=600",
+        "image": "/images/generated/scene-4.jpg",
         "date": "SEP 28, 2026"
       },
       {
         "title": "Building a Board of Directors That Actually Helps",
         "category": "STRATEGY",
-        "image": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=600",
+        "image": "/images/generated/scene-3.jpg",
         "date": "SEP 05, 2026"
       }
     ],
@@ -608,22 +608,22 @@
     ],
     "gallery": [
       {
-        "url": "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80&w=800",
+        "url": "/images/generated/scene-3.jpg",
         "alt": "Mentorship Session",
         "caption": "01 // ONE-ON-ONE MENTORSHIP"
       },
       {
-        "url": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800",
+        "url": "/images/generated/scene-3.jpg",
         "alt": "Masterclass",
         "caption": "02 // GLOBAL MASTERCLASS"
       },
       {
-        "url": "https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&q=80&w=800",
+        "url": "/images/generated/scene-6.jpg",
         "alt": "Networking",
         "caption": "03 // EXECUTIVE RETREAT"
       },
       {
-        "url": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800",
+        "url": "/images/generated/scene-1.jpg",
         "alt": "Strategy",
         "caption": "04 // STRATEGY PLANNING"
       }

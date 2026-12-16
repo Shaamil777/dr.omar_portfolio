@@ -13,10 +13,10 @@ export default function ProgrammeGallery({ company }: { company: CompanyData }) 
   const leftColRef = useRef<HTMLDivElement>(null);
 
   const defaultImages = [
-    { url: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80&w=800", alt: "Img 1", caption: "01 // MENTORSHIP" },
-    { url: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80&w=800", alt: "Img 2", caption: "02 // MASTERCLASS" },
-    { url: "https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&q=80&w=800", alt: "Img 3", caption: "03 // RETREAT" },
-    { url: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800", alt: "Img 4", caption: "04 // STRATEGY" },
+    { url: "/images/generated/scene-3.jpg", alt: "Img 1", caption: "01 // MENTORSHIP" },
+    { url: "/images/generated/scene-3.jpg", alt: "Img 2", caption: "02 // MASTERCLASS" },
+    { url: "/images/generated/scene-6.jpg", alt: "Img 3", caption: "03 // RETREAT" },
+    { url: "/images/generated/scene-1.jpg", alt: "Img 4", caption: "04 // STRATEGY" },
   ];
 
   const gallery = company.gallery || defaultImages;

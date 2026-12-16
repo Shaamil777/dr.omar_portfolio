@@ -16,32 +16,32 @@ export default function ProgrammeFeatures({ company }: { company: CompanyData })
     { 
       title: "Global Mastermind", 
       description: "Join an elite network of visionary founders and industry leaders from across the globe.",
-      image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800"
+      image: "/images/generated/scene-1.jpg"
     },
     { 
       title: "Strategic Mentorship", 
       description: "1-on-1 guidance from veterans who have scaled multi-million dollar enterprises.",
-      image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800"
+      image: "/images/generated/scene-3.jpg"
     },
     { 
       title: "Valuation Restructuring", 
       description: "Optimize your business model to attract high-tier investors and maximize exit multiples.",
-      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800"
+      image: "/images/generated/scene-4.jpg"
     },
     { 
       title: "Ethical Leadership", 
       description: "Build a lasting legacy rooted in purpose, balance, and unwavering integrity.",
-      image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=800"
+      image: "/images/generated/scene-4.jpg"
     },
     { 
       title: "Rapid Execution", 
       description: "Implement proven frameworks to accelerate growth and bypass years of trial and error.",
-      image: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&q=80&w=800"
+      image: "/images/blogs/blog-3.jpg"
     },
     { 
       title: "International Retreats", 
       description: "Exclusive invites to closed-door networking events in premium global locations.",
-      image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=800"
+      image: "/images/generated/scene-5.jpg"
     }
   ];
 
@@ -90,7 +90,7 @@ export default function ProgrammeFeatures({ company }: { company: CompanyData })
             {/* Media Player - High End Minimal */}
             <div className="w-full aspect-[4/3] md:aspect-[16/10] bg-zinc-200 relative group cursor-pointer overflow-hidden rounded-sm shadow-xl">
               <Image 
-                src={company.ecosystemMediaImage || "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&q=80&w=1200"} 
+                src={company.ecosystemMediaImage || "/images/generated/scene-6.jpg"} 
                 alt={company.ecosystemTitle || "Media Player"} 
                 fill 
                 className="object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-[1.5s] ease-out"
@@ -131,7 +131,7 @@ export default function ProgrammeFeatures({ company }: { company: CompanyData })
                   </p>
                   <div className="relative w-full aspect-[16/9] rounded-sm overflow-hidden opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-700 origin-left hidden md:block">
                      <Image 
-                       src={feature.image || "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800"} 
+                       src={feature.image || "/images/generated/scene-3.jpg"} 
                        alt={feature.title} 
                        fill 
                        className="object-cover grayscale opacity-80" 

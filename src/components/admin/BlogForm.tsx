@@ -49,7 +49,7 @@ export default function BlogForm({ initialData, isEdit = false }: BlogFormProps)
         day: "2-digit",
         year: "numeric",
       }).toUpperCase(),
-      img: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800",
+      img: "/images/generated/scene-1.jpg",
       excerpt: "",
       content: "",
       author: "Dr. Abdussalam Omar",
@@ -300,7 +300,7 @@ export default function BlogForm({ initialData, isEdit = false }: BlogFormProps)
                 type="text"
                 value={formData.img}
                 onChange={(e) => setFormData({ ...formData, img: e.target.value })}
-                placeholder="https://images.unsplash.com/..."
+                placeholder="/images/generated/scene-1.jpg"
                 className="flex-1 bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#CD1D1D]"
               />
               <label className="px-3.5 py-2.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold rounded-xl flex items-center gap-1.5 cursor-pointer">

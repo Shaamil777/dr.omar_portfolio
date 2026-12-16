@@ -43,9 +43,9 @@ const CurvedCard = ({ textureUrl, rotation }: { textureUrl: string; rotation: [n
 };
 
 const imageUrls = [
-  "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&h=400&q=80",
-  "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&h=400&q=80",
-  "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&h=400&q=80"
+  "/images/generated/portrait-2.jpg",
+  "/images/generated/portrait-5.jpg",
+  "/images/generated/portrait-6.jpg"
 ];
 
 // Per-letter config: char, approximate width (fraction of fontSize), scaleY

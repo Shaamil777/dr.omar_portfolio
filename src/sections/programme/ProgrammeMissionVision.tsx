@@ -64,8 +64,8 @@ export default function ProgrammeMissionVision({ company }: { company: CompanyDa
   const mission = company.mission || "";
   const vision = company.vision || "";
   const images = company.missionVisionImages || [
-    "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=1200",
-    "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=1200"
+    "/images/generated/scene-1.jpg",
+    "/images/generated/scene-3.jpg"
   ];
 
   return (

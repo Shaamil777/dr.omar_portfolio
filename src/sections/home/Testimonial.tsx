@@ -11,42 +11,42 @@ const testimonials = [
     quote: "Dr. Omar's coaching changed the way I lead my business and my life. His insights helped me scale with clarity and confidence.",
     name: "FAISAL K.",
     position: "Founder, Techvista Solutions",
-    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=800"
+    image: "/images/generated/portrait-1.jpg"
   },
   {
     id: 2,
     quote: "A truly transformative experience. I learned to lead with purpose, build a strong team, and create real impact.",
     name: "SANA M.",
     position: "CEO, Elevate Consultancy",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800"
+    image: "/images/generated/portrait-2.jpg"
   },
   {
     id: 3,
     quote: "The leadership program helped our organization align our values with our vision. The results have been extraordinary.",
     name: "RAMESH P.",
     position: "COO, GreenField Group",
-    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=800"
+    image: "/images/generated/portrait-3.jpg"
   },
   {
     id: 4,
     quote: "Dr. Omar has a rare ability to unlock potential in people. His guidance was the turning point in my entrepreneurial journey.",
     name: "NIDHA A.",
     position: "Founder, StyleRoute",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=800"
+    image: "/images/generated/portrait-4.jpg"
   },
   {
     id: 5,
     quote: "An exceptional mentor and strategist. The frameworks I learned are now the foundation of our company's culture.",
     name: "DAVID L.",
     position: "Director, Apex Innovations",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800"
+    image: "/images/generated/portrait-5.jpg"
   },
   {
     id: 6,
     quote: "His strategic transformation methods were exactly what we needed to break through our growth plateau. Highly recommended.",
     name: "ELENA R.",
     position: "VP of Growth, Synergy Tech",
-    image: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&q=80&w=800"
+    image: "/images/generated/portrait-6.jpg"
   }
 ];
 

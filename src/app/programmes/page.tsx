@@ -42,12 +42,12 @@ const AbstractIcon = ({ index }: { index: number }) => {
 };
 
 const programImages = [
-  "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800",
-  "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800",
-  "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800",
-  "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&q=80&w=800",
-  "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800",
-  "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&q=80&w=800",
+  "/images/generated/scene-1.jpg",
+  "/images/generated/scene-3.jpg",
+  "/images/generated/scene-4.jpg",
+  "/images/generated/scene-1.jpg",
+  "/images/generated/scene-2.jpg",
+  "/images/generated/scene-6.jpg",
 ];
 
 const programCustomImages: Record<string, [string, string]> = {

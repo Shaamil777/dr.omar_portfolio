@@ -92,8 +92,8 @@ export const allCatalogCompanies: CompanyData[] = [
     mission: "To provide an immersive, year-long mentorship platform that integrates business systems, leadership intelligence, and personal mastery enabling entrepreneurs to scale sustainably with integrity and impact.",
     vision: "To build a global community of ethical and visionary entrepreneurs who create businesses that serve humanity, sustain growth across generations, and embody the principles of purpose, peace, and prosperity.",
     missionVisionImages: [
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=600",
-      "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=600"
+      "/images/generated/scene-1.jpg",
+      "/images/generated/scene-3.jpg"
     ],
     pillarsTagline: "THE CORE FRAMEWORK",
     pillarsSubtitle: "BCC Pillars",
@@ -129,14 +129,14 @@ export const allCatalogCompanies: CompanyData[] = [
     ],
     ecosystemTagline: "WHAT YOU GET",
     ecosystemTitle: "The Ecosystem",
-    ecosystemMediaImage: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&q=80&w=1200",
+    ecosystemMediaImage: "/images/generated/scene-6.jpg",
     features: [
-      { icon: "users", title: "Global Mastermind", description: "Join an elite network of visionary founders and industry leaders from across the globe.", image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800" },
-      { icon: "target", title: "Strategic Mentorship", description: "1-on-1 guidance from veterans who have scaled multi-million dollar enterprises.", image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800" },
-      { icon: "trending-up", title: "Valuation Restructuring", description: "Optimize your business model to attract high-tier investors and maximize exit multiples.", image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800" },
-      { icon: "shield", title: "Ethical Leadership", description: "Build a lasting legacy rooted in purpose, balance, and unwavering integrity.", image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=800" },
-      { icon: "zap", title: "Rapid Execution", description: "Implement proven frameworks to accelerate growth and bypass years of trial and error.", image: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&q=80&w=800" },
-      { icon: "globe", title: "International Retreats", description: "Exclusive invites to closed-door networking events in premium global locations.", image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=800" }
+      { icon: "users", title: "Global Mastermind", description: "Join an elite network of visionary founders and industry leaders from across the globe.", image: "/images/generated/scene-1.jpg" },
+      { icon: "target", title: "Strategic Mentorship", description: "1-on-1 guidance from veterans who have scaled multi-million dollar enterprises.", image: "/images/generated/scene-3.jpg" },
+      { icon: "trending-up", title: "Valuation Restructuring", description: "Optimize your business model to attract high-tier investors and maximize exit multiples.", image: "/images/generated/scene-4.jpg" },
+      { icon: "shield", title: "Ethical Leadership", description: "Build a lasting legacy rooted in purpose, balance, and unwavering integrity.", image: "/images/generated/scene-4.jpg" },
+      { icon: "zap", title: "Rapid Execution", description: "Implement proven frameworks to accelerate growth and bypass years of trial and error.", image: "/images/blogs/blog-3.jpg" },
+      { icon: "globe", title: "International Retreats", description: "Exclusive invites to closed-door networking events in premium global locations.", image: "/images/generated/scene-5.jpg" }
     ],
     ownedCompaniesTagline: "Dr. Omar's Ecosystem",
     ownedCompaniesHeading: "Companies Dr. Omar Owns and Leads",
@@ -160,22 +160,22 @@ export const allCatalogCompanies: CompanyData[] = [
     ],
     gallery: [
       {
-        url: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80&w=800",
+        url: "/images/generated/scene-3.jpg",
         alt: "Mentorship Session",
         caption: "01 // ONE-ON-ONE MENTORSHIP"
       },
       {
-        url: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800",
+        url: "/images/generated/scene-3.jpg",
         alt: "Masterclass",
         caption: "02 // GLOBAL MASTERCLASS"
       },
       {
-        url: "https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&q=80&w=800",
+        url: "/images/generated/scene-6.jpg",
         alt: "Networking",
         caption: "03 // EXECUTIVE RETREAT"
       },
       {
-        url: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800",
+        url: "/images/generated/scene-1.jpg",
         alt: "Strategy",
         caption: "04 // STRATEGY PLANNING"
       }
@@ -190,10 +190,10 @@ export const allCatalogCompanies: CompanyData[] = [
     testimonialsHeading: "Leaders Who Scaled",
     testimonialsRatingText: "4.9/5 Average Rating",
     testimonials: [
-      { name: "Sarah Jenkins", role: "CEO, TechFlow", quote: "BCC completely rewired how I approach scaling. We 10x'd our valuation in under 14 months.", image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200", rating: 5 },
-      { name: "Ahmed Al-Fayed", role: "Founder, Zenith Capital", quote: "The network alone is worth a million dollars. The mentorship is simply priceless.", image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=200", rating: 5 },
-      { name: "Elena Rostova", role: "Director, InnovateX", quote: "I finally have clarity. I'm no longer working in my business, I'm working on my legacy.", image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=200", rating: 5 },
-      { name: "Marcus Thorne", role: "Partner, V-Ventures", quote: "The ethical leadership framework taught here is the missing link in modern entrepreneurship.", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200", rating: 5 }
+      { name: "Sarah Jenkins", role: "CEO, TechFlow", quote: "BCC completely rewired how I approach scaling. We 10x'd our valuation in under 14 months.", image: "/images/generated/portrait-4.jpg", rating: 5 },
+      { name: "Ahmed Al-Fayed", role: "Founder, Zenith Capital", quote: "The network alone is worth a million dollars. The mentorship is simply priceless.", image: "/images/generated/portrait-1.jpg", rating: 5 },
+      { name: "Elena Rostova", role: "Director, InnovateX", quote: "I finally have clarity. I'm no longer working in my business, I'm working on my legacy.", image: "/images/generated/portrait-2.jpg", rating: 5 },
+      { name: "Marcus Thorne", role: "Partner, V-Ventures", quote: "The ethical leadership framework taught here is the missing link in modern entrepreneurship.", image: "/images/generated/portrait-3.jpg", rating: 5 }
     ],
     faqTagline: "FAQ",
     faqHeading: "Frequently\nAsked\nQuestions",
@@ -218,9 +218,9 @@ export const allCatalogCompanies: CompanyData[] = [
     blogsTagline: "INSIGHTS",
     blogsHeading: "Latest Case\nStudies",
     blogs: [
-      { title: "The 5 Pillars of Scaling Without Losing Your Soul", category: "LEADERSHIP", image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=600", date: "OCT 12, 2026" },
-      { title: "How to Restructure Your Cap Table for Series A", category: "FINANCE", image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=600", date: "SEP 28, 2026" },
-      { title: "Building a Board of Directors That Actually Helps", category: "STRATEGY", image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=600", date: "SEP 05, 2026" }
+      { title: "The 5 Pillars of Scaling Without Losing Your Soul", category: "LEADERSHIP", image: "/images/generated/scene-1.jpg", date: "OCT 12, 2026" },
+      { title: "How to Restructure Your Cap Table for Series A", category: "FINANCE", image: "/images/generated/scene-4.jpg", date: "SEP 28, 2026" },
+      { title: "Building a Board of Directors That Actually Helps", category: "STRATEGY", image: "/images/generated/scene-3.jpg", date: "SEP 05, 2026" }
     ],
     story: {
       tagline: "OUR STORY // THE JOURNEY",
@@ -277,7 +277,7 @@ export const allCatalogCompanies: CompanyData[] = [
     slug: "deep_immersion",
     name: "Deep Immersion",
     description: "The award-winning 360-degree flagship life transformation program integrating innovative coaching, spiritual healing, and NLP techniques.",
-    aboutImage: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1200",
+    aboutImage: "/images/generated/scene-2.jpg",
     aboutParagraphs: [
       "Deep Immersion is Dr. Abdussalam Omar's premier life transformation retreat, recognized by CEO Insights as the 'Most Innovative and Sustainable 360-degree Life Transformation Program in India'.",
       "Tailored for high-achieving entrepreneurs and executives, this immersive experience unlocks emotional peace, restores balance in life and family, and aligns personal mastery with outer success."
@@ -291,8 +291,8 @@ export const allCatalogCompanies: CompanyData[] = [
     mission: "To liberate high-performers from chronic burnout and internal conflict, empowering them to live in harmony with family, health, and their deeper spiritual calling.",
     vision: "To cultivate a global movement of self-aware, emotionally grounded leaders who foster peace, love, and integrity in their families and societies.",
     missionVisionImages: [
-      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=600",
-      "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&q=80&w=600"
+      "/images/generated/scene-2.jpg",
+      "/images/generated/scene-2.jpg"
     ],
     faqs: [
       {

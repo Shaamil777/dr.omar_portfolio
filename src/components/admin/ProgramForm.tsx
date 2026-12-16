@@ -117,8 +117,8 @@ export default function ProgramForm({ initialData, isEdit = false }: ProgramForm
       vision:
         "To build a global community of ethical and visionary entrepreneurs who create businesses that serve humanity, sustain growth across generations, and embody the principles of purpose, peace, and prosperity.",
       missionVisionImages: [
-        "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=600",
-        "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=600",
+        "/images/generated/scene-1.jpg",
+        "/images/generated/scene-3.jpg",
       ],
       pillarsTagline: "THE CORE FRAMEWORK",
       pillarsSubtitle: "BCC Pillars",
@@ -143,7 +143,7 @@ export default function ProgramForm({ initialData, isEdit = false }: ProgramForm
       ecosystemTagline: "WHAT YOU GET",
       ecosystemTitle: "The Ecosystem",
       ecosystemMediaImage:
-        "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&q=80&w=1200",
+        "/images/generated/scene-6.jpg",
       features: [
         {
           icon: "users",
@@ -151,7 +151,7 @@ export default function ProgramForm({ initialData, isEdit = false }: ProgramForm
           description:
             "Join an elite network of visionary founders and industry leaders from across the globe.",
           image:
-            "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800",
+            "/images/generated/scene-1.jpg",
         },
         {
           icon: "target",
@@ -159,7 +159,7 @@ export default function ProgramForm({ initialData, isEdit = false }: ProgramForm
           description:
             "1-on-1 guidance from veterans who have scaled multi-million dollar enterprises.",
           image:
-            "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800",
+            "/images/generated/scene-3.jpg",
         },
       ],
       ownedCompaniesTagline: "Dr. Omar's Ecosystem",
@@ -194,12 +194,12 @@ export default function ProgramForm({ initialData, isEdit = false }: ProgramForm
       ],
       gallery: [
         {
-          url: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80&w=800",
+          url: "/images/generated/scene-3.jpg",
           alt: "Mentorship Session",
           caption: "01 // ONE-ON-ONE MENTORSHIP",
         },
         {
-          url: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800",
+          url: "/images/generated/scene-3.jpg",
           alt: "Masterclass",
           caption: "02 // GLOBAL MASTERCLASS",
         },
@@ -220,7 +220,7 @@ export default function ProgramForm({ initialData, isEdit = false }: ProgramForm
           quote:
             "BCC completely rewired how I approach scaling. We 10x'd our valuation in under 14 months.",
           image:
-            "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200",
+            "/images/generated/portrait-4.jpg",
           rating: 5,
         },
       ],
@@ -242,7 +242,7 @@ export default function ProgramForm({ initialData, isEdit = false }: ProgramForm
           description:
             "An experienced perspective on maintaining balance and values while driving exponential corporate valuation.",
           image:
-            "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=600",
+            "/images/generated/scene-1.jpg",
           date: "OCT 12, 2026",
         },
       ],
@@ -1192,7 +1192,7 @@ export default function ProgramForm({ initialData, isEdit = false }: ProgramForm
                       title: "New Ecosystem Benefit",
                       description: "Detailed description of what the member receives...",
                       image:
-                        "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800",
+                        "/images/generated/scene-1.jpg",
                       icon: "users",
                     },
                   ],
@@ -1250,7 +1250,7 @@ export default function ProgramForm({ initialData, isEdit = false }: ProgramForm
                 type="text"
                 value={formData.ecosystemMediaImage || ""}
                 onChange={(e) => setFormData({ ...formData, ecosystemMediaImage: e.target.value })}
-                placeholder="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d..."
+                placeholder="/images/generated/scene-6.jpg"
                 className="flex-1 bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white"
               />
               <label className="px-3.5 py-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold rounded-xl flex items-center gap-1.5 cursor-pointer">
@@ -1866,7 +1866,7 @@ export default function ProgramForm({ initialData, isEdit = false }: ProgramForm
                   gallery: [
                     ...(formData.gallery || []),
                     {
-                      url: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80&w=800",
+                      url: "/images/generated/scene-3.jpg",
                       alt: "Photo Description",
                       caption: "01 // MOMENT TITLE",
                     },
@@ -2113,7 +2113,7 @@ export default function ProgramForm({ initialData, isEdit = false }: ProgramForm
                       role: "Founder & CEO",
                       quote: "The programme gave me unmatched clarity and structure...",
                       image:
-                        "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200",
+                        "/images/generated/portrait-4.jpg",
                       rating: 5,
                     },
                   ],
@@ -2457,7 +2457,7 @@ export default function ProgramForm({ initialData, isEdit = false }: ProgramForm
                         category: "LEADERSHIP",
                         description: "Short perspective excerpt...",
                         image:
-                          "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=600",
+                          "/images/generated/scene-1.jpg",
                         date: "OCT 12, 2026",
                       },
                     ],

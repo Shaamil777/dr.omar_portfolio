@@ -14,8 +14,8 @@ export default function ProgrammeBlog({ company }: { company: CompanyData }) {
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
 
   const defaultBlogs: NonNullable<CompanyData['blogs']> = [
-    { title: "HOW TO BRIEF TALENT WITHOUT WASTING TIME ON SET", description: "An experienced producer’s guide to briefing talent in a way that improves performance and keeps shoots on schedule.", image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=1200" },
-    { title: "FILMING PERMITS IN AUSTRALIA", description: "Permits, permissions and public space use are the most common causes of shoot delays in Australia. This post explains when you need a permit, how much it costs, and how we handle it for clients.", image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=1200" },
+    { title: "HOW TO BRIEF TALENT WITHOUT WASTING TIME ON SET", description: "An experienced producer’s guide to briefing talent in a way that improves performance and keeps shoots on schedule.", image: "/images/generated/scene-1.jpg" },
+    { title: "FILMING PERMITS IN AUSTRALIA", description: "Permits, permissions and public space use are the most common causes of shoot delays in Australia. This post explains when you need a permit, how much it costs, and how we handle it for clients.", image: "/images/generated/scene-3.jpg" },
   ];
 
   const blogs = company.blogs || defaultBlogs;

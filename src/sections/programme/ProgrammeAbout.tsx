@@ -70,7 +70,7 @@ export default function ProgrammeAbout({ company }: { company: CompanyData }) {
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image 
-          src={company.aboutImage || "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=2000"}
+          src={company.aboutImage || "/images/generated/scene-3.jpg"}
           alt={`${company.name} Background`}
           fill
           className="object-cover object-[center_30%]"
