@@ -38,39 +38,39 @@ export default async function BlogPostPage({
         </Link>
       </div>
 
-      <div className="container mx-auto max-w-4xl">
+      <div className="container mx-auto max-w-3xl">
         {/* Category & Meta */}
-        <div className="flex flex-wrap items-center gap-3 mb-6">
-          <span className="font-courier text-[#CD1D1D] font-bold text-xs sm:text-sm tracking-widest uppercase bg-[#CD1D1D]/10 px-3 py-1 rounded-md">
+        <div className="flex flex-wrap items-center gap-3 mb-5 text-xs sm:text-sm text-zinc-500 font-normal">
+          <span className="text-[#CD1D1D] tracking-wide uppercase">
             {blog.category}
           </span>
-          <span className="w-1.5 h-1.5 rounded-full bg-zinc-300" />
-          <span className="font-courier text-zinc-500 font-bold text-xs sm:text-sm tracking-widest uppercase flex items-center gap-1.5">
+          <span className="w-1 h-1 rounded-full bg-zinc-300" />
+          <span className="flex items-center gap-1.5">
             <Calendar className="w-3.5 h-3.5" />
             {blog.date}
           </span>
-          <span className="w-1.5 h-1.5 rounded-full bg-zinc-300" />
-          <span className="font-courier text-zinc-500 font-bold text-xs sm:text-sm tracking-widest uppercase flex items-center gap-1.5">
+          <span className="w-1 h-1 rounded-full bg-zinc-300" />
+          <span className="flex items-center gap-1.5">
             <Clock className="w-3.5 h-3.5" />
             {blog.readTime || "5 min read"}
           </span>
         </div>
 
-        {/* Title */}
-        <h1 className="font-helvetica font-black text-3xl sm:text-5xl lg:text-[2.65rem] xl:text-5xl 2xl:text-6xl text-[#111] tracking-tight leading-[1.08] 2xl:leading-[1.05] mb-8 lg:mb-6 2xl:mb-8">
+        {/* Title (Only normal bold text) */}
+        <h1 className="font-helvetica font-bold text-2xl sm:text-4xl lg:text-[2.25rem] 2xl:text-[2.75rem] text-[#111] tracking-tight leading-[1.18] mb-6">
           {blog.title}
         </h1>
 
         {/* Excerpt / Lead */}
         {blog.excerpt && (
-          <p className="font-helvetica text-lg sm:text-2xl lg:text-xl 2xl:text-2xl text-zinc-600 font-medium leading-relaxed mb-10 lg:mb-8 2xl:mb-10 border-l-4 border-[#CD1D1D] pl-6 italic">
+          <p className="font-helvetica font-normal text-base sm:text-lg text-zinc-600 leading-relaxed mb-8">
             {blog.excerpt}
           </p>
         )}
 
         {/* Cover Image */}
         {blog.img && (
-          <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden shadow-2xl mb-14 bg-zinc-200">
+          <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden shadow-md mb-10 bg-zinc-200">
             <Image
               src={blog.img}
               alt={blog.title}
@@ -82,24 +82,25 @@ export default async function BlogPostPage({
         )}
 
         {/* Article Body */}
-        <div className="prose prose-lg max-w-none font-helvetica space-y-6 text-zinc-800 leading-relaxed text-base sm:text-lg">
-          {paragraphs.map((p, idx) => {
+        <div className="max-w-none font-helvetica font-normal space-y-5 text-zinc-700 leading-[1.8] text-[15px] sm:text-base">
+          {paragraphs.map((raw, idx) => {
+            const p = raw.replace(/\*\*/g, "");
             if (p.startsWith("### ")) {
               return (
-                <h3 key={idx} className="font-bold text-2xl text-[#111] pt-6 mb-2 tracking-tight">
+                <h3 key={idx} className="font-medium text-lg sm:text-xl text-[#111] pt-4 mb-1">
                   {p.replace("### ", "")}
                 </h3>
               );
             }
             if (p.startsWith("## ")) {
               return (
-                <h2 key={idx} className="font-bold text-3xl text-[#111] pt-8 mb-3 tracking-tight">
+                <h2 key={idx} className="font-medium text-xl sm:text-2xl text-[#111] pt-5 mb-2">
                   {p.replace("## ", "")}
                 </h2>
               );
             }
             return (
-              <p key={idx} className="leading-relaxed">
+              <p key={idx} className="leading-[1.8] whitespace-pre-line">
                 {p}
               </p>
             );
@@ -107,24 +108,24 @@ export default async function BlogPostPage({
         </div>
 
         {/* Author Byline */}
-        <div className="mt-16 pt-8 border-t border-zinc-300 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-[#CD1D1D] text-white flex items-center justify-center font-bold text-xl">
+        <div className="mt-14 pt-6 border-t border-zinc-200 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-full bg-[#CD1D1D] text-white flex items-center justify-center font-medium text-base">
               Ω
             </div>
             <div>
-              <div className="font-helvetica font-bold text-base text-[#111]">
+              <div className="font-helvetica font-medium text-sm sm:text-base text-[#111]">
                 {blog.author || "Dr. Abdussalam Omar"}
               </div>
-              <div className="text-xs text-zinc-500 font-mono tracking-wider uppercase">
-                Global Leadership Coach & Strategist
+              <div className="text-xs text-zinc-500">
+                Global Leadership Coach &amp; Strategist
               </div>
             </div>
           </div>
 
           <Link
             href="/blogs"
-            className="px-5 py-2.5 rounded-full bg-[#111] text-white font-bold text-xs uppercase tracking-wider hover:bg-[#CD1D1D] transition-colors"
+            className="px-4 py-2 rounded-full bg-[#111] text-white font-medium text-xs tracking-wider uppercase hover:bg-[#CD1D1D] transition-colors shrink-0"
           >
             All Articles
           </Link>

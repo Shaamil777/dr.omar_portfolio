@@ -79,7 +79,7 @@ export default function BlogsHero() {
         {/* Featured / Accent Image */}
         <div className="hero-image relative w-full h-[25vh] md:h-[40vh] lg:h-[36vh] 2xl:h-[40vh] rounded-[2rem] overflow-hidden group cursor-pointer shadow-2xl">
           <Image 
-            src="https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=2000"
+            src="/images/blogs/blog-5.jpg"
             alt="Blogs Featured"
             fill
             className="object-cover grayscale lg:group-hover:grayscale-0 transition-all duration-700 ease-out lg:group-hover:scale-105"

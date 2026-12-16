@@ -25,12 +25,12 @@ export default function Blogs() {
   const y6 = useTransform(scrollYProgress, [0.7, 1], ["120vh", "-120vh"]);
 
   const cards = [
-    { y: y1, className: "left-[10%] md:left-[8%] lg:left-[8%] xl:left-[10%] 2xl:left-[5%]", title: "The protection that is rarely spoken of...", img: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=600&q=80" },
-    { y: y2, className: "right-[10%] md:right-[8%] lg:right-[8%] xl:right-[10%] 2xl:right-[10%]", title: "5 Tips for excelling as an executive protection subcontractor", img: "https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?q=80&w=600" },
-    { y: y3, className: "left-[18%] md:left-[16%] lg:left-[14%] xl:left-[16%] 2xl:left-[20%]", title: "Navigating high-risk environments with precision", img: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=80" },
-    { y: y4, className: "right-[18%] md:right-[16%] lg:right-[14%] xl:right-[16%] 2xl:right-[25%]", title: "The future of tactical security technology", img: "https://images.unsplash.com/photo-1517420704952-d9f39e95b43e?q=80&w=600" },
-    { y: y5, className: "left-[14%] md:left-[11%] lg:left-[11%] xl:left-[13%] 2xl:left-[10%]", title: "Mastering situational awareness in urban settings", img: "https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=600" },
-    { y: y6, className: "right-[14%] md:right-[11%] lg:right-[11%] xl:right-[13%] 2xl:right-[15%]", title: "Strategic planning for VIP transport and logistics", img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80" },
+    { y: y1, className: "left-[10%] md:left-[8%] lg:left-[8%] xl:left-[10%] 2xl:left-[5%]", title: "The protection that is rarely spoken of...", img: "/images/blogs/blog-1.jpg" },
+    { y: y2, className: "right-[10%] md:right-[8%] lg:right-[8%] xl:right-[10%] 2xl:right-[10%]", title: "5 Tips for excelling as an executive protection subcontractor", img: "/images/blogs/blog-2.jpg" },
+    { y: y3, className: "left-[18%] md:left-[16%] lg:left-[14%] xl:left-[16%] 2xl:left-[20%]", title: "Navigating high-risk environments with precision", img: "/images/blogs/blog-3.jpg" },
+    { y: y4, className: "right-[18%] md:right-[16%] lg:right-[14%] xl:right-[16%] 2xl:right-[25%]", title: "The future of tactical security technology", img: "/images/blogs/blog-4.jpg" },
+    { y: y5, className: "left-[14%] md:left-[11%] lg:left-[11%] xl:left-[13%] 2xl:left-[10%]", title: "Mastering situational awareness in urban settings", img: "/images/blogs/blog-5.jpg" },
+    { y: y6, className: "right-[14%] md:right-[11%] lg:right-[11%] xl:right-[13%] 2xl:right-[15%]", title: "Strategic planning for VIP transport and logistics", img: "/images/blogs/blog-6.jpg" },
   ];
 
   return (
