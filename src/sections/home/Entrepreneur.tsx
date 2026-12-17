@@ -11,7 +11,7 @@ const companies = [
     name: "BCC - SINCE 2020", 
     description: "An annual mentorship and business networking ecosystem designed to help entrepreneurs structure scalable growth.",
     image: "/images/generated/scene-1.jpg",
-    logo: "/logos/BCC/bcc_light.png",
+    logo: "/logos/BCC/bcc new logo.png",
     color: "#8E1624", 
   },
   {
@@ -59,7 +59,7 @@ const companies = [
     id: "teens_immersion",
     name: "TEENS IMMERSION", 
     description: "A transformative experience for teenagers aged 14 to 19, exploring potential and developing resilience.",
-    image: "/images/generated/scene-5.jpg",
+    image: "/images/generated/scene-6.jpg",
     logo: "/logos/TI/ti_light.png",
     color: "#7E1633", 
   },

@@ -292,7 +292,7 @@ export const allCatalogCompanies: CompanyData[] = [
     vision: "To cultivate a global movement of self-aware, emotionally grounded leaders who foster peace, love, and integrity in their families and societies.",
     missionVisionImages: [
       "/images/generated/scene-2.jpg",
-      "/images/generated/scene-2.jpg"
+      "/images/about/travel.webp"
     ],
     faqs: [
       {

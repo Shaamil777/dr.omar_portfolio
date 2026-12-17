@@ -44,17 +44,33 @@ import Link from "next/link";
 
 const programImages = [
   "/images/generated/scene-1.jpg",
+  "/images/generated/scene-2.jpg",
   "/images/generated/scene-3.jpg",
   "/images/generated/scene-4.jpg",
-  "/images/generated/scene-1.jpg",
-  "/images/generated/scene-2.jpg",
+  "/images/generated/scene-5.jpg",
   "/images/generated/scene-6.jpg",
 ];
 
 const programCustomImages: Record<string, [string, string]> = {
+  bcc: [
+    "/images/generated/scene-1.jpg",
+    "/images/programmes/bcc-about-bg.webp",
+  ],
+  deep_immersion: [
+    "/images/generated/scene-2.jpg",
+    "/images/about/travel.webp",
+  ],
+  hea: [
+    "/images/generated/scene-3.jpg",
+    "/images/about/hea.webp",
+  ],
   business_immersion: [
     "/images/programmes/highlite1.webp",
     "/images/programmes/highlite2.webp",
+  ],
+  oathmen: [
+    "/images/generated/scene-4.jpg",
+    "/images/about/oathman.webp",
   ],
 };
 
@@ -216,7 +232,18 @@ export default function Programmes() {
                 <div className="relative z-10 bg-[#FAF8F5] border-[2px] border-[#e4e0d5] rounded-[2rem] p-8 md:p-10 lg:p-7 xl:p-8 2xl:p-10 flex flex-col justify-between transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] lg:group-hover:-translate-y-12 lg:group-hover:-rotate-2 lg:group-hover:scale-[1.03] lg:group-hover:shadow-[0_40px_80px_rgba(0,0,0,0.15)] lg:group-hover:border-[#111] h-full min-h-[380px] md:min-h-[420px] lg:min-h-[320px] xl:min-h-[350px] 2xl:min-h-[420px] w-full transform-gpu origin-bottom">
                   <div>
                     <div className="mb-10 lg:mb-6 xl:mb-7 2xl:mb-10 text-[#111]">
-                      <AbstractIcon index={i} />
+                      {prog.id === "bcc" ? (
+                        <div className="relative h-12 w-36">
+                          <Image
+                            src="/logos/BCC/bcc new logo.png"
+                            alt="Business Coaching Club Logo"
+                            fill
+                            className="object-contain object-left"
+                          />
+                        </div>
+                      ) : (
+                        <AbstractIcon index={i} />
+                      )}
                     </div>
                     <h2 className="font-helvetica font-bold text-3xl md:text-4xl lg:text-2xl xl:text-[1.7rem] 2xl:text-4xl uppercase leading-[0.95] 2xl:leading-[0.9] tracking-normal mb-6 lg:mb-4 2xl:mb-6 text-[#111]">
                         {prog.name}
