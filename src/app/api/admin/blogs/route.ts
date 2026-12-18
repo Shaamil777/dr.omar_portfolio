@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getBlogs, saveBlog, BlogPost } from "@/lib/storage";
 import { getAdminSession } from "@/lib/auth";
+import { cmsError, revalidateSite } from "@/lib/cms-api";
 
 export async function GET() {
   try {
@@ -52,12 +53,10 @@ export async function POST(request: Request) {
       programSlug: body.programSlug || "all",
     });
 
+    revalidateSite();
     return NextResponse.json({ success: true, data: newBlog }, { status: 201 });
   } catch (error) {
     console.error("Error creating blog:", error);
-    return NextResponse.json(
-      { error: "Failed to create blog post" },
-      { status: 500 }
-    );
+    return cmsError(error, "Failed to create blog post");
   }
 }

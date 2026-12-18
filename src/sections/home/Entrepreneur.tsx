@@ -4,70 +4,23 @@ import React, { useRef, useEffect, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
-
-const companies = [
-  {
-    id: "bcc",
-    name: "BCC - SINCE 2020", 
-    description: "An annual mentorship and business networking ecosystem designed to help entrepreneurs structure scalable growth.",
-    image: "/images/generated/scene-1.jpg",
-    logo: "/logos/BCC/bcc new logo.png",
-    color: "#8E1624", 
-  },
-  {
-    id: "deep_immersion",
-    name: "DEEP IMMERSION", 
-    description: "The flagship life transformation program integrating innovative coaching, holistic healing, and NLP techniques.",
-    image: "/images/generated/scene-2.jpg",
-    logo: "/logos/DI/di_light.png",
-    color: "#52111B", 
-  },
-  {
-    id: "hea",
-    name: "HEA - SINCE 2010", 
-    description: "The most sought-after coaching, counselling, and training & development provider in the Middle East and India.",
-    image: "/images/generated/scene-3.jpg",
-    logo: "/logos/HEA/hea_light.png",
-    color: "#083663", 
-  },
-  {
-    id: "business_immersion",
-    name: "BUSINESS IMMERSION", 
-    description: "A residential program exclusively designed for business owners and leaders, focusing on productivity and leadership.",
-    image: "/images/programmes/highlite1.webp",
-    logo: "/logos/BI/bi_light.png", 
-    color: "#1B2E3C", 
-    imagePosition: "center 30%",
-  },
-  {
-    id: "oathmen",
-    name: "OATHMEN", 
-    description: "A premier initiative crafting future leaders with resilience, ethics, and strategic discipline.",
-    image: "/images/generated/scene-4.jpg",
-    logo: "/logos/OATHMEN/oathmen_light.png", 
-    color: "#08362D", 
-  },
-  {
-    id: "youth_immersion",
-    name: "YOUTH IMMERSION", 
-    description: "A transformative immersion program for young adults focused on purpose-discovery, personal growth, and clarity.",
-    image: "/images/generated/scene-5.jpg",
-    logo: "/logos/YI/yi_light.png",
-    color: "#121214", 
-  },
-  {
-    id: "teens_immersion",
-    name: "TEENS IMMERSION", 
-    description: "A transformative experience for teenagers aged 14 to 19, exploring potential and developing resilience.",
-    image: "/images/generated/scene-6.jpg",
-    logo: "/logos/TI/ti_light.png",
-    color: "#7E1633", 
-  },
-];
+import { DEFAULT_VENTURES, type Venture } from "@/constants/siteContent";
 
 export default function Entrepreneur() {
+  const [companies, setCompanies] = useState<Venture[]>(DEFAULT_VENTURES);
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    fetch("/api/admin/site-content?key=ventures")
+      .then((res) => res.json())
+      .then((json) => {
+        if (json.success && Array.isArray(json.data) && json.data.length > 0) {
+          setCompanies(json.data);
+        }
+      })
+      .catch(() => {});
+  }, []);
   
   const [activeIndex, setActiveIndex] = useState(1);
   const [cursorPos, setCursorPos] = useState({ x: -100, y: -100 });
@@ -207,7 +160,7 @@ export default function Entrepreneur() {
         );
       }
     };
-  }, []);
+  }, [companies]);
 
   return (
     <section ref={sectionRef} id="entrepreneur-section" style={{ backgroundColor: companies[0].color }} className="text-white h-[100vh] relative overflow-hidden pt-4 md:pt-12 lg:pt-6 flex flex-col justify-center cursor-default">

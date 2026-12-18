@@ -1,57 +1,25 @@
 'use client';
 
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import Image from 'next/image';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
-
-const testimonials = [
-  {
-    id: 1,
-    quote: "Dr. Omar's coaching changed the way I lead my business and my life. His insights helped me scale with clarity and confidence.",
-    name: "FAISAL K.",
-    position: "Founder, Techvista Solutions",
-    image: "/images/generated/portrait-1.jpg"
-  },
-  {
-    id: 2,
-    quote: "A truly transformative experience. I learned to lead with purpose, build a strong team, and create real impact.",
-    name: "SANA M.",
-    position: "CEO, Elevate Consultancy",
-    image: "/images/generated/portrait-2.jpg"
-  },
-  {
-    id: 3,
-    quote: "The leadership program helped our organization align our values with our vision. The results have been extraordinary.",
-    name: "RAMESH P.",
-    position: "COO, GreenField Group",
-    image: "/images/generated/portrait-3.jpg"
-  },
-  {
-    id: 4,
-    quote: "Dr. Omar has a rare ability to unlock potential in people. His guidance was the turning point in my entrepreneurial journey.",
-    name: "NIDHA A.",
-    position: "Founder, StyleRoute",
-    image: "/images/generated/portrait-4.jpg"
-  },
-  {
-    id: 5,
-    quote: "An exceptional mentor and strategist. The frameworks I learned are now the foundation of our company's culture.",
-    name: "DAVID L.",
-    position: "Director, Apex Innovations",
-    image: "/images/generated/portrait-5.jpg"
-  },
-  {
-    id: 6,
-    quote: "His strategic transformation methods were exactly what we needed to break through our growth plateau. Highly recommended.",
-    name: "ELENA R.",
-    position: "VP of Growth, Synergy Tech",
-    image: "/images/generated/portrait-6.jpg"
-  }
-];
+import { DEFAULT_HOME_TESTIMONIALS, type HomeTestimonial } from '@/constants/siteContent';
 
 export default function Testimonial() {
+  const [testimonials, setTestimonials] = useState<HomeTestimonial[]>(DEFAULT_HOME_TESTIMONIALS);
   const containerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    fetch("/api/admin/site-content?key=homeTestimonials")
+      .then((res) => res.json())
+      .then((json) => {
+        if (json.success && Array.isArray(json.data) && json.data.length > 0) {
+          setTestimonials(json.data);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -85,7 +53,7 @@ export default function Testimonial() {
     }, containerRef);
     
     return () => ctx.revert();
-  }, []);
+  }, [testimonials]);
 
   return (
     <section ref={containerRef} id="testimonials" className="w-full bg-[#FAF8F5] text-[#111] relative pt-24 md:pt-48 lg:pt-28 xl:pt-32 2xl:pt-48 pb-32 lg:pb-24 2xl:pb-32 border-t-2 border-[#111]/5">

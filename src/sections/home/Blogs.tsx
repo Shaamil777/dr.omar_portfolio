@@ -1,11 +1,47 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 
+const CARD_SLOTS = [
+  "left-[10%] md:left-[8%] lg:left-[8%] xl:left-[10%] 2xl:left-[5%]",
+  "right-[10%] md:right-[8%] lg:right-[8%] xl:right-[10%] 2xl:right-[10%]",
+  "left-[18%] md:left-[16%] lg:left-[14%] xl:left-[16%] 2xl:left-[20%]",
+  "right-[18%] md:right-[16%] lg:right-[14%] xl:right-[16%] 2xl:right-[25%]",
+  "left-[14%] md:left-[11%] lg:left-[11%] xl:left-[13%] 2xl:left-[10%]",
+  "right-[14%] md:right-[11%] lg:right-[11%] xl:right-[13%] 2xl:right-[15%]",
+];
+
+const DEFAULT_BLOG_CARDS = [
+  { slug: "the-protection-that-is-rarely-spoken-of", title: "The protection that is rarely spoken of...", img: "/images/blogs/blog-1.jpg" },
+  { slug: "5-tips-for-excelling-as-an-executive-protection-subcontractor", title: "5 Tips for excelling as an executive protection subcontractor", img: "/images/blogs/blog-2.jpg" },
+  { slug: "navigating-high-risk-environments-with-precision", title: "Navigating high-risk environments with precision", img: "/images/blogs/blog-3.jpg" },
+  { slug: "the-future-of-tactical-security-technology", title: "The future of tactical security technology", img: "/images/blogs/blog-4.jpg" },
+  { slug: "mastering-situational-awareness-in-urban-settings", title: "Mastering situational awareness in urban settings", img: "/images/blogs/blog-5.jpg" },
+  { slug: "strategic-planning-for-vip-transport-and-logistics", title: "Strategic planning for VIP transport and logistics", img: "/images/blogs/blog-6.jpg" },
+];
+
 export default function Blogs() {
   const containerRef = useRef<HTMLElement>(null);
+  const [blogItems, setBlogItems] = useState(DEFAULT_BLOG_CARDS);
+
+  useEffect(() => {
+    fetch("/api/admin/blogs")
+      .then((res) => res.json())
+      .then((json) => {
+        if (json.success && Array.isArray(json.data) && json.data.length > 0) {
+          setBlogItems(
+            json.data.slice(0, 6).map((b: { slug?: string; id?: string; title: string; img?: string }) => ({
+              slug: b.slug || b.id || "",
+              title: b.title,
+              img: b.img || "/images/blogs/blog-1.jpg",
+            }))
+          );
+        }
+      })
+      .catch(() => {});
+  }, []);
   
   // Track scroll over a large height (400vh) to create the sticky scroll effect
   const { scrollYProgress } = useScroll({
@@ -24,14 +60,14 @@ export default function Blogs() {
   const y5 = useTransform(scrollYProgress, [0.55, 0.9], ["120vh", "-120vh"]);
   const y6 = useTransform(scrollYProgress, [0.7, 1], ["120vh", "-120vh"]);
 
-  const cards = [
-    { y: y1, className: "left-[10%] md:left-[8%] lg:left-[8%] xl:left-[10%] 2xl:left-[5%]", title: "The protection that is rarely spoken of...", img: "/images/blogs/blog-1.jpg" },
-    { y: y2, className: "right-[10%] md:right-[8%] lg:right-[8%] xl:right-[10%] 2xl:right-[10%]", title: "5 Tips for excelling as an executive protection subcontractor", img: "/images/blogs/blog-2.jpg" },
-    { y: y3, className: "left-[18%] md:left-[16%] lg:left-[14%] xl:left-[16%] 2xl:left-[20%]", title: "Navigating high-risk environments with precision", img: "/images/blogs/blog-3.jpg" },
-    { y: y4, className: "right-[18%] md:right-[16%] lg:right-[14%] xl:right-[16%] 2xl:right-[25%]", title: "The future of tactical security technology", img: "/images/blogs/blog-4.jpg" },
-    { y: y5, className: "left-[14%] md:left-[11%] lg:left-[11%] xl:left-[13%] 2xl:left-[10%]", title: "Mastering situational awareness in urban settings", img: "/images/blogs/blog-5.jpg" },
-    { y: y6, className: "right-[14%] md:right-[11%] lg:right-[11%] xl:right-[13%] 2xl:right-[15%]", title: "Strategic planning for VIP transport and logistics", img: "/images/blogs/blog-6.jpg" },
-  ];
+  const yValues = [y1, y2, y3, y4, y5, y6];
+  const cards = blogItems.map((b, i) => ({
+    y: yValues[i % yValues.length],
+    className: CARD_SLOTS[i % CARD_SLOTS.length],
+    slug: b.slug,
+    title: b.title,
+    img: b.img,
+  }));
 
   return (
     <section ref={containerRef} id="insights" className="relative h-[400vh] bg-[#FAF8F5] text-[#111]">
@@ -64,7 +100,7 @@ export default function Blogs() {
 
         {/* Content (Title, Text, Button) */}
         <div className="relative z-30 flex flex-col items-center text-center px-4 max-w-2xl pointer-events-auto py-5">
-          <div className="font-helvetica font-bold text-lg md:text-xl lg:text-base 2xl:text-xl mb-4 lg:mb-3 2xl:mb-4 text-[#CD1D1D]">(5)</div>
+          <div className="font-helvetica font-bold text-lg md:text-xl lg:text-base 2xl:text-xl mb-4 lg:mb-3 2xl:mb-4 text-[#CD1D1D]">({blogItems.length})</div>
           <h2 className="text-[#111] font-helvetica font-black text-5xl md:text-7xl lg:text-[3.75rem] xl:text-[4.5rem] 2xl:text-[6rem] uppercase leading-[0.88] 2xl:leading-[0.85] tracking-normal mb-6 lg:mb-4 2xl:mb-6 mix-blend-multiply">
             LATEST<br/>INSIGHTS
           </h2>

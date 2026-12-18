@@ -14,6 +14,8 @@ import {
   ArrowRight,
   Sparkles,
   CheckCircle,
+  Image as ImageIcon,
+  SlidersHorizontal,
 } from "lucide-react";
 
 export default function AdminDashboardPage() {
@@ -72,6 +74,20 @@ export default function AdminDashboardPage() {
             >
               <PenTool className="w-4 h-4" />
               Write New Blog
+            </Link>
+            <Link
+              href="/admin/site-content"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-bold border border-zinc-700 transition-all"
+            >
+              <SlidersHorizontal className="w-4 h-4" />
+              Ventures &amp; Testimonials
+            </Link>
+            <Link
+              href="/admin/media"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-bold border border-zinc-700 transition-all"
+            >
+              <ImageIcon className="w-4 h-4" />
+              Media Library
             </Link>
           </div>
         </div>
@@ -142,7 +158,7 @@ export default function AdminDashboardPage() {
             Fully Operational
           </div>
           <p className="text-xs text-zinc-400 mt-1">
-            Next.js App Router • JSON Storage Store
+            SQL Database • Cloudinary Media Storage
           </p>
           <Link
             href="/"

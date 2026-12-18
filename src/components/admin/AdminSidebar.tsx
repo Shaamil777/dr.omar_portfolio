@@ -9,6 +9,8 @@ import {
   FilePlus,
   BookOpen,
   PenTool,
+  Image as ImageIcon,
+  SlidersHorizontal,
   ExternalLink,
   LogOut,
   Shield,
@@ -59,6 +61,18 @@ export default function AdminSidebar() {
       href: "/admin/blogs/new",
       icon: PenTool,
       exact: true,
+    },
+    {
+      label: "Site Content",
+      href: "/admin/site-content",
+      icon: SlidersHorizontal,
+      exact: false,
+    },
+    {
+      label: "Media Library",
+      href: "/admin/media",
+      icon: ImageIcon,
+      exact: false,
     },
   ];
 

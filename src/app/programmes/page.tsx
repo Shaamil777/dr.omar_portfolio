@@ -217,7 +217,10 @@ export default function ProgrammesListingPage() {
            {programs.map((company, i) => {
              const defaultImg1 = programImages[(i * 2) % programImages.length];
              const defaultImg2 = programImages[(i * 2 + 1) % programImages.length];
-             const [img1, img2] = programCustomImages[company.slug] || [defaultImg1, defaultImg2];
+             const fallbackPair = programCustomImages[company.slug] || [defaultImg1, defaultImg2];
+             const img1 = company.cardImages?.[0] || fallbackPair[0];
+             const img2 = company.cardImages?.[1] || fallbackPair[1];
+             const bgImg = company.cardBgImage;
 
              return (
                <Link 
@@ -237,28 +240,31 @@ export default function ProgrammesListingPage() {
                   </div>
 
                   {/* Main Card */}
-                  <div className="relative z-10 bg-[#FAF8F5] border-[2px] border-[#e4e0d5] rounded-[2rem] p-8 md:p-10 lg:p-7 xl:p-8 2xl:p-10 flex flex-col justify-between transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] lg:group-hover:-translate-y-12 lg:group-hover:-rotate-2 lg:group-hover:scale-[1.03] lg:group-hover:shadow-[0_40px_80px_rgba(0,0,0,0.15)] lg:group-hover:border-[#111] h-full min-h-[380px] md:min-h-[420px] lg:min-h-[320px] xl:min-h-[350px] 2xl:min-h-[420px] w-full transform-gpu origin-bottom">
-                    <div>
+                  <div className="relative z-10 bg-[#FAF8F5] border-[2px] border-[#e4e0d5] rounded-[2rem] overflow-hidden p-8 md:p-10 lg:p-7 xl:p-8 2xl:p-10 flex flex-col justify-between transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] lg:group-hover:-translate-y-12 lg:group-hover:-rotate-2 lg:group-hover:scale-[1.03] lg:group-hover:shadow-[0_40px_80px_rgba(0,0,0,0.15)] lg:group-hover:border-[#111] h-full min-h-[380px] md:min-h-[420px] lg:min-h-[320px] xl:min-h-[350px] 2xl:min-h-[420px] w-full transform-gpu origin-bottom">
+                    {/* Transparent Background Image */}
+                    {bgImg && (
+                      <div className="absolute inset-0 z-0 pointer-events-none select-none">
+                        <Image
+                          src={bgImg}
+                          alt=""
+                          fill
+                          sizes="(max-width: 768px) 100vw, 33vw"
+                          className="object-cover opacity-[0.30] lg:group-hover:opacity-[0.40] lg:group-hover:scale-105 transition-all duration-700 ease-out"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-b from-[#FAF8F5]/55 via-[#FAF8F5]/30 to-[#FAF8F5]/75" />
+                      </div>
+                    )}
+
+                    <div className="relative z-10">
                       <div className="mb-10 lg:mb-6 xl:mb-7 2xl:mb-10 text-[#111]">
-                        {company.slug === "bcc" ? (
-                          <div className="relative h-12 w-36">
-                            <Image
-                              src="/logos/BCC/bcc new logo.png"
-                              alt="Business Coaching Club Logo"
-                              fill
-                              className="object-contain object-left"
-                            />
-                          </div>
-                        ) : (
-                          <AbstractIcon index={i} />
-                        )}
+                        <AbstractIcon index={i} />
                       </div>
                       <h2 className="font-helvetica font-bold text-3xl md:text-4xl lg:text-2xl xl:text-[1.7rem] 2xl:text-4xl leading-[0.95] 2xl:leading-[0.9] tracking-normal mb-6 lg:mb-4 2xl:mb-6 text-[#111]">
                           {company.name}
                       </h2>
                     </div>
                     
-                    <div>
+                    <div className="relative z-10">
                       <p className="font-helvetica font-medium text-zinc-600 text-sm md:text-base lg:text-[13.5px] xl:text-[14.5px] 2xl:text-base leading-relaxed line-clamp-4">
                         {company.description}
                       </p>

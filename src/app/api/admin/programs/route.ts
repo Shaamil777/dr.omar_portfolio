@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getPrograms, saveProgram } from "@/lib/storage";
 import { getAdminSession } from "@/lib/auth";
+import { cmsError, revalidateSite } from "@/lib/cms-api";
 import { CompanyData } from "@/constants/companies";
 
 export async function GET() {
@@ -73,12 +74,10 @@ export async function POST(request: Request) {
     };
 
     const saved = await saveProgram(completeProgram);
+    revalidateSite();
     return NextResponse.json({ success: true, data: saved }, { status: 201 });
   } catch (error) {
     console.error("Error creating program:", error);
-    return NextResponse.json(
-      { error: "Failed to create program" },
-      { status: 500 }
-    );
+    return cmsError(error, "Failed to create program");
   }
 }

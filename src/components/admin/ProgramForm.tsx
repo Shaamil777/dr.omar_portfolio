@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import ImageUploadField from "@/components/admin/ImageUploadField";
 
 interface ProgramFormProps {
   initialData?: CompanyData;
@@ -567,6 +568,73 @@ export default function ProgramForm({ initialData, isEdit = false }: ProgramForm
             />
           </div>
 
+          {/* Hero Visuals & Card Branding (CMS Managed) */}
+          <div className="pt-6 border-t border-zinc-800 space-y-5">
+            <div>
+              <h4 className="text-sm font-bold text-white uppercase tracking-wider">
+                Hero Visuals, Logo &amp; Listing Card Images
+              </h4>
+              <p className="text-xs text-zinc-400">
+                Upload new photos directly to Cloudinary or pick existing images from the Media Library for the Hero banner, marquee logo, and Home/Programmes pop-out hover cards.
+              </p>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">
+                Hero Tagline
+              </label>
+              <input
+                type="text"
+                value={formData.heroTagline || ""}
+                onChange={(e) => setFormData({ ...formData, heroTagline: e.target.value })}
+                placeholder="e.g. FLAGSHIP EXECUTIVE PROGRAMME"
+                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#CD1D1D]"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <ImageUploadField
+                label="Hero Banner Image"
+                hint="Right side of Hero"
+                value={formData.heroImage || ""}
+                onChange={(url) => setFormData({ ...formData, heroImage: url })}
+              />
+              <ImageUploadField
+                label="Hero Marquee Logo (Dark)"
+                hint="Transparent PNG"
+                previewFit="contain"
+                value={formData.heroLogo || ""}
+                onChange={(url) => setFormData({ ...formData, heroLogo: url })}
+              />
+              <div className="md:col-span-2">
+                <ImageUploadField
+                  label="Home & Listing Card Background Image (Transparent)"
+                  hint="Subtle faded backdrop inside the card"
+                  value={formData.cardBgImage || ""}
+                  onChange={(url) => setFormData({ ...formData, cardBgImage: url })}
+                />
+              </div>
+              <ImageUploadField
+                label="Listing Card Hover Image 1"
+                hint="Bottom-left pop-out"
+                value={formData.cardImages?.[0] || ""}
+                onChange={(url) => {
+                  const next = [url, formData.cardImages?.[1] || ""];
+                  setFormData({ ...formData, cardImages: next });
+                }}
+              />
+              <ImageUploadField
+                label="Listing Card Hover Image 2"
+                hint="Bottom-right pop-out"
+                value={formData.cardImages?.[1] || ""}
+                onChange={(url) => {
+                  const next = [formData.cardImages?.[0] || "", url];
+                  setFormData({ ...formData, cardImages: next });
+                }}
+              />
+            </div>
+          </div>
+
           {/* Hero Highlights Counters */}
           <div className="pt-6 border-t border-zinc-800">
             <div className="flex items-center justify-between mb-4">
@@ -675,32 +743,11 @@ export default function ProgramForm({ initialData, isEdit = false }: ProgramForm
               />
             </div>
 
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">
-                About Background Atmosphere Image
-              </label>
-              <div className="flex gap-2">
-                <input
-                  type="text"
-                  value={formData.aboutImage || ""}
-                  onChange={(e) => setFormData({ ...formData, aboutImage: e.target.value })}
-                  placeholder="/images/programmes/bcc-about-bg.webp"
-                  className="flex-1 bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-xs text-white"
-                />
-                <label className="px-3.5 py-2.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold rounded-xl flex items-center gap-1.5 cursor-pointer">
-                  <Upload className="w-3.5 h-3.5" />
-                  <span>Upload</span>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    className="hidden"
-                    onChange={(e) =>
-                      handleFileUpload(e, (url) => setFormData({ ...formData, aboutImage: url }))
-                    }
-                  />
-                </label>
-              </div>
-            </div>
+            <ImageUploadField
+              label="About Background Atmosphere Image"
+              value={formData.aboutImage || ""}
+              onChange={(url) => setFormData({ ...formData, aboutImage: url })}
+            />
           </div>
 
           {/* About Paragraphs */}

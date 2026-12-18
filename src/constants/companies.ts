@@ -19,6 +19,12 @@ export type CompanyData = {
   slug: string;
   name: string;
   description: string;
+  heroTagline?: string;
+  heroImage?: string;
+  heroLogo?: string;
+  heroChips?: string[];
+  cardBgImage?: string;
+  cardImages?: string[];
   aboutTitle?: string;
   aboutImage?: string;
   aboutParagraphs?: string[];

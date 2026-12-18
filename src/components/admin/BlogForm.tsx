@@ -13,6 +13,7 @@ import {
   BookOpen,
 } from "lucide-react";
 import Link from "next/link";
+import ImageUploadField from "@/components/admin/ImageUploadField";
 
 interface BlogFormProps {
   initialData?: BlogPost;
@@ -290,30 +291,14 @@ export default function BlogForm({ initialData, isEdit = false }: BlogFormProps)
         </div>
 
         {/* Cover Image & Read Time */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
           <div className="md:col-span-2">
-            <label className="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">
-              Cover Image URL or File Upload
-            </label>
-            <div className="flex gap-2">
-              <input
-                type="text"
-                value={formData.img}
-                onChange={(e) => setFormData({ ...formData, img: e.target.value })}
-                placeholder="/images/generated/scene-1.jpg"
-                className="flex-1 bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#CD1D1D]"
-              />
-              <label className="px-3.5 py-2.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold rounded-xl flex items-center gap-1.5 cursor-pointer">
-                <Upload className="w-3.5 h-3.5" />
-                <span>Upload</span>
-                <input
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={handleFileUpload}
-                />
-              </label>
-            </div>
+            <ImageUploadField
+              label="Cover Image"
+              hint="Recommended 16:9"
+              value={formData.img || ""}
+              onChange={(url) => setFormData({ ...formData, img: url })}
+            />
           </div>
 
           <div>

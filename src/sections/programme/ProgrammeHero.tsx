@@ -204,14 +204,25 @@ export default function ProgrammeHero({ company }: { company: CompanyData }) {
     };
   }, []);
 
-  const data = heroData[company.slug] || heroData[company.slug.replace(/_/g, "-")] || heroData[company.slug.replace(/-/g, "_")] || {
-    fullName: company.name ? company.name.split(" ") : ["PROGRAMME"],
-    tagline: `${company.name} PROGRAMME`,
-    shortDescription: company.description,
-    image: company.aboutImage || "/images/programmes/hero.webp",
-    chips: ["48 WEEKS", "DR. OMAR", "GLOBAL"],
-    logoDark: "/logos/BCC/BCC_dark.png",
-    logoClassName: "h-8 sm:h-9 md:h-10 w-auto",
+  const preset =
+    heroData[company.slug] ||
+    heroData[company.slug.replace(/_/g, "-")] ||
+    heroData[company.slug.replace(/-/g, "_")];
+
+  const data = {
+    fullName: preset?.fullName || (company.name ? company.name.split(" ") : ["PROGRAMME"]),
+    tagline: company.heroTagline || preset?.tagline || `${company.name} PROGRAMME`,
+    shortDescription: company.description || preset?.shortDescription || "",
+    image: company.heroImage || preset?.image || company.aboutImage || "/images/programmes/hero.webp",
+    chips:
+      company.heroChips && company.heroChips.length > 0
+        ? company.heroChips
+        : preset?.chips ||
+          (company.highlights && company.highlights.length > 0
+            ? company.highlights.slice(0, 3).map((h) => h.stat)
+            : ["EXECUTIVE", "DR. OMAR", "GLOBAL"]),
+    logoDark: company.heroLogo || preset?.logoDark || "/logos/BCC/BCC_dark.png",
+    logoClassName: preset?.logoClassName || "h-8 sm:h-9 md:h-10 w-auto",
   };
 
   useEffect(() => {

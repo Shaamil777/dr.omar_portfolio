@@ -1,8 +1,33 @@
 import { NextResponse } from "next/server";
-import { checkCredentials, signToken, COOKIE_NAME } from "@/lib/auth";
+import {
+  checkCredentials,
+  signToken,
+  COOKIE_NAME,
+  getAuthConfigProblem,
+  isLoginLocked,
+  recordFailedLogin,
+  clearFailedLogins,
+} from "@/lib/auth";
 
 export async function POST(request: Request) {
   try {
+    const configProblem = getAuthConfigProblem();
+    if (configProblem) {
+      return NextResponse.json({ error: configProblem }, { status: 503 });
+    }
+
+    const ip =
+      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      request.headers.get("x-real-ip") ||
+      "unknown";
+
+    if (isLoginLocked(ip)) {
+      return NextResponse.json(
+        { error: "Too many failed attempts. Please wait 15 minutes and try again." },
+        { status: 429 }
+      );
+    }
+
     const { username, password } = await request.json();
 
     if (!username || !password) {
@@ -12,15 +37,17 @@ export async function POST(request: Request) {
       );
     }
 
-    const isValid = checkCredentials(username, password);
+    const isValid = checkCredentials(String(username), String(password));
     if (!isValid) {
+      recordFailedLogin(ip);
       return NextResponse.json(
         { error: "Invalid username or password" },
         { status: 401 }
       );
     }
 
-    const token = signToken(username);
+    clearFailedLogins(ip);
+    const token = signToken(String(username));
     const response = NextResponse.json({
       success: true,
       message: "Authentication successful",

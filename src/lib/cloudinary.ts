@@ -63,4 +63,47 @@ export async function uploadToCloudinary(
   });
 }
 
+export type CloudinaryAsset = {
+  publicId: string;
+  url: string;
+  format: string;
+  width?: number;
+  height?: number;
+  bytes?: number;
+  createdAt?: string;
+};
+
+/**
+ * Lists uploaded images from the portfolio folder in Cloudinary.
+ */
+export async function listCloudinaryImages(
+  prefix: string = "dr_omar_portfolio"
+): Promise<CloudinaryAsset[]> {
+  if (!isCloudinaryConfigured()) return [];
+  const res = await cloudinary.api.resources({
+    type: "upload",
+    prefix,
+    resource_type: "image",
+    max_results: 100,
+  });
+  return (res.resources || []).map((r: Record<string, unknown>) => ({
+    publicId: String(r.public_id || ""),
+    url: String(r.secure_url || r.url || ""),
+    format: String(r.format || ""),
+    width: typeof r.width === "number" ? r.width : undefined,
+    height: typeof r.height === "number" ? r.height : undefined,
+    bytes: typeof r.bytes === "number" ? r.bytes : undefined,
+    createdAt: typeof r.created_at === "string" ? r.created_at : undefined,
+  }));
+}
+
+/**
+ * Deletes an image from Cloudinary by publicId.
+ */
+export async function deleteFromCloudinary(publicId: string): Promise<boolean> {
+  if (!isCloudinaryConfigured()) return false;
+  const res = await cloudinary.uploader.destroy(publicId, { resource_type: "image" });
+  return res?.result === "ok" || res?.result === "not found";
+}
+
 export { cloudinary };

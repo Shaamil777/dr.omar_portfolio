@@ -93,6 +93,15 @@ export async function initDatabase(): Promise<void> {
       CREATE INDEX IF NOT EXISTS idx_blogs_program_slug ON blogs(program_slug);
     `);
 
+    // 2b. Create site_content table (editable homepage/site-wide blocks)
+    await db.execute(`
+      CREATE TABLE IF NOT EXISTS site_content (
+        key TEXT PRIMARY KEY,
+        data_json TEXT NOT NULL,
+        updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+      );
+    `);
+
     // 3. Seed programs if table is empty
     const progCountRes = await db.execute("SELECT COUNT(*) as count FROM programs");
     const progCount = Number(progCountRes.rows[0]?.count ?? 0);
@@ -411,6 +420,39 @@ export async function saveBlogToDB(blogData: Omit<BlogPost, "id"> & { id?: strin
     slug,
     createdAt,
   };
+}
+
+// ============================================================================
+// SQL SITE CONTENT (generic editable JSON blocks)
+// ============================================================================
+
+export async function getSiteContentFromDB<T = unknown>(key: string): Promise<T | null> {
+  await initDatabase();
+  try {
+    const res = await db.execute({
+      sql: "SELECT data_json FROM site_content WHERE key = ? LIMIT 1",
+      args: [key],
+    });
+    if (res.rows.length === 0) return null;
+    return JSON.parse(String(res.rows[0].data_json)) as T;
+  } catch (err) {
+    console.error("[SQL Database] getSiteContentFromDB error:", err);
+    return null;
+  }
+}
+
+export async function saveSiteContentToDB(key: string, data: unknown): Promise<void> {
+  await initDatabase();
+  await db.execute({
+    sql: `
+      INSERT INTO site_content (key, data_json, updated_at)
+      VALUES (?, ?, CURRENT_TIMESTAMP)
+      ON CONFLICT(key) DO UPDATE SET
+        data_json = excluded.data_json,
+        updated_at = CURRENT_TIMESTAMP
+    `,
+    args: [key, JSON.stringify(data)],
+  });
 }
 
 export async function deleteBlogFromDB(id: string): Promise<boolean> {

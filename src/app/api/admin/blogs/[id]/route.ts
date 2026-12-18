@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getBlogById, saveBlog, deleteBlog } from "@/lib/storage";
 import { getAdminSession } from "@/lib/auth";
+import { cmsError, revalidateSite } from "@/lib/cms-api";
 
 export async function GET(
   request: Request,
@@ -48,13 +49,11 @@ export async function PUT(
       id,
     });
 
+    revalidateSite();
     return NextResponse.json({ success: true, data: updated });
   } catch (error) {
     console.error("Error updating blog:", error);
-    return NextResponse.json(
-      { error: "Failed to update blog" },
-      { status: 500 }
-    );
+    return cmsError(error, "Failed to update blog");
   }
 }
 
@@ -75,15 +74,13 @@ export async function DELETE(
       return NextResponse.json({ error: "Blog not found" }, { status: 404 });
     }
 
+    revalidateSite();
     return NextResponse.json({
       success: true,
       message: "Blog post deleted successfully",
     });
   } catch (error) {
     console.error("Error deleting blog:", error);
-    return NextResponse.json(
-      { error: "Failed to delete blog post" },
-      { status: 500 }
-    );
+    return cmsError(error, "Failed to delete blog post");
   }
 }

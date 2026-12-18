@@ -13,7 +13,24 @@ import {
   getBlogBySlugFromDB,
   saveBlogToDB,
   deleteBlogFromDB,
+  getSiteContentFromDB,
+  saveSiteContentToDB,
 } from "./db";
+import { SITE_CONTENT_DEFAULTS, type SiteContentKey } from "@/constants/siteContent";
+
+/**
+ * Thrown when a CMS write could not be persisted anywhere (no writable database and
+ * a read-only filesystem). The API surfaces this so the editor never sees a false "saved".
+ */
+export class StorageUnavailableError extends Error {
+  constructor(what: string) {
+    super(
+      `Could not save ${what}: no writable storage is available. ` +
+        `On the live site, set DATABASE_URL to a remote libSQL/Turso database (libsql://...) in the hosting environment variables.`
+    );
+    this.name = "StorageUnavailableError";
+  }
+}
 
 export type BlogPost = {
   id: string;
@@ -96,9 +113,13 @@ export async function getProgramBySlug(slug: string): Promise<CompanyData | null
 }
 
 export async function saveProgram(program: CompanyData): Promise<CompanyData> {
+  let sqlOk = false;
+  let jsonOk = false;
+
   // 1. Save to SQL database
   try {
     await saveProgramToDB(program);
+    sqlOk = true;
   } catch (err) {
     console.error("[Storage] SQL saveProgramToDB error:", err);
   }
@@ -119,15 +140,18 @@ export async function saveProgram(program: CompanyData): Promise<CompanyData> {
     }
 
     await fs.writeFile(PROGRAMS_FILE, JSON.stringify(programs, null, 2), "utf-8");
+    jsonOk = true;
   } catch (err) {
     console.error("[Storage] JSON mirror error for programs:", err);
   }
 
+  if (!sqlOk && !jsonOk) throw new StorageUnavailableError("the programme");
   return program;
 }
 
 export async function deleteProgram(slug: string): Promise<boolean> {
   let sqlDeleted = false;
+  let jsonRemoved = false;
   try {
     sqlDeleted = await deleteProgramFromDB(slug);
   } catch (err) {
@@ -141,12 +165,16 @@ export async function deleteProgram(slug: string): Promise<boolean> {
     const filtered = programs.filter(
       (p) => p.slug.toLowerCase() !== slug.toLowerCase()
     );
-    await fs.writeFile(PROGRAMS_FILE, JSON.stringify(filtered, null, 2), "utf-8");
+    jsonRemoved = filtered.length < programs.length;
+    if (jsonRemoved) {
+      await fs.writeFile(PROGRAMS_FILE, JSON.stringify(filtered, null, 2), "utf-8");
+    }
   } catch (err) {
+    jsonRemoved = false;
     console.error("[Storage] JSON mirror delete error:", err);
   }
 
-  return sqlDeleted;
+  return sqlDeleted || jsonRemoved;
 }
 
 // ============================================================================
@@ -201,10 +229,13 @@ export async function getBlogBySlug(slug: string): Promise<BlogPost | null> {
 
 export async function saveBlog(blogData: Omit<BlogPost, "id"> & { id?: string }): Promise<BlogPost> {
   let savedBlog: BlogPost;
+  let sqlOk = false;
+  let jsonOk = false;
 
   // 1. Save to SQL database
   try {
     savedBlog = await saveBlogToDB(blogData);
+    sqlOk = true;
   } catch (err) {
     console.error("[Storage] SQL saveBlogToDB error:", err);
     const id = blogData.id || Date.now().toString();
@@ -238,15 +269,18 @@ export async function saveBlog(blogData: Omit<BlogPost, "id"> & { id?: string })
     }
 
     await fs.writeFile(BLOGS_FILE, JSON.stringify(blogs, null, 2), "utf-8");
+    jsonOk = true;
   } catch (err) {
     console.error("[Storage] JSON mirror error for blogs:", err);
   }
 
+  if (!sqlOk && !jsonOk) throw new StorageUnavailableError("the blog post");
   return savedBlog;
 }
 
 export async function deleteBlog(id: string): Promise<boolean> {
   let sqlDeleted = false;
+  let jsonRemoved = false;
   try {
     sqlDeleted = await deleteBlogFromDB(id);
   } catch (err) {
@@ -258,10 +292,67 @@ export async function deleteBlog(id: string): Promise<boolean> {
     const data = await fs.readFile(BLOGS_FILE, "utf-8").catch(() => "[]");
     const blogs = (JSON.parse(data) as BlogPost[]) || [];
     const filtered = blogs.filter((b) => b.id.toString() !== id.toString());
-    await fs.writeFile(BLOGS_FILE, JSON.stringify(filtered, null, 2), "utf-8");
+    jsonRemoved = filtered.length < blogs.length;
+    if (jsonRemoved) {
+      await fs.writeFile(BLOGS_FILE, JSON.stringify(filtered, null, 2), "utf-8");
+    }
   } catch (err) {
+    jsonRemoved = false;
     console.error("[Storage] JSON mirror delete error:", err);
   }
 
-  return sqlDeleted;
+  return sqlDeleted || jsonRemoved;
+}
+
+// ============================================================================
+// SITE CONTENT (editable homepage blocks: ventures, home testimonials, ...)
+// ============================================================================
+
+const SITE_CONTENT_FILE = path.join(process.cwd(), "src", "data", "site-content.json");
+
+async function readSiteContentFile(): Promise<Record<string, unknown>> {
+  try {
+    const raw = await fs.readFile(SITE_CONTENT_FILE, "utf-8");
+    return (JSON.parse(raw) as Record<string, unknown>) || {};
+  } catch {
+    return {};
+  }
+}
+
+export async function getSiteContent<T>(key: SiteContentKey): Promise<T> {
+  try {
+    const fromDb = await getSiteContentFromDB<T>(key);
+    if (fromDb) return fromDb;
+  } catch (error) {
+    console.warn("[Storage] SQL getSiteContent error, checking fallback:", error);
+  }
+
+  const file = await readSiteContentFile();
+  if (file[key]) return file[key] as T;
+
+  return SITE_CONTENT_DEFAULTS[key] as T;
+}
+
+export async function saveSiteContent(key: SiteContentKey, data: unknown): Promise<void> {
+  let sqlOk = false;
+  let jsonOk = false;
+
+  try {
+    await saveSiteContentToDB(key, data);
+    sqlOk = true;
+  } catch (err) {
+    console.error("[Storage] SQL saveSiteContentToDB error:", err);
+  }
+
+  try {
+    const file = await readSiteContentFile();
+    file[key] = data;
+    await fs.mkdir(path.dirname(SITE_CONTENT_FILE), { recursive: true });
+    await fs.writeFile(SITE_CONTENT_FILE, JSON.stringify(file, null, 2), "utf-8");
+    jsonOk = true;
+  } catch (err) {
+    console.error("[Storage] JSON mirror error for site content:", err);
+  }
+
+  if (!sqlOk && !jsonOk) throw new StorageUnavailableError("the site content");
 }

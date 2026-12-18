@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getProgramBySlug, saveProgram, deleteProgram } from "@/lib/storage";
 import { getAdminSession } from "@/lib/auth";
+import { cmsError, revalidateSite } from "@/lib/cms-api";
 import { CompanyData } from "@/constants/companies";
 
 export async function GET(
@@ -50,13 +51,11 @@ export async function PUT(
     };
 
     const saved = await saveProgram(updated);
+    revalidateSite();
     return NextResponse.json({ success: true, data: saved });
   } catch (error) {
     console.error("Error updating program:", error);
-    return NextResponse.json(
-      { error: "Failed to update program" },
-      { status: 500 }
-    );
+    return cmsError(error, "Failed to update program");
   }
 }
 
@@ -85,15 +84,13 @@ export async function DELETE(
       return NextResponse.json({ error: "Program not found" }, { status: 404 });
     }
 
+    revalidateSite();
     return NextResponse.json({
       success: true,
       message: `Program ${slug} deleted successfully`,
     });
   } catch (error) {
     console.error("Error deleting program:", error);
-    return NextResponse.json(
-      { error: "Failed to delete program" },
-      { status: 500 }
-    );
+    return cmsError(error, "Failed to delete program");
   }
 }
