@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <main>
       <Hero />
-      <div className="relative z-10" style={{ marginTop: "calc(var(--nav-height, 68px) - 100vh)" }}>
+      <div className="relative z-10">
         <div id="about"><About /></div>
         <div id="entrepreneur"><Entrepreneur /></div>
         <div id="programmes"><Programmes /></div>

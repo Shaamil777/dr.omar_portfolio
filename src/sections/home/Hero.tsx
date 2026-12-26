@@ -1,110 +1,82 @@
 "use client";
 
-import React, { useRef, useEffect } from 'react';
-import gsap from 'gsap';
-import ScrollTrigger from 'gsap/ScrollTrigger';
-import HeroCanvas, { FRAME_COUNT, HeroCanvasHandle } from './HeroCanvas';
-import HeroContent from './HeroContent';
+import { useEffect, useRef, useState } from "react";
+import { Volume2, VolumeX } from "lucide-react";
 
 export default function Hero() {
-  const containerRef = useRef<HTMLElement>(null);
-  const stickyRef = useRef<HTMLDivElement>(null);
-  const blurRef = useRef<HTMLDivElement>(null);
-  const canvasHandleRef = useRef<HeroCanvasHandle>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
+  const player = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(true);
+
+  const controls = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    
-    const container = containerRef.current;
-    if (!container) return;
-
-    const header = document.querySelector<HTMLElement>("body > header");
-    const main = container.parentElement;
-    const updateHeight = () => {
-      if (header) main?.style.setProperty("--nav-height", header.offsetHeight + "px");
-    };
-    updateHeight();
-    const observer = new ResizeObserver(updateHeight);
-    if (header) observer.observe(header);
-
-    const ctx = gsap.context(() => {
-      const obj = { frame: 0 };
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: container,
-          start: () => 'top top+=' + container.offsetTop,
-          end: () => '+=' + window.innerHeight * 2,
-          scrub: true, // Lenis already smooths scrolling. Keep frames in sync.
-          pin: false, // We use native CSS sticky instead of GSAP pin for better React compatibility
-          invalidateOnRefresh: true,
-        }
-      });
-
-      // 1. Unblur the canvas during the first 10% of the scroll
-      if (blurRef.current) {
-        tl.to(blurRef.current, {
-          filter: 'blur(0px)',
-          duration: 0.1,
-          ease: 'power1.out'
-        }, 0);
+    const area = controls.current;
+    if (!area) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting && player.current) {
+        player.current.muted = true;
+        setMuted(true);
       }
-
-      tl.to(obj, {
-        frame: FRAME_COUNT - 1,
-        duration: 0.9, // Hold the final pose for the last 10% of the scroll.
-        ease: 'none',
-        onUpdate: () => canvasHandleRef.current?.renderFrame(obj.frame),
-      }, 0);
-
-      // 4. Animate Redactions and Background
-      if (contentRef.current) {
-        const textContent = contentRef.current.querySelector('.hero-text-content');
-        const overlay = contentRef.current.querySelector('.hero-overlay');
-
-        if (textContent) {
-          // Animate redaction reveal
-          const hiddenTexts = textContent.querySelectorAll('.hidden-text');
-          const redactionBoxes = textContent.querySelectorAll('.redaction-box');
-
-          // Make text visible (still covered by red boxes initially)
-          tl.set(hiddenTexts, { autoAlpha: 1 }, 0.02);
-
-          // Shrink the red boxes to reveal the text
-          tl.to(redactionBoxes, {
-            scaleX: 0,
-            duration: 0.15,
-            stagger: 0.05,
-            ease: 'power3.inOut'
-          }, 0.05);
-        }
-
-        if (overlay) {
-          tl.to(overlay, {
-            opacity: 1,
-            duration: 1,
-            ease: 'none'
-          }, 0);
-        }
-      }
-    }, container);
-
-    return () => {
-      observer.disconnect();
-      ctx.revert();
-    };
+    }, { rootMargin: "-68px 0px 0px 0px" });
+    observer.observe(area);
+    return () => observer.disconnect();
   }, []);
 
+  function toggleSound() {
+    const video = player.current;
+    if (!video) return;
+    video.muted = !video.muted;
+    setMuted(video.muted);
+    if (video.paused) void video.play().catch(() => {
+      video.muted = true;
+      setMuted(true);
+    });
+  }
+
   return (
-    // Keep the last frame pinned for one extra hero height as About slides over it.
-    <section ref={containerRef} className="relative w-full bg-black" style={{ height: "calc(200vh + 2 * (100vh - var(--nav-height, 68px)))" }}>
-      {/* The sticky wrapper stays locked to the screen while scrolling through the container */}
-      <div ref={stickyRef} className="sticky left-0 w-full overflow-hidden" style={{ top: "var(--nav-height, 68px)", height: "calc(100vh - var(--nav-height, 68px))" }}>
-        <div ref={blurRef} className="absolute inset-0 w-full h-full z-0" style={{ filter: 'blur(4px)' }}>
-          <HeroCanvas ref={canvasHandleRef} />
-        </div>
-        <HeroContent ref={contentRef} />
+    <section
+      aria-label="Dr. Omar at a leadership event"
+      className="relative w-full bg-black [--nav-height:63px] sm:[--nav-height:71px] md:[--nav-height:75px] lg:[--nav-height:68px]"
+      style={{
+        // The second half of the sticky area is shared with the About section.
+        height: "calc(2 * (100svh - var(--nav-height, 68px)))",
+        marginBottom: "calc(var(--nav-height, 68px) - 100svh)",
+      }}
+    >
+      <div
+        className="sticky w-full"
+        style={{
+          top: "var(--nav-height, 68px)",
+          height: "calc(100svh - var(--nav-height, 68px))",
+        }}
+      >
+        <video
+          ref={player}
+          poster="/hero-scroll.webp"
+          autoPlay
+          muted={muted}
+          loop
+          playsInline
+          disablePictureInPicture
+          className="block h-full w-full object-cover"
+        >
+          <source src="/hero-event.webm" type="video/webm" />
+          <source src="/hero-event.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div
+        ref={controls}
+        className="absolute inset-x-0 top-0 pointer-events-none"
+        style={{ height: "calc(100svh - var(--nav-height, 68px))" }}
+      >
+        <button
+          type="button"
+          aria-label={muted ? "Unmute video" : "Mute video"}
+          onClick={toggleSound}
+          className="pointer-events-auto absolute bottom-5 right-5 md:bottom-8 md:right-8 grid size-11 place-items-center rounded-full border border-white/50 bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        >
+          {muted ? <VolumeX size={19} aria-hidden /> : <Volume2 size={19} aria-hidden />}
+        </button>
       </div>
     </section>
   );

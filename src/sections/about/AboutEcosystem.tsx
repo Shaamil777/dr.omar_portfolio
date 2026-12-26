@@ -41,13 +41,14 @@ export default function AboutEcosystem() {
       bgImage: "/images/about/brandmount.webp",
       bgPosition: "object-[center_20%] md:object-[center_25%]",
       logo: (
-        <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <span className="font-helvetica font-black text-[2.75rem] md:text-5xl lg:text-4xl xl:text-[2.6rem] 2xl:text-5xl tracking-tighter text-white leading-none">
-            Brandmount<sup className="text-xl -top-4 md:-top-5 ml-1">®</sup>
-          </span>
-          <span className="font-helvetica font-light text-base md:text-lg text-white/90 mt-1 tracking-wide">
-            The identity expert
-          </span>
+        <div className="relative h-24 w-full max-w-[350px] 2xl:h-28 2xl:max-w-[400px]">
+          <Image
+            src="/logos/brandmount-light.webp"
+            alt="Brandmount – The identity expert"
+            fill
+            sizes="(min-width: 1536px) 400px, 350px"
+            className="object-contain object-center lg:object-left"
+          />
         </div>
       ),
       desc: "A strategic branding and business consulting company that helps entrepreneurs and organizations discover, define, and communicate their authentic identity and long-term brand building." 
@@ -74,13 +75,14 @@ export default function AboutEcosystem() {
       bgImage: "/images/about/travel.webp",
       bgPosition: "object-[center_40%] md:object-[center_40%]",
       logo: (
-        <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <span className="font-helvetica font-bold text-[2.5rem] md:text-[2.75rem] tracking-tight text-white leading-none">
-            Travel<span className="text-[#F5A623]">N</span>Grow<sup className="text-xl -top-4 ml-1">®</sup>
-          </span>
-          <span className="font-helvetica font-light text-sm md:text-base tracking-[0.15em] text-white mt-1 uppercase">
-            experience the world
-          </span>
+        <div className="relative h-24 w-full max-w-[350px] 2xl:h-28 2xl:max-w-[400px]">
+          <Image
+            src="/logos/travelngrow-light.webp"
+            alt="TravelNGrow – Experience the world"
+            fill
+            sizes="(min-width: 1536px) 400px, 350px"
+            className="object-contain object-center lg:object-left"
+          />
         </div>
       ),
       desc: "A premium global tourism, business networking, and experiential learning company that combines international travel with entrepreneurship, leadership development, and international networking." 

@@ -85,7 +85,8 @@ export const DEFAULT_VENTURES: Venture[] = [
     name: "TEENS IMMERSION",
     description:
       "A transformative experience for teenagers aged 14 to 19, exploring potential and developing resilience.",
-    image: "/images/generated/scene-6.jpg",
+    image: "/images/home/teens-immersion.webp",
+    imagePosition: "center 64%",
     logo: "/logos/TI/ti_light.png",
     color: "#7E1633",
   },
