@@ -25,7 +25,7 @@ export default function PageGridBackground({ children, hideOnMobile = false }: {
   }, []);
 
   return (
-    <div ref={containerRef} className="relative min-h-screen w-full bg-[#FAF8F5]">
+    <div ref={containerRef} className="relative isolate min-h-screen w-full bg-[#FAF8F5]">
       {/* Global Crosshatch Grid Background (Scrolls with page) */}
       <div
         className={`absolute inset-0 z-0 pointer-events-none ${hideOnMobile ? 'hidden lg:block' : ''}`}
@@ -41,7 +41,7 @@ export default function PageGridBackground({ children, hideOnMobile = false }: {
 
       {/* Global Red Grid Lines Spotlight — follows cursor (Scrolls with page) */}
       <div
-        className={`absolute inset-0 z-20 pointer-events-none mix-blend-multiply transition-opacity duration-300 ${hideOnMobile ? 'hidden lg:block' : ''}`}
+        className={`absolute inset-0 z-0 pointer-events-none mix-blend-multiply transition-opacity duration-300 ${hideOnMobile ? 'hidden lg:block' : ''}`}
         style={{
           opacity: mousePos.x > 0 ? 1 : 0,
           backgroundImage: `
@@ -56,7 +56,7 @@ export default function PageGridBackground({ children, hideOnMobile = false }: {
       />
 
       {/* Page Content */}
-      <div className="relative w-full flex flex-col">
+      <div className="relative z-10 w-full flex flex-col">
         {children}
       </div>
     </div>

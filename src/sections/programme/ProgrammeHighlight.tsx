@@ -286,15 +286,6 @@ export default function ProgrammeHighlight({ company }: { company: CompanyData }
 
               {/* Layer 4: Vertical Edge Fade */}
               <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/90 via-transparent via-15% to-[#0a0a0a]/90" />
-
-              {/* Layer 5: Architectural Grid */}
-              <div 
-                className="absolute inset-0 opacity-[0.10]"
-                style={{ 
-                  backgroundImage: 'linear-gradient(to right, rgba(255,255,255,0.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.2) 1px, transparent 1px)', 
-                  backgroundSize: '80px 80px' 
-                }} 
-              />
             </div>
           ))}
         </div>
