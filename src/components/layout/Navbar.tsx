@@ -5,10 +5,22 @@ import { useState, useEffect, useRef } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight, ArrowRight, ChevronDown } from "lucide-react";
 
+function BrandName() {
+  return (
+    <span className="font-helvetica font-black text-[clamp(15px,5vw,22px)] lg:text-[18px] xl:text-[22px] tracking-tight leading-none uppercase whitespace-nowrap text-[#111]">
+      Dr. Abdussalam Omar<span className="text-[#CD1D1D]">.</span>
+    </span>
+  );
+}
+
 export default function Navbar() {
   const pathname = usePathname();
-  if (pathname.startsWith("/admin")) return null;
+  if (pathname === "/" || pathname.startsWith("/admin")) return null;
   return <Navigation key={pathname} pathname={pathname} />;
+}
+
+export function HomeNavbar() {
+  return <Navigation pathname="/" />;
 }
 
 function Navigation({ pathname }: { pathname: string }) {
@@ -24,7 +36,7 @@ function Navigation({ pathname }: { pathname: string }) {
     let rafId: number | null = null;
 
     const checkSection = () => {
-      const sections = ["about", "entrepreneur", "programmes", "achievements", "testimonials", "blogs"];
+      const sections = ["about", "entrepreneur", "programmes", "testimonials", "blogs"];
       const active = sections.find((id) => {
         const rect = document.getElementById(id)?.getBoundingClientRect();
         return rect && rect.top <= 200 && rect.bottom > 200;
@@ -152,9 +164,8 @@ function Navigation({ pathname }: { pathname: string }) {
     { num: "01", name: "About", href: "/about", isRoute: true },
     { num: "02", name: "Ventures", href: "#entrepreneur", isRoute: false },
     { num: "03", name: "Programmes", href: "/programmes", isRoute: true },
-    { num: "04", name: "Impact & Trust", href: "#achievements", isRoute: false },
-    { num: "05", name: "Testimonials", href: "#testimonials", isRoute: false },
-    { num: "06", name: "Insights & Blog", href: "#blogs", isRoute: false },
+    { num: "04", name: "Testimonials", href: "#testimonials", isRoute: false },
+    { num: "05", name: "Insights & Blog", href: "#blogs", isRoute: false },
   ];
 
   return (
@@ -169,9 +180,7 @@ function Navigation({ pathname }: { pathname: string }) {
               onClick={() => setIsOpen(false)}
               className="group flex items-center gap-2.5 sm:gap-3 select-none"
             >
-              <span className="font-helvetica font-black text-xl sm:text-2xl xl:text-[25px] tracking-tight leading-none uppercase text-[#111]">
-                DR. OMAR<span className="text-[#CD1D1D]">.</span>
-              </span>
+              <BrandName />
               <span className="hidden 2xl:inline-block h-3.5 w-[1px] bg-black/20" />
               <span className="hidden 2xl:inline-block font-courier text-[9.5px] uppercase tracking-[0.22em] text-zinc-500 font-bold whitespace-nowrap">
                 Executive Advisory
@@ -288,19 +297,6 @@ function Navigation({ pathname }: { pathname: string }) {
               </div>
             </div>
 
-            {/* Achievements */}
-            <a
-              href="#achievements"
-              onClick={(e) => handleScrollToSection(e, "achievements")}
-              className={`hover:text-[#CD1D1D] transition-colors duration-150 cursor-pointer relative py-1.5 whitespace-nowrap ${
-                activeSection === "achievements"
-                  ? "text-[#111] font-black after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-[#CD1D1D]"
-                  : ""
-              }`}
-            >
-              Achievements
-            </a>
-
             {/* Testimonials */}
             <a
               href="#testimonials"
@@ -369,9 +365,9 @@ function Navigation({ pathname }: { pathname: string }) {
           <Link
             href="/"
             onClick={() => setIsOpen(false)}
-            className="font-helvetica font-black text-xl sm:text-2xl tracking-tight leading-none uppercase"
+            className="inline-flex items-center"
           >
-            DR. OMAR<span className="text-[#CD1D1D]">.</span>
+            <BrandName />
           </Link>
 
           <button

@@ -1,3 +1,4 @@
+import { HomeNavbar } from "@/components/layout/Navbar";
 import Hero from "@/sections/home/Hero";
 import About from "@/sections/home/About";
 import Entrepreneur from "@/sections/home/Entrepreneur";
@@ -12,6 +13,7 @@ export default function Home() {
     <main>
       <Hero />
       <div className="relative z-10">
+        <HomeNavbar />
         <div id="about"><About /></div>
         <div id="entrepreneur"><Entrepreneur /></div>
         <div id="programmes"><Programmes /></div>
