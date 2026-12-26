@@ -1,5 +1,4 @@
 import Hero from "@/sections/home/Hero";
-import Navbar from "@/components/layout/Navbar";
 import About from "@/sections/home/About";
 import Entrepreneur from "@/sections/home/Entrepreneur";
 import Programmes from "@/sections/home/Programmes";
@@ -12,10 +11,7 @@ export default function Home() {
   return (
     <main>
       <Hero />
-      <div className="relative z-10 -mt-[100vh]">
-        <div className="sticky top-0 z-50 pointer-events-none">
-          <Navbar />
-        </div>
+      <div className="relative z-10" style={{ marginTop: "calc(var(--nav-height, 68px) - 100vh)" }}>
         <div id="about"><About /></div>
         <div id="entrepreneur"><Entrepreneur /></div>
         <div id="programmes"><Programmes /></div>

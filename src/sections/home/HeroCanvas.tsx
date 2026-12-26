@@ -1,154 +1,127 @@
 "use client";
 
-import React, { useRef, useEffect, useState, useImperativeHandle, forwardRef } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
+
+export const FRAME_COUNT = 192;
 
 export interface HeroCanvasHandle {
-  renderFrame: (index: number) => void;
-  isLoaded: boolean;
+  renderFrame: (position: number) => void;
 }
 
-const HeroCanvas = forwardRef<HeroCanvasHandle>((props, ref) => {
+const HeroCanvas = forwardRef<HeroCanvasHandle>((_, ref) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const imagesRef = useRef<HTMLImageElement[]>([]);
-  const currentIndexRef = useRef(0);
-  const [loaded, setLoaded] = useState(false);
-  const totalFrames = 193;
-  
-  useEffect(() => {
-    const loadedImages: HTMLImageElement[] = new Array(totalFrames);
-    imagesRef.current = loadedImages;
-    
-    // 1. Load the first frame immediately for instant visual
-    const firstImg = new Image();
-    firstImg.src = `/hero/frame_0001.png`;
-    firstImg.onload = () => {
-      loadedImages[0] = firstImg;
-      setLoaded(true);
-      
-      // 2. Background batch load the rest to prevent Vercel network freezing
-      const batchSize = 10;
-      let currentIndex = 2;
-      
-      const loadBatch = () => {
-        if (currentIndex > totalFrames) return;
-        
-        let loadedCount = 0;
-        const targetCount = Math.min(batchSize, totalFrames - currentIndex + 1);
-        
-        for (let i = 0; i < targetCount; i++) {
-          const imgIndex = currentIndex + i;
-          const img = new Image();
-          const frameNum = imgIndex.toString().padStart(4, '0');
-          img.src = imgIndex === 193 ? `/hero/frame_0193_final.jpeg` : `/hero/frame_${frameNum}.png`;
-          
-          img.onload = () => {
-            loadedImages[imgIndex - 1] = img;
-            loadedCount++;
-            if (loadedCount === targetCount) {
-              currentIndex += batchSize;
-              setTimeout(loadBatch, 50); // Pause briefly to let browser breathe
-            }
-          };
-          img.onerror = () => {
-            loadedCount++;
-            if (loadedCount === targetCount) {
-              currentIndex += batchSize;
-              setTimeout(loadBatch, 50);
-            }
-          };
-        }
-      };
-      
-      loadBatch();
-    };
-    
-    // Fallback: show canvas after 1 second even if frame 1 is slow
-    const timeout = setTimeout(() => setLoaded(true), 1000);
-    return () => clearTimeout(timeout);
-  }, []);
-
-  const renderFrame = (index: number) => {
-    index = Math.max(0, Math.min(index, totalFrames - 1));
-    currentIndexRef.current = index;
-    
-    const images = imagesRef.current;
-    if (!images || images.length === 0 || !canvasRef.current) return;
-    
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    
-    // Find the closest loaded image at or before the requested index
-    let imgToDraw = null;
-    for (let i = index; i >= 0; i--) {
-      if (images[i] && images[i].complete && images[i].naturalWidth > 0) {
-        imgToDraw = images[i];
-        break;
-      }
-    }
-    
-    if (!imgToDraw) return; // Nothing loaded yet
-    
-    const dpr = window.devicePixelRatio || 1;
-    
-    canvas.width = window.innerWidth * dpr;
-    canvas.height = window.innerHeight * dpr;
-    
-    ctx.scale(dpr, dpr);
-    
-    const canvasRatio = window.innerWidth / window.innerHeight;
-    const imgRatio = imgToDraw.width / imgToDraw.height;
-    
-    let renderWidth = window.innerWidth;
-    let renderHeight = window.innerHeight;
-    let offsetX = 0;
-    let offsetY = 0;
-    
-    if (canvasRatio > imgRatio) {
-      renderHeight = window.innerWidth / imgRatio;
-      offsetY = (window.innerHeight - renderHeight) / 2;
-    } else {
-      renderWidth = window.innerHeight * imgRatio;
-      offsetX = (window.innerWidth - renderWidth) / 2;
-    }
-    
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    ctx.drawImage(imgToDraw, offsetX, offsetY, renderWidth, renderHeight);
-  };
+  const position = useRef(0);
+  const repaint = useRef<() => void>(() => {});
 
   useImperativeHandle(ref, () => ({
-    renderFrame,
-    isLoaded: loaded
-  }));
+    renderFrame(value) {
+      position.current = Math.max(0, Math.min(FRAME_COUNT - 1, value));
+      repaint.current();
+    },
+  }), []);
 
   useEffect(() => {
-    if (loaded) {
-      renderFrame(currentIndexRef.current);
-      
-      const handleResize = () => {
-        requestAnimationFrame(() => {
-          renderFrame(currentIndexRef.current);
-        });
-      };
-      
-      window.addEventListener('resize', handleResize);
-      return () => window.removeEventListener('resize', handleResize);
-    }
-  }, [loaded]);
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d", { alpha: false });
+    if (!canvas || !ctx) return;
 
-  return (
-    <>
-      <canvas
-        ref={canvasRef}
-        className={`absolute top-0 left-0 w-full h-full object-cover transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`}
-      />
-      {!loaded && (
-        <div className="absolute top-0 left-0 w-full h-full bg-[#131313] flex items-center justify-center z-50">
-        </div>
-      )}
-    </>
-  );
+    const frames = new Map<number, HTMLImageElement>();
+    const pending = new Set(Array.from({ length: FRAME_COUNT }, (_, i) => i));
+    let disposed = false;
+    let last = -1;
+    let lastMix = -1;
+    let animation = 0;
+
+    function draw() {
+      animation = 0;
+      if (!canvas || !ctx || !frames.size) return;
+      const target = position.current;
+      const base = Math.floor(target);
+      let index = base;
+      if (!frames.has(index)) {
+        for (const i of frames.keys()) {
+          if (!frames.has(index) || Math.abs(i - target) < Math.abs(index - target)) index = i;
+        }
+      }
+      const image = frames.get(index);
+      if (!image) return;
+      const next = frames.get(index + 1);
+      const mix = next && index === base ? target - base : 0;
+      if (last === index && lastMix === mix) return;
+      last = index;
+      lastMix = mix;
+
+      const scale = Math.max(canvas.width / image.naturalWidth, canvas.height / image.naturalHeight);
+      const w = image.naturalWidth * scale;
+      const h = image.naturalHeight * scale;
+      // Keep the portrait in view on narrow screens.
+      const x = (canvas.width - w) * 0.63;
+      const y = (canvas.height - h) * 0.06;
+      ctx.drawImage(image, x, y, w, h);
+      if (next && mix > 0) {
+        ctx.globalAlpha = mix;
+        ctx.drawImage(next, x, y, w, h);
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    repaint.current = () => {
+      if (!animation) animation = requestAnimationFrame(draw);
+    };
+
+    const resize = new ResizeObserver(() => {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (!width || !height) return;
+      const ratio = Math.min(window.devicePixelRatio, 1280 / width, 720 / height);
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      last = -1;
+      draw();
+    });
+    resize.observe(canvas);
+
+    // Each available worker picks the frame nearest the latest scroll position.
+    async function load(first?: number) {
+      while (!disposed && pending.size) {
+        const target = position.current;
+        let index = -1;
+        for (const i of pending) {
+          if (index < 0 || Math.abs(i - target) < Math.abs(index - target)) index = i;
+        }
+        if (first !== undefined && pending.has(first)) index = first;
+        first = undefined;
+        pending.delete(index);
+        const image = new Image();
+        image.decoding = "async";
+        image.src = `/hero/scroll-${index + 1}.webp`;
+        try {
+          await image.decode();
+        } catch {
+          continue; // The closest available frame fills any gap.
+        }
+        if (disposed) return;
+        frames.set(index, image);
+        if (index === 0 || Math.abs(index - position.current) <= 1) repaint.current();
+      }
+    }
+
+    // Have both endpoints ready even when the visitor scrolls quickly.
+    void load(0);
+    void load(FRAME_COUNT - 1);
+    void load();
+    void load();
+    return () => {
+      disposed = true;
+      resize.disconnect();
+      cancelAnimationFrame(animation);
+      repaint.current = () => {};
+      frames.clear();
+    };
+  }, []);
+
+  return <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 w-full h-full" />;
 });
 
-HeroCanvas.displayName = 'HeroCanvas';
+HeroCanvas.displayName = "HeroCanvas";
 export default HeroCanvas;

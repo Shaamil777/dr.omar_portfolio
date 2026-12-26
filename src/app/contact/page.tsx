@@ -2,7 +2,6 @@ import ContactHero from "@/sections/contact/ContactHero";
 import ContactForm from "@/sections/contact/ContactForm";
 import ContactInfo from "@/sections/contact/ContactInfo";
 import { Metadata } from "next";
-import Navbar from "@/components/layout/Navbar";
 
 export const metadata: Metadata = {
   title: "Contact | Dr. Abdussalam Omar",
@@ -12,9 +11,6 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <main className="min-h-screen bg-[#FAF8F5] text-[#111] relative z-10 -mb-[15vh] pb-[20vh] rounded-b-[2rem] md:rounded-b-[4rem] shadow-2xl">
-      <div className="sticky top-0 z-50">
-        <Navbar />
-      </div>
       
       <ContactHero />
       

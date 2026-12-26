@@ -67,14 +67,6 @@ export default function Entrepreneur() {
         ease: "none"
       });
 
-      const dispatchNavbarToggle = (hide: boolean) => {
-        if (typeof window !== "undefined") {
-          window.dispatchEvent(
-            new CustomEvent("toggle-navbar-hide", { detail: { hide } })
-          );
-        }
-      };
-
       ScrollTrigger.create({
         trigger: section,
         start: "top top",
@@ -83,14 +75,6 @@ export default function Entrepreneur() {
         animation: tween,
         scrub: 1.5, // Smooth scrub
         invalidateOnRefresh: true,
-        onToggle: (self) => {
-          dispatchNavbarToggle(self.isActive);
-        },
-        onUpdate: (self) => {
-          if (self.isActive) {
-            dispatchNavbarToggle(true);
-          }
-        },
       });
 
       // 3. Card Parallax, Stagger & Dynamic Background Colors
@@ -163,7 +147,7 @@ export default function Entrepreneur() {
   }, [companies]);
 
   return (
-    <section ref={sectionRef} id="entrepreneur-section" style={{ backgroundColor: companies[0].color }} className="text-white h-[100vh] relative overflow-hidden pt-4 md:pt-12 lg:pt-6 flex flex-col justify-center cursor-default">
+    <section ref={sectionRef} id="entrepreneur-section" style={{ backgroundColor: companies[0].color }} className="text-white h-[100vh] relative overflow-hidden pt-20 md:pt-24 flex flex-col justify-center cursor-default">
       
       {/* Custom Follower Cursor */}
       <div 

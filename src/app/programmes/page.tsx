@@ -5,7 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Navbar from "@/components/layout/Navbar";
 import { companiesData, type CompanyData } from "@/constants/companies";
 import initialPrograms from "@/data/programs.json";
 
@@ -155,10 +154,6 @@ export default function ProgrammesListingPage() {
   return (
     <main className="min-h-screen bg-[#FAF8F5] text-[#111] relative z-10 -mb-[15vh] pb-[20vh] rounded-b-[2rem] md:rounded-b-[4rem] shadow-2xl overflow-hidden cursor-default">
       
-      {/* Navbar overlay */}
-      <div className="sticky top-0 z-[110]">
-        <Navbar />
-      </div>
 
       {/* Custom Follower Cursor */}
       <div 

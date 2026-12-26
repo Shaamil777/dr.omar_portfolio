@@ -1,89 +1,51 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight, ArrowRight, ChevronDown } from "lucide-react";
 
 export default function Navbar() {
+  const pathname = usePathname();
+  if (pathname.startsWith("/admin")) return null;
+  return <Navigation key={pathname} pathname={pathname} />;
+}
+
+function Navigation({ pathname }: { pathname: string }) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const router = useRouter();
-  const pathname = usePathname();
-
-  const [isHidden, setIsHidden] = useState(false);
-
-  // Track scroll on home page to detect active section & hide navbar in program sliding section
   useEffect(() => {
     if (pathname !== "/") return;
 
     let rafId: number | null = null;
 
-    const checkVisibilityAndSection = () => {
-      // 1. Sliding section detection (Entrepreneur section)
-      const entrepreneurEl = document.getElementById("entrepreneur");
-      if (entrepreneurEl) {
-        const spacer =
-          entrepreneurEl.querySelector(".pin-spacer") ||
-          entrepreneurEl.closest(".pin-spacer") ||
-          entrepreneurEl;
-        const rect = spacer.getBoundingClientRect();
-        // Start smooth slide-out slightly before pin locks (top <= 75px) until sliding section unpins (bottom >= 75px)
-        const inSlidingSection = rect.top <= 75 && rect.bottom >= 75;
-        setIsHidden(inSlidingSection);
-        if (inSlidingSection) {
-          setIsDropdownOpen(false);
-          setIsOpen(false);
-        }
-      }
-
-      // 2. Active section detection
+    const checkSection = () => {
       const sections = ["about", "entrepreneur", "programmes", "achievements", "testimonials", "blogs"];
-      const scrollPosition = window.scrollY + 200;
-
-      for (const sectionId of sections) {
-        const el = document.getElementById(sectionId);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(sectionId);
-            break;
-          }
-        }
-      }
+      const active = sections.find((id) => {
+        const rect = document.getElementById(id)?.getBoundingClientRect();
+        return rect && rect.top <= 200 && rect.bottom > 200;
+      });
+      setActiveSection(active ?? "");
     };
 
     const handleScroll = () => {
       if (rafId) return;
       rafId = requestAnimationFrame(() => {
-        checkVisibilityAndSection();
+        checkSection();
         rafId = null;
       });
     };
 
-    const handleCustomToggle = (e: Event) => {
-      const customEvent = e as CustomEvent<{ hide: boolean }>;
-      if (customEvent.detail) {
-        setIsHidden(customEvent.detail.hide);
-        if (customEvent.detail.hide) {
-          setIsDropdownOpen(false);
-          setIsOpen(false);
-        }
-      }
-    };
-
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleScroll);
-    window.addEventListener("toggle-navbar-hide", handleCustomToggle);
 
     // Initial check scheduled in next frame
     rafId = requestAnimationFrame(() => {
-      checkVisibilityAndSection();
+      checkSection();
       rafId = null;
     });
 
@@ -91,7 +53,6 @@ export default function Navbar() {
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleScroll);
-      window.removeEventListener("toggle-navbar-hide", handleCustomToggle);
     };
   }, [pathname]);
 
@@ -196,23 +157,9 @@ export default function Navbar() {
     { num: "06", name: "Insights & Blog", href: "#blogs", isRoute: false },
   ];
 
-  if (pathname?.startsWith("/admin")) {
-    return null;
-  }
-
-  const isNavbarHidden = pathname === "/" && isHidden;
-
   return (
     <>
-      {/* Normal Matching Solid Edge-to-Edge Navbar Header */}
-      <header
-        className={`w-full bg-[#FAF8F5] border-b border-black/15 relative z-[60] shadow-[0_1px_4px_rgba(0,0,0,0.03)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] transform-gpu ${
-          isNavbarHidden
-            ? "-translate-y-full opacity-0 pointer-events-none"
-            : "translate-y-0 opacity-100 pointer-events-auto"
-        }`}
-        aria-hidden={isNavbarHidden}
-      >
+      <header className="sticky top-0 z-[110] w-full shrink-0 bg-[#FAF8F5] border-b border-black/15 shadow-sm">
         <div className="w-full max-w-[100rem] mx-auto px-4 sm:px-6 md:px-8 xl:px-12 2xl:px-20 py-3 sm:py-3.5 md:py-4 flex items-center justify-between text-[#111]">
           
           {/* BRAND LOGO (Left Aligned) */}
@@ -225,15 +172,15 @@ export default function Navbar() {
               <span className="font-helvetica font-black text-xl sm:text-2xl xl:text-[25px] tracking-tight leading-none uppercase text-[#111]">
                 DR. OMAR<span className="text-[#CD1D1D]">.</span>
               </span>
-              <span className="hidden xl:inline-block h-3.5 w-[1px] bg-black/20" />
-              <span className="hidden xl:inline-block font-courier text-[9.5px] uppercase tracking-[0.22em] text-zinc-500 font-bold whitespace-nowrap">
+              <span className="hidden 2xl:inline-block h-3.5 w-[1px] bg-black/20" />
+              <span className="hidden 2xl:inline-block font-courier text-[9.5px] uppercase tracking-[0.22em] text-zinc-500 font-bold whitespace-nowrap">
                 Executive Advisory
               </span>
             </Link>
           </div>
 
           {/* DESKTOP NAVIGATION LINKS (Center - Solid, Architectural, Sharp) */}
-          <nav className="hidden lg:flex items-center gap-3.5 xl:gap-6 2xl:gap-8 font-helvetica text-[11px] xl:text-[12px] 2xl:text-[13px] font-bold tracking-[0.06em] xl:tracking-[0.11em] 2xl:tracking-[0.14em] uppercase text-[#111]/75 shrink-0">
+          <nav className="hidden lg:flex items-center gap-3.5 xl:gap-6 2xl:gap-6 font-helvetica text-[11px] xl:text-[12px] 2xl:text-[13px] font-bold tracking-[0.06em] xl:tracking-[0.11em] 2xl:tracking-[0.1em] uppercase text-[#111]/75 shrink-0">
             {/* About */}
             <Link
               href="/about"
@@ -284,6 +231,7 @@ export default function Navbar() {
 
               {/* Minimal Clean Dropdown */}
               <div
+                inert={!isDropdownOpen}
                 className={`absolute top-full left-0 lg:left-1/2 lg:-translate-x-1/2 pt-2.5 w-[330px] sm:w-[360px] max-w-[calc(100vw-32px)] transition-all duration-200 origin-top z-50 ${
                   isDropdownOpen
                     ? "opacity-100 scale-100 pointer-events-auto translate-y-0"
@@ -408,7 +356,9 @@ export default function Navbar() {
 
       {/* MOBILE DRAWER MENU - Solid Architectural Design */}
       <div
-        className={`fixed inset-0 bg-[#FAF8F5] z-[100] flex flex-col justify-between transition-all duration-300 ease-out lg:hidden ${
+        inert={!isOpen}
+        data-lenis-prevent
+        className={`fixed inset-0 bg-[#FAF8F5] z-[120] flex flex-col justify-between transition-all duration-300 ease-out lg:hidden ${
           isOpen
             ? "opacity-100 translate-y-0 pointer-events-auto"
             : "opacity-0 -translate-y-full pointer-events-none"

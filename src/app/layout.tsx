@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
+import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ScrollRestoration from "@/components/layout/ScrollRestoration";
 
@@ -46,6 +47,7 @@ export default function RootLayout({
       <body className={`${poppins.className} ${poppins.variable} ${heroDisplay.variable} antialiased min-h-screen flex flex-col`}>
         <ScrollRestoration />
         <SmoothScrollProvider>
+          <Navbar />
           <div className="flex-1">{children}</div>
           <Footer />
         </SmoothScrollProvider>

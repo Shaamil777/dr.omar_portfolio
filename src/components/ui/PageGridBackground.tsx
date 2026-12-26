@@ -45,8 +45,8 @@ export default function PageGridBackground({ children, hideOnMobile = false }: {
         style={{
           opacity: mousePos.x > 0 ? 1 : 0,
           backgroundImage: `
-            linear-gradient(to right, rgba(205,29,29,0.6) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(205,29,29,0.6) 1px, transparent 1px)
+            linear-gradient(to right, rgba(205,29,29,0.2) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(205,29,29,0.2) 1px, transparent 1px)
           `,
           backgroundSize: "80px 80px",
           backgroundPosition: "0 0",
