@@ -9,7 +9,7 @@ export default function NewBlogPage() {
           Write New Article
         </h1>
         <p className="text-xs text-zinc-400 mt-1">
-          Draft a leadership perspective or security analysis for Dr. Omar&apos;s audience.
+          Draft a leadership perspective or security analysis for Dr. Abdussalam Omar&apos;s audience.
         </p>
       </div>
 

@@ -55,7 +55,7 @@ export default function AdminLoginPage() {
             Ω
           </div>
           <h1 className="text-2xl font-bold text-white tracking-tight">
-            DR. OMAR ADMIN CMS
+            DR. ABDUSSALAM OMAR ADMIN CMS
           </h1>
           <p className="text-sm text-zinc-400 mt-1">
             Executive Portal for Programmes & Blog Management

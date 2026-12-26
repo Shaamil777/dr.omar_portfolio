@@ -168,6 +168,9 @@ export default function ProgrammeGallery({ company }: { company: CompanyData }) 
                       src={img.url} 
                       alt={img.alt || `Gallery Image ${index + 1}`} 
                       fill 
+                      style={isWide && img.url === "/images/about/brandmount.webp"
+                        ? { objectPosition: "center 27%" }
+                        : undefined}
                       className="object-cover lg:group-hover:scale-105 transition-transform duration-[1.5s] ease-out"
                     />
                     

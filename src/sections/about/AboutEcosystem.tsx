@@ -30,7 +30,7 @@ export default function AboutEcosystem() {
       ),
       desc: (
         <div className="space-y-4">
-          <p>Human Excellence Academy is the flagship institution founded by Dr. Omar to help individuals unlock their highest potential through holistic human development.</p>
+          <p>Human Excellence Academy is the flagship institution founded by Dr. Abdussalam Omar to help individuals unlock their highest potential through holistic human development.</p>
           <p>The academy integrates psychology, emotional intelligence, leadership, coaching, neuroscience, spirituality, and experiential learning to create deep and sustainable transformation. Its programs are designed to help people heal emotionally, strengthen relationships, discover purpose, build confidence, and develop the mindset required for lifelong success.</p>
         </div>
       )

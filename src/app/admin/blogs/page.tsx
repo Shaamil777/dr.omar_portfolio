@@ -172,7 +172,7 @@ export default function AdminBlogsPage() {
           <BookOpen className="w-12 h-12 text-zinc-600 mx-auto" />
           <h3 className="text-base font-bold text-white">No Articles Found</h3>
           <p className="text-xs text-zinc-400 max-w-sm mx-auto">
-            Write your first thought leadership article to feature in Dr. Omar&apos;s blog.
+            Write your first thought leadership article to feature in Dr. Abdussalam Omar&apos;s blog.
           </p>
           <Link
             href="/admin/blogs/new"

@@ -68,7 +68,7 @@ export default function BlogsHero() {
               Thoughts.
             </h1>
             <p className="hero-text perspective-1000 origin-bottom font-helvetica text-sm md:text-base lg:text-[15px] xl:text-base 2xl:text-lg text-[#111]/70 font-medium tracking-wide max-w-sm lg:mt-2 2xl:mt-4">
-              Deep dives into leadership, enterprise protection, and purpose-driven organizations by Dr. Omar.
+              Deep dives into leadership, enterprise protection, and purpose-driven organizations by Dr. Abdussalam Omar.
             </p>
           </div>
         </div>

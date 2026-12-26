@@ -54,7 +54,7 @@ export default function AdminDashboardPage() {
             <Sparkles className="w-3.5 h-3.5" /> Full Stack Dynamic CMS
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
-            Welcome to Dr. Omar&apos;s Content Management System
+            Welcome to Dr. Abdussalam Omar&apos;s Content Management System
           </h1>
           <p className="text-sm text-zinc-400 mt-3 leading-relaxed">
             Create, update, and manage executive programmes, mentorship retreats, and thought leadership articles in real-time. All changes sync dynamically with the live site.

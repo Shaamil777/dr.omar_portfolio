@@ -17,7 +17,7 @@ export default function ProgrammeStory({ company }: { company: CompanyData }) {
   const defaultChapters: StoryChapter[] = [
     {
       title: "",
-      description: `The inception of ${company.name} was inspired by a singular realization: rapid business expansion should never come at the expense of personal values, family harmony, or spiritual peace. Witnessing high-performing founders trapped in constant operational fatigue, Dr. Omar architected a foundational methodology uniting corporate excellence with personal mastery.`,
+      description: `The inception of ${company.name} was inspired by a singular realization: rapid business expansion should never come at the expense of personal values, family harmony, or spiritual peace. Witnessing high-performing founders trapped in constant operational fatigue, Dr. Abdussalam Omar architected a foundational methodology uniting corporate excellence with personal mastery.`,
       quote: "A true leader does not merely construct profitable businesses; they build enduring institutions anchored in integrity and purpose.",
       image: "/images/about/brandmount.webp",
     },
@@ -157,6 +157,8 @@ export default function ProgrammeStory({ company }: { company: CompanyData }) {
         <div className="flex flex-col gap-24 md:gap-36 lg:gap-24 xl:gap-28 2xl:gap-40 relative">
           
           {chapters.map((chapter, idx) => {
+            const useBccPhoto = company.slug === "bcc" && idx === 0 &&
+              chapter.image === "/images/about/brandmount.webp";
             const isEven = idx % 2 === 0;
 
             return (
@@ -203,8 +205,8 @@ export default function ProgrammeStory({ company }: { company: CompanyData }) {
                       <div className="p-2 sm:p-3 bg-white rounded-sm border border-black/10 shadow-[0_20px_50px_rgba(0,0,0,0.06)] transition-all duration-700 group-hover:shadow-[0_25px_60px_rgba(0,0,0,0.12)] group-hover:border-black/20">
                         <div className="relative overflow-hidden aspect-[4/3] md:aspect-[16/11] bg-zinc-100 rounded-sm">
                           <Image
-                            src={chapter.image}
-                            alt="Story imagery"
+                            src={useBccPhoto ? "/images/programmes/bcc-omar-stage.webp" : chapter.image}
+                            alt={useBccPhoto ? "Dr. Abdussalam Omar speaking at Business Coaching Club" : "Story imagery"}
                             fill
                             style={{
                               objectPosition:

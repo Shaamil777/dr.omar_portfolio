@@ -36,7 +36,7 @@ export default function Hero() {
 
   return (
     <section
-      aria-label="Dr. Omar at a leadership event"
+      aria-label="Dr. Abdussalam Omar at a leadership event"
       className="relative w-full bg-black"
       style={{ height: "200dvh", marginBottom: "-100dvh" }}
     >

@@ -192,7 +192,7 @@ export default function Footer() {
                 <span className="text-[#111] uppercase" style={marqueeTextStyle}>TRANSFORM</span>
                 <span style={stickerFilled} className="uppercase">DEEP IMMERSION</span>
                 <span className="text-[#111] uppercase" style={marqueeTextStyle}>ELEVATE</span>
-                <div className="text-[#111] uppercase" style={smallTextStyle}>DR. OMAR®<br />GLOBAL LEADERSHIP<br />COACH.</div>
+                <div className="text-[#111] uppercase" style={smallTextStyle}>DR. ABDUSSALAM OMAR®<br />GLOBAL LEADERSHIP<br />COACH.</div>
                 <span style={stickerOutlined} className="uppercase">EMPOWER</span>
                 <span className="text-[#111] uppercase" style={marqueeTextStyle}>LEAD</span>
                 <span className="text-[#111] uppercase" style={marqueeTextStyle}>INSPIRE</span>
@@ -218,7 +218,7 @@ export default function Footer() {
                 <span className="text-[#111] uppercase" style={marqueeTextStyle}>INSPIRE</span>
                 <span className="text-[#111] uppercase" style={marqueeTextStyle}>LEAD</span>
                 <span style={stickerFilled} className="uppercase">EMPOWER</span>
-                <div className="text-[#111] uppercase" style={smallTextStyle}>DR. OMAR®<br />GLOBAL LEADERSHIP<br />COACH.</div>
+                <div className="text-[#111] uppercase" style={smallTextStyle}>DR. ABDUSSALAM OMAR®<br />GLOBAL LEADERSHIP<br />COACH.</div>
                 <span className="text-[#111] uppercase" style={marqueeTextStyle}>ELEVATE</span>
                 <span style={stickerOutlined} className="uppercase">DEEP IMMERSION</span>
                 <span className="text-[#111] uppercase" style={marqueeTextStyle}>TRANSFORM</span>
@@ -236,7 +236,7 @@ export default function Footer() {
           
           {/* Brand & Newsletter */}
           <div className="flex flex-col gap-6 lg:gap-4 2xl:gap-6 lg:col-span-4 pr-0 lg:pr-10">
-            <h3 className="font-helvetica font-black text-4xl md:text-5xl lg:text-4xl 2xl:text-5xl uppercase tracking-tighter text-white">DR. OMAR<span className="text-[#CD1D1D]">.</span></h3>
+            <h3 className="font-helvetica font-black text-[clamp(22px,7vw,38px)] md:text-[27px] lg:text-[clamp(19px,1.85vw,30px)] leading-tight text-balance uppercase tracking-tighter text-white">DR. ABDUSSALAM OMAR<span className="text-[#CD1D1D]">.</span></h3>
             <p className="font-helvetica text-zinc-400 text-sm md:text-base lg:text-sm 2xl:text-base leading-relaxed">
               Global Leadership Coach, NLP Expert, and Life Transformation Specialist. Empowering individuals and organizations to achieve their highest potential through deep immersion.
             </p>
@@ -245,7 +245,7 @@ export default function Footer() {
           {/* Quick Links */}
           <div className="flex flex-col gap-4 lg:col-span-2 lg:col-start-6">
             <h4 className="font-helvetica font-bold text-xs md:text-sm uppercase tracking-widest text-white mb-2">Company</h4>
-            <a href="/about" className="font-helvetica font-medium text-zinc-400 lg:hover:text-white transition-colors text-sm md:text-base w-fit">About Dr. Omar</a>
+            <a href="/about" className="font-helvetica font-medium text-zinc-400 lg:hover:text-white transition-colors text-sm md:text-base w-fit">About Dr. Abdussalam Omar</a>
             <a href="/#entrepreneur" className="font-helvetica font-medium text-zinc-400 lg:hover:text-white transition-colors text-sm md:text-base w-fit">The Entrepreneur</a>
             <a href="/#achievements" className="font-helvetica font-medium text-zinc-400 lg:hover:text-white transition-colors text-sm md:text-base w-fit">Achievements</a>
             <a href="/#blogs" className="font-helvetica font-medium text-zinc-400 lg:hover:text-white transition-colors text-sm md:text-base w-fit">Insights & Blog</a>

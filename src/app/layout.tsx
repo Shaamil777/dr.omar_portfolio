@@ -33,7 +33,7 @@ import SmoothScrollProvider from "@/components/layout/SmoothScrollProvider";
 import CustomCursor from "@/components/ui/CustomCursor";
 
 export const metadata: Metadata = {
-  title: "Dr. Omar Portfolio",
+  title: "Dr. Abdussalam Omar Portfolio",
   description: "Elevating businesses with premium solutions and unparalleled expertise.",
 };
 

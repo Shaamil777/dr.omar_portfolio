@@ -80,7 +80,7 @@ export default function AboutStats() {
             Scale <span>by the</span> Numbers
           </h2>
           <p className="font-helvetica text-white/60 text-base md:text-lg lg:text-sm xl:text-base 2xl:text-lg max-w-2xl mt-4">
-            Every coaching engagement reflects Dr. Omar&apos;s belief that sustainable success begins with transforming people before transforming businesses.
+            Every coaching engagement reflects Dr. Abdussalam Omar&apos;s belief that sustainable success begins with transforming people before transforming businesses.
           </p>
         </div>
 

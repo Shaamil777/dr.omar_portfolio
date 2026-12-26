@@ -69,7 +69,7 @@ export default function AboutAuthority() {
               
               <div className="pl-5 border-l-[3px] border-[#CD1D1D] mb-16 lg:mb-10 xl:mb-12 2xl:mb-16 max-w-2xl">
                 <p className="font-helvetica text-lg md:text-[22px] lg:text-[clamp(15px,1.15vw,19px)] 2xl:text-[22px] text-[#0a0a0a]/80 leading-relaxed font-medium">
-                  Dr. Omar's multidisciplinary background enables him to integrate medical science, psychology, coaching, leadership, branding, entrepreneurship, and holistic development into one comprehensive transformation methodology.
+                  Dr. Abdussalam Omar's multidisciplinary background enables him to integrate medical science, psychology, coaching, leadership, branding, entrepreneurship, and holistic development into one comprehensive transformation methodology.
                 </p>
               </div>
 

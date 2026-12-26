@@ -51,8 +51,8 @@ export default function About() {
   return (
     <section id="about" ref={containerRef} className="bg-[#FAF8F5] text-zinc-950 py-16 md:py-32 lg:py-20 xl:py-24 2xl:py-32 px-6 md:px-12 lg:px-14 xl:px-16 2xl:px-24 min-h-screen flex flex-col justify-center overflow-hidden">
       <div className="max-w-[100rem] mx-auto w-full">
-        <h2 className="text-sm md:text-base lg:text-xs xl:text-sm 2xl:text-base font-bold tracking-[0.3em] text-zinc-400 mb-16 lg:mb-8 xl:mb-10 2xl:mb-16 uppercase">
-          About Dr. Omar
+        <h2 className="text-xs md:text-base lg:text-xs xl:text-sm 2xl:text-base font-bold tracking-[0.2em] md:tracking-[0.3em] text-zinc-400 mb-16 lg:mb-8 xl:mb-10 2xl:mb-16 uppercase">
+          About Dr. Abdussalam Omar
         </h2>
 
         <div className="mb-8 md:mb-16 lg:mb-10 xl:mb-12 2xl:mb-16 border-b border-black/10 pb-8 lg:pb-6 xl:pb-7 2xl:pb-8">
@@ -114,7 +114,7 @@ export default function About() {
               >
                 <img 
                   src="/images/home/sign.png" 
-                  alt="Dr. Omar Signature" 
+                  alt="Dr. Abdussalam Omar Signature"
                   className="h-12 sm:h-14 md:h-16 lg:h-20 w-auto object-contain opacity-80 mix-blend-darken" 
                 />
               </motion.div>
@@ -153,7 +153,7 @@ export default function About() {
             >
               <img 
                 src="/images/home/dr_line2.png" 
-                alt="Dr. Omar" 
+                alt="Dr. Abdussalam Omar"
                 className="w-full h-auto object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.3)] contrast-[1.1] saturate-[1.1] [mask-image:linear-gradient(to_bottom,black_90%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)]" 
               />
             </motion.div>

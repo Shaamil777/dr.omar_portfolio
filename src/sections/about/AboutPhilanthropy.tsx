@@ -64,7 +64,7 @@ export default function AboutPhilanthropy() {
             
             <div className="pl-5 border-l-[3px] border-[#CD1D1D] mb-12 lg:mb-8 2xl:mb-12 max-w-2xl">
               <p className="font-helvetica text-lg md:text-[22px] lg:text-[17px] xl:text-[18px] 2xl:text-[22px] text-white/90 leading-relaxed font-medium">
-                The ultimate drive of a leader is not just profit, but humanity. Dr. Omar’s commitment to societal impact is most evident in his role as Chairman of the Ruqayya Foundation.
+                The ultimate drive of a leader is not just profit, but humanity. Dr. Abdussalam Omar’s commitment to societal impact is most evident in his role as Chairman of the Ruqayya Foundation.
               </p>
             </div>
             

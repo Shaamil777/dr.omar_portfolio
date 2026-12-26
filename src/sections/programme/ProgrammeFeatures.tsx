@@ -1,12 +1,74 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Volume2, VolumeX } from "lucide-react";
 import Image from "next/image";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import type { CompanyData } from "@/constants/companies";
 
 gsap.registerPlugin(ScrollTrigger);
+
+function BccHighlight() {
+  const player = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(true);
+
+  useEffect(() => {
+    const video = player.current;
+    if (!video) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio >= 0.25) {
+        // Native controls remain available if the browser blocks autoplay.
+        void video.play().catch(() => {});
+      } else {
+        video.pause();
+        video.muted = true;
+      }
+    }, { threshold: 0.25, rootMargin: "-68px 0px 0px" });
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  function toggleSound() {
+    const video = player.current;
+    if (!video) return;
+    if (!muted) {
+      video.muted = true;
+    } else {
+      if (video.volume === 0) video.volume = 1;
+      video.muted = false;
+      if (video.paused) void video.play().catch(() => {});
+    }
+  }
+
+  return (
+    <div className="relative w-full aspect-video overflow-hidden rounded-sm bg-black shadow-xl">
+      <video
+        ref={player}
+        muted={muted}
+        loop
+        controls
+        playsInline
+        preload="metadata"
+        onVolumeChange={({ currentTarget }) => setMuted(currentTarget.muted || currentTarget.volume === 0)}
+        poster="/images/programmes/bcc-highlight.webp"
+        aria-label="Business Coaching Club highlights, 15 November 2026"
+        className="block w-full h-full"
+      >
+        <source src="/videos/bcc-highlight-2026-11-15.webm" type="video/webm" />
+        <a href="/videos/bcc-highlight-2026-11-15.webm">Download BCC highlights</a>
+      </video>
+      <button
+        type="button"
+        aria-label={muted ? "Unmute BCC highlights" : "Mute BCC highlights"}
+        onClick={toggleSound}
+        className="absolute top-3 right-3 grid size-11 place-items-center rounded-full border border-white/50 bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-white"
+      >
+        {muted ? <VolumeX size={19} aria-hidden /> : <Volume2 size={19} aria-hidden />}
+      </button>
+    </div>
+  );
+}
 
 export default function ProgrammeFeatures({ company }: { company: CompanyData }) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -87,23 +149,26 @@ export default function ProgrammeFeatures({ company }: { company: CompanyData })
               {company.ecosystemTitle || "The Ecosystem"}
             </h2>
             
-            {/* Media Player - High End Minimal */}
-            <div className="w-full aspect-[4/3] md:aspect-[16/10] bg-zinc-200 relative group cursor-pointer overflow-hidden rounded-sm shadow-xl">
-              <Image 
-                src={company.ecosystemMediaImage || "/images/generated/scene-6.jpg"} 
-                alt={company.ecosystemTitle || "Media Player"} 
-                fill 
-                className="object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-[1.5s] ease-out"
-              />
-              <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-700" />
-              
-              {/* Play Button */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-20 h-20 md:w-24 md:h-24 rounded-full border border-white/60 flex items-center justify-center backdrop-blur-md text-white group-hover:bg-[#CD1D1D] group-hover:border-[#CD1D1D] group-hover:scale-110 transition-all duration-500 shadow-xl">
-                  <svg className="w-8 h-8 md:w-10 md:h-10 ml-2" fill="currentColor" viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg>
+            {company.slug === "bcc" ? (
+              <BccHighlight />
+            ) : (
+              <div className="w-full aspect-[4/3] md:aspect-[16/10] bg-zinc-200 relative group cursor-pointer overflow-hidden rounded-sm shadow-xl">
+                <Image
+                  src={company.ecosystemMediaImage || "/images/generated/scene-6.jpg"}
+                  alt={company.ecosystemTitle || "Media Player"}
+                  fill
+                  className="object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-[1.5s] ease-out"
+                />
+                <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-700" />
+
+                {/* Play Button */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-20 h-20 md:w-24 md:h-24 rounded-full border border-white/60 flex items-center justify-center backdrop-blur-md text-white group-hover:bg-[#CD1D1D] group-hover:border-[#CD1D1D] group-hover:scale-110 transition-all duration-500 shadow-xl">
+                    <svg className="w-8 h-8 md:w-10 md:h-10 ml-2" fill="currentColor" viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg>
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
           </div>
 
           {/* Right Column: Editorial Typography List */}

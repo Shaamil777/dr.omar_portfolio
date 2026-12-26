@@ -8,7 +8,7 @@ export default function JourneyPage() {
       </h1>
       <div className="w-24 h-1.5 bg-[#CD1D1D] mb-8"></div>
       <p className="text-xl md:text-2xl font-helvetica font-bold text-zinc-500 mb-12 max-w-2xl">
-        This section is currently under progress. Please check back soon for updates on Dr. Omar's journey.
+        This section is currently under progress. Please check back soon for updates on Dr. Abdussalam Omar's journey.
       </p>
       <Link 
         href="/"

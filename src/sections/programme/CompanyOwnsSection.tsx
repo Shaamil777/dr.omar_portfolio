@@ -19,8 +19,8 @@ export default function CompanyOwnsSection({ company }: { company?: CompanyData 
       ? company.ownedCompanies
       : DEFAULT_OWNED_COMPANIES;
 
-  const tagline = company?.ownedCompaniesTagline || "Dr. Omar's Ecosystem";
-  const heading = company?.ownedCompaniesHeading || "Companies Dr. Omar Owns and Leads";
+  const tagline = company?.ownedCompaniesTagline || "Dr. Abdussalam Omar's Ecosystem";
+  const heading = company?.ownedCompaniesHeading || "Companies Dr. Abdussalam Omar Owns and Leads";
 
   // We duplicate the array multiple times to ensure a seamless infinite loop across wide screens
   const marqueeItems = [...ownedCompanies, ...ownedCompanies, ...ownedCompanies];

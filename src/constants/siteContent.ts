@@ -96,7 +96,7 @@ export const DEFAULT_HOME_TESTIMONIALS: HomeTestimonial[] = [
   {
     id: 1,
     quote:
-      "Dr. Omar's coaching changed the way I lead my business and my life. His insights helped me scale with clarity and confidence.",
+      "Dr. Abdussalam Omar's coaching changed the way I lead my business and my life. His insights helped me scale with clarity and confidence.",
     name: "FAISAL K.",
     position: "Founder, Techvista Solutions",
     image: "/images/generated/portrait-1.jpg",
@@ -120,7 +120,7 @@ export const DEFAULT_HOME_TESTIMONIALS: HomeTestimonial[] = [
   {
     id: 4,
     quote:
-      "Dr. Omar has a rare ability to unlock potential in people. His guidance was the turning point in my entrepreneurial journey.",
+      "Dr. Abdussalam Omar has a rare ability to unlock potential in people. His guidance was the turning point in my entrepreneurial journey.",
     name: "NIDHA A.",
     position: "Founder, StyleRoute",
     image: "/images/generated/portrait-4.jpg",

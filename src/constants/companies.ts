@@ -98,7 +98,7 @@ export const allCatalogCompanies: CompanyData[] = [
     mission: "To provide an immersive, year-long mentorship platform that integrates business systems, leadership intelligence, and personal mastery enabling entrepreneurs to scale sustainably with integrity and impact.",
     vision: "To build a global community of ethical and visionary entrepreneurs who create businesses that serve humanity, sustain growth across generations, and embody the principles of purpose, peace, and prosperity.",
     missionVisionImages: [
-      "/images/generated/scene-1.jpg",
+      "/images/programmes/bcc-mission-audience.webp",
       "/images/generated/scene-3.jpg"
     ],
     pillarsTagline: "THE CORE FRAMEWORK",
@@ -144,8 +144,8 @@ export const allCatalogCompanies: CompanyData[] = [
       { icon: "zap", title: "Rapid Execution", description: "Implement proven frameworks to accelerate growth and bypass years of trial and error.", image: "/images/blogs/blog-3.jpg" },
       { icon: "globe", title: "International Retreats", description: "Exclusive invites to closed-door networking events in premium global locations.", image: "/images/generated/scene-5.jpg" }
     ],
-    ownedCompaniesTagline: "Dr. Omar's Ecosystem",
-    ownedCompaniesHeading: "Companies Dr. Omar Owns and Leads",
+    ownedCompaniesTagline: "Dr. Abdussalam Omar's Ecosystem",
+    ownedCompaniesHeading: "Companies Dr. Abdussalam Omar Owns and Leads",
     ownedCompanies: [
       { name: "BCC (Business Coaching Club)", logo: "/logos/BCC/bcc.png" },
       { name: "Business Immersion", logo: "/logos/BI/bi_light.png" },
@@ -237,10 +237,10 @@ export const allCatalogCompanies: CompanyData[] = [
           chapter: "01",
           tag: "THE GENESIS",
           title: "The Spark That Redefined Entrepreneurship",
-          description: "Business Coaching Club was born from a pivotal realization: rapid enterprise expansion should never come at the expense of personal values, family harmony, or spiritual peace. Witnessing high-performing founders trapped in constant operational fatigue and burnout, Dr. Omar architected a foundational methodology uniting corporate excellence with personal mastery.",
+          description: "Business Coaching Club was born from a pivotal realization: rapid enterprise expansion should never come at the expense of personal values, family harmony, or spiritual peace. Witnessing high-performing founders trapped in constant operational fatigue and burnout, Dr. Abdussalam Omar architected a foundational methodology uniting corporate excellence with personal mastery.",
           quote: "A true leader does not merely construct profitable businesses; they build enduring institutions anchored in integrity and purpose.",
           image: "/images/about/brandmount.webp",
-          caption: "DR. OMAR DELIVERING THE INAUGURAL ADDRESS"
+          caption: "DR. ABDUSSALAM OMAR DELIVERING THE INAUGURAL ADDRESS"
         },
         {
           chapter: "02",
@@ -358,7 +358,7 @@ export const allCatalogCompanies: CompanyData[] = [
     description: "The most sought-after, innovative, and ethical coaching, counselling, and leadership development academy in the Middle East and India since 2010.",
     aboutImage: "/images/about/hea.webp",
     aboutParagraphs: [
-      "Founded in 2010 and expanded across Asia and the Middle East, Dr. Omar's Human Excellence Academy (HEA) is an institutional benchmark for executive coaching and human development.",
+      "Founded in 2010 and expanded across Asia and the Middle East, Dr. Abdussalam Omar's Human Excellence Academy (HEA) is an institutional benchmark for executive coaching and human development.",
       "HEA provides rigorous certifications, corporate leadership programs, and professional counselling designed to instill ethical wisdom and psychological mastery in leaders."
     ],
     missionVisionHeading: ["Empowering human potential", "Leading with ethical conviction", "Inspiring generational change"],

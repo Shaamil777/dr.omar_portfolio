@@ -163,8 +163,8 @@ export default function ProgramForm({ initialData, isEdit = false }: ProgramForm
             "/images/generated/scene-3.jpg",
         },
       ],
-      ownedCompaniesTagline: "Dr. Omar's Ecosystem",
-      ownedCompaniesHeading: "Companies Dr. Omar Owns and Leads",
+      ownedCompaniesTagline: "Dr. Abdussalam Omar's Ecosystem",
+      ownedCompaniesHeading: "Companies Dr. Abdussalam Omar Owns and Leads",
       ownedCompanies: DEFAULT_OWNED_COMPANIES,
       story: {
         tagline: "OUR STORY // THE JOURNEY",
@@ -181,7 +181,7 @@ export default function ProgramForm({ initialData, isEdit = false }: ProgramForm
             quote:
               "A true leader does not merely construct profitable businesses; they build enduring institutions anchored in integrity and purpose.",
             image: "/images/about/brandmount.webp",
-            caption: "DR. OMAR DELIVERING THE INAUGURAL ADDRESS",
+            caption: "DR. ABDUSSALAM OMAR DELIVERING THE INAUGURAL ADDRESS",
           },
         ],
       },
@@ -389,7 +389,7 @@ export default function ProgramForm({ initialData, isEdit = false }: ProgramForm
     { id: "about", label: "2. About & Vision" },
     { id: "pillars", label: "3. Framework Pillars" },
     { id: "ecosystem", label: "4. The Ecosystem" },
-    { id: "owned", label: "5. Dr. Omar's Companies" },
+    { id: "owned", label: "5. Dr. Abdussalam Omar's Companies" },
     { id: "story", label: "6. Journey & Story" },
     { id: "gallery", label: "7. Gallery & Media" },
     { id: "testimonials", label: "8. Alumni & Reviews" },
@@ -1429,15 +1429,15 @@ export default function ProgramForm({ initialData, isEdit = false }: ProgramForm
       )}
 
       {/* ============================================================== */}
-      {/* TAB 5: DR. OMAR'S COMPANIES */}
+      {/* TAB 5: DR. ABDUSSALAM OMAR'S COMPANIES */}
       {/* ============================================================== */}
       {activeTab === "owned" && (
         <div className="bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-6 sm:p-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800 pb-4">
             <div>
-              <h3 className="text-lg font-bold text-white">Companies Dr. Omar Owns and Leads</h3>
+              <h3 className="text-lg font-bold text-white">Companies Dr. Abdussalam Omar Owns and Leads</h3>
               <p className="text-xs text-zinc-400">
-                Infinite marquee showing the companies and ventures owned by Dr. Omar.
+                Infinite marquee showing the companies and ventures owned by Dr. Abdussalam Omar.
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -1484,7 +1484,7 @@ export default function ProgramForm({ initialData, isEdit = false }: ProgramForm
                 value={formData.ownedCompaniesTagline || ""}
                 maxLength={30}
                 onChange={(e) => setFormData({ ...formData, ownedCompaniesTagline: e.target.value })}
-                placeholder="Dr. Omar's Ecosystem"
+                placeholder="Dr. Abdussalam Omar's Ecosystem"
                 className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white"
               />
             </div>
@@ -1500,7 +1500,7 @@ export default function ProgramForm({ initialData, isEdit = false }: ProgramForm
                 value={formData.ownedCompaniesHeading || ""}
                 maxLength={45}
                 onChange={(e) => setFormData({ ...formData, ownedCompaniesHeading: e.target.value })}
-                placeholder="Companies Dr. Omar Owns and Leads"
+                placeholder="Companies Dr. Abdussalam Omar Owns and Leads"
                 className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white"
               />
             </div>
@@ -1882,7 +1882,7 @@ export default function ProgramForm({ initialData, isEdit = false }: ProgramForm
                           story: { ...formData.story!, chapters },
                         });
                       }}
-                      placeholder="e.g. DR. OMAR DELIVERING THE INAUGURAL ADDRESS"
+                      placeholder="e.g. DR. ABDUSSALAM OMAR DELIVERING THE INAUGURAL ADDRESS"
                       className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-xs text-zinc-300 font-mono uppercase"
                     />
                   </div>

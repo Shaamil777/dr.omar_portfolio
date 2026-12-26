@@ -107,7 +107,7 @@ const heroData: Record<string, {
     tagline: "BCC PROGRAMME",
     shortDescription: "An annual mentorship and business networking ecosystem for entrepreneurs building sustainable brands and scalable legacy.",
     image: "/images/programmes/hero.webp",
-    chips: ["48 WEEKS", "DR. OMAR", "GLOBAL"],
+    chips: ["48 WEEKS", "DR. ABDUSSALAM OMAR", "GLOBAL"],
     logoDark: "/logos/BCC/BCC_dark.png",
     logoClassName: "h-8 sm:h-9 md:h-10 w-auto",
   },
@@ -220,7 +220,7 @@ export default function ProgrammeHero({ company }: { company: CompanyData }) {
         : preset?.chips ||
           (company.highlights && company.highlights.length > 0
             ? company.highlights.slice(0, 3).map((h) => h.stat)
-            : ["EXECUTIVE", "DR. OMAR", "GLOBAL"]),
+            : ["EXECUTIVE", "DR. ABDUSSALAM OMAR", "GLOBAL"]),
     logoDark: company.heroLogo || preset?.logoDark || "/logos/BCC/BCC_dark.png",
     logoClassName: preset?.logoClassName || "h-8 sm:h-9 md:h-10 w-auto",
   };

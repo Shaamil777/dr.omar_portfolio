@@ -182,11 +182,19 @@ export async function initDatabase(): Promise<void> {
 // SQL PROGRAM OPERATIONS
 // ============================================================================
 
+// Older CMS entries predate the full name used in the portfolio.
+function expandDisplayName(key: string, value: unknown) {
+  if (typeof value !== "string" || /^(slug|id|url|href|src|image|logo)$/i.test(key)) return value;
+  return value.replace(/\bDr\.? +Omar\b/gi, (name) =>
+    name === name.toUpperCase() ? "DR. ABDUSSALAM OMAR" : "Dr. Abdussalam Omar"
+  );
+}
+
 export async function getProgramsFromDB(): Promise<CompanyData[]> {
   await initDatabase();
   try {
     const res = await db.execute("SELECT data_json FROM programs ORDER BY created_at ASC");
-    return res.rows.map((row) => JSON.parse(String(row.data_json)) as CompanyData);
+    return res.rows.map((row) => JSON.parse(String(row.data_json), expandDisplayName) as CompanyData);
   } catch (err) {
     console.error("[SQL Database] getProgramsFromDB error:", err);
     return [];
@@ -203,7 +211,7 @@ export async function getProgramBySlugFromDB(slug: string): Promise<CompanyData 
     });
 
     if (res.rows.length === 0) return null;
-    return JSON.parse(String(res.rows[0].data_json)) as CompanyData;
+    return JSON.parse(String(res.rows[0].data_json), expandDisplayName) as CompanyData;
   } catch (err) {
     console.error("[SQL Database] getProgramBySlugFromDB error:", err);
     return null;
@@ -434,7 +442,7 @@ export async function getSiteContentFromDB<T = unknown>(key: string): Promise<T 
       args: [key],
     });
     if (res.rows.length === 0) return null;
-    return JSON.parse(String(res.rows[0].data_json)) as T;
+    return JSON.parse(String(res.rows[0].data_json), expandDisplayName) as T;
   } catch (err) {
     console.error("[SQL Database] getSiteContentFromDB error:", err);
     return null;

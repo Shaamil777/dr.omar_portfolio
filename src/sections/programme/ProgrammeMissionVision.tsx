@@ -67,6 +67,10 @@ export default function ProgrammeMissionVision({ company }: { company: CompanyDa
     "/images/generated/scene-1.jpg",
     "/images/generated/scene-3.jpg"
   ];
+  // Older CMS records still reference the original placeholder.
+  const primaryImage = company.slug === "bcc" && images[0] === "/images/generated/scene-1.jpg"
+    ? "/images/programmes/bcc-mission-audience.webp"
+    : images[0];
 
   return (
     <section
@@ -137,7 +141,7 @@ export default function ProgrammeMissionVision({ company }: { company: CompanyDa
                 className="flex-[3] w-full aspect-[4/3] relative overflow-hidden rounded-sm bg-zinc-100"
               >
                 <Image 
-                  src={images[0]} 
+                  src={primaryImage}
                   alt="Mission & Vision" 
                   fill 
                   className="object-cover grayscale opacity-90 lg:hover:grayscale-0 lg:hover:opacity-100 lg:hover:scale-105 transition-all duration-700 ease-out"

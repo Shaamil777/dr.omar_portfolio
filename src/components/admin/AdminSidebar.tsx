@@ -87,12 +87,12 @@ export default function AdminSidebar() {
         {/* Brand Header */}
         <div className="p-6 border-b border-zinc-800/80">
           <Link href="/admin" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#CD1D1D] to-rose-700 flex items-center justify-center text-white font-black text-xl shadow-lg shadow-red-950/40 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-[#CD1D1D] to-rose-700 flex items-center justify-center text-white font-black text-xl shadow-lg shadow-red-950/40 group-hover:scale-105 transition-transform">
               Ω
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="font-bold text-white tracking-tight text-base">DR. OMAR</span>
+                <span className="font-bold text-white tracking-tight text-sm leading-tight">DR. ABDUSSALAM OMAR</span>
                 <span className="text-[10px] uppercase font-bold tracking-widest px-1.5 py-0.5 rounded bg-[#CD1D1D]/20 text-[#ff6b6b] border border-[#CD1D1D]/30">CMS</span>
               </div>
               <p className="text-[11px] text-zinc-400 font-mono tracking-wider">FULLSTACK ADMIN</p>
