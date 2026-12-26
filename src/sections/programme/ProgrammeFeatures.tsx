@@ -70,6 +70,17 @@ function BccHighlight() {
   );
 }
 
+// Match only the original BCC stock photos in previously saved CMS entries.
+function featurePhoto(slug: string, title: string, image?: string) {
+  if (slug === "bcc") {
+    if (title === "Global Mastermind" && image === "/images/generated/scene-1.jpg")
+      return "/images/programmes/bcc-global-mastermind.webp";
+    if (title === "Strategic Mentorship" && image === "/images/generated/scene-3.jpg")
+      return "/images/programmes/bcc-strategic-mentorship.webp";
+  }
+  return image || "/images/generated/scene-3.jpg";
+}
+
 export default function ProgrammeFeatures({ company }: { company: CompanyData }) {
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -196,7 +207,7 @@ export default function ProgrammeFeatures({ company }: { company: CompanyData })
                   </p>
                   <div className="relative w-full aspect-[16/9] rounded-sm overflow-hidden opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-700 origin-left hidden md:block">
                      <Image 
-                       src={feature.image || "/images/generated/scene-3.jpg"} 
+                       src={featurePhoto(company.slug, feature.title, feature.image)}
                        alt={feature.title} 
                        fill 
                        className="object-cover grayscale opacity-80" 

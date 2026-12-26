@@ -67,10 +67,13 @@ export default function ProgrammeMissionVision({ company }: { company: CompanyDa
     "/images/generated/scene-1.jpg",
     "/images/generated/scene-3.jpg"
   ];
-  // Older CMS records still reference the original placeholder.
+  // Older CMS records still reference the original placeholders.
   const primaryImage = company.slug === "bcc" && images[0] === "/images/generated/scene-1.jpg"
     ? "/images/programmes/bcc-mission-audience.webp"
     : images[0];
+  const secondaryImage = company.slug === "bcc" && images[1] === "/images/generated/scene-3.jpg"
+    ? "/images/programmes/bcc-mission-speakers.webp"
+    : images[1] || primaryImage;
 
   return (
     <section
@@ -154,7 +157,10 @@ export default function ProgrammeMissionVision({ company }: { company: CompanyDa
                 className="flex-[2] w-full aspect-[3/4] relative overflow-hidden rounded-sm bg-zinc-100 mt-8 md:mt-16"
               >
                 <Image 
-                  src={images[1] || images[0]} 
+                  src={secondaryImage}
+                  style={secondaryImage === "/images/programmes/bcc-mission-speakers.webp"
+                    ? { objectPosition: "36% center" }
+                    : undefined}
                   alt="Professional Leadership" 
                   fill 
                   className="object-cover grayscale opacity-90 lg:hover:grayscale-0 lg:hover:opacity-100 lg:hover:scale-105 transition-all duration-700 ease-out"

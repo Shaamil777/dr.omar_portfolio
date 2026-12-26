@@ -85,6 +85,7 @@ function PixelScatterGrid({ image }: { image: string }) {
           alt=""
           fill
           className="object-cover object-top"
+          style={image === "/images/programmes/bcc-hero.webp" ? { objectPosition: "center 36%" } : undefined}
           priority
         />
       </div>
@@ -106,7 +107,7 @@ const heroData: Record<string, {
     fullName: ["Business", "Coaching", "Club"],
     tagline: "BCC PROGRAMME",
     shortDescription: "An annual mentorship and business networking ecosystem for entrepreneurs building sustainable brands and scalable legacy.",
-    image: "/images/programmes/hero.webp",
+    image: "/images/programmes/bcc-hero.webp",
     chips: ["48 WEEKS", "DR. ABDUSSALAM OMAR", "GLOBAL"],
     logoDark: "/logos/BCC/BCC_dark.png",
     logoClassName: "h-8 sm:h-9 md:h-10 w-auto",

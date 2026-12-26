@@ -39,7 +39,7 @@ export const DEFAULT_VENTURES: Venture[] = [
     name: "DEEP IMMERSION",
     description:
       "The flagship life transformation program integrating innovative coaching, holistic healing, and NLP techniques.",
-    image: "/images/generated/scene-2.jpg",
+    image: "/images/home/deep-immersion.webp",
     logo: "/logos/DI/di_light.png",
     color: "#52111B",
   },

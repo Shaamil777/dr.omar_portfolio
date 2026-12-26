@@ -30,7 +30,7 @@
     "vision": "To build a global community of ethical and visionary entrepreneurs who create businesses that serve humanity, sustain growth across generations, and embody the principles of purpose, peace, and prosperity.",
     "missionVisionImages": [
       "/images/programmes/bcc-mission-audience.webp",
-      "/images/generated/scene-3.jpg"
+      "/images/programmes/bcc-mission-speakers.webp"
     ],
     "pillarsTagline": "THE CORE FRAMEWORK",
     "pillarsSubtitle": "BCC Pillars",
@@ -72,13 +72,13 @@
         "icon": "users",
         "title": "Global Mastermind",
         "description": "Join an elite network of visionary founders and industry leaders from across the globe.",
-        "image": "/images/generated/scene-1.jpg"
+        "image": "/images/programmes/bcc-global-mastermind.webp"
       },
       {
         "icon": "target",
         "title": "Strategic Mentorship",
         "description": "1-on-1 guidance from veterans who have scaled multi-million dollar enterprises.",
-        "image": "/images/generated/scene-3.jpg"
+        "image": "/images/programmes/bcc-strategic-mentorship.webp"
       },
       {
         "icon": "trending-up",
