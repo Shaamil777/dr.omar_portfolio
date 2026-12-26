@@ -140,7 +140,7 @@ export const allCatalogCompanies: CompanyData[] = [
       { icon: "users", title: "Global Mastermind", description: "Join an elite network of visionary founders and industry leaders from across the globe.", image: "/images/programmes/bcc-global-mastermind.webp" },
       { icon: "target", title: "Strategic Mentorship", description: "1-on-1 guidance from veterans who have scaled multi-million dollar enterprises.", image: "/images/programmes/bcc-strategic-mentorship.webp" },
       { icon: "trending-up", title: "Valuation Restructuring", description: "Optimize your business model to attract high-tier investors and maximize exit multiples.", image: "/images/programmes/bcc-valuation-restructuring.webp" },
-      { icon: "shield", title: "Ethical Leadership", description: "Build a lasting legacy rooted in purpose, balance, and unwavering integrity.", image: "/images/generated/scene-4.jpg" },
+      { icon: "shield", title: "Ethical Leadership", description: "Build a lasting legacy rooted in purpose, balance, and unwavering integrity.", image: "/images/programmes/bcc-ethical-leadership.webp" },
       { icon: "zap", title: "Rapid Execution", description: "Implement proven frameworks to accelerate growth and bypass years of trial and error.", image: "/images/blogs/blog-3.jpg" },
       { icon: "globe", title: "International Retreats", description: "Exclusive invites to closed-door networking events in premium global locations.", image: "/images/generated/scene-5.jpg" }
     ],

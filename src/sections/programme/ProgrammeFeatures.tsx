@@ -79,6 +79,11 @@ function featurePhoto(slug: string, title: string, image?: string) {
       return "/images/programmes/bcc-strategic-mentorship.webp";
     if (title === "Valuation Restructuring" && image === "/images/generated/scene-4.jpg")
       return "/images/programmes/bcc-valuation-restructuring.webp";
+    if (
+      title === "Ethical Leadership" &&
+      (image === "/images/blogs/blog-1.jpg" || image === "/images/generated/scene-4.jpg")
+    )
+      return "/images/programmes/bcc-ethical-leadership.webp";
   }
   return image || "/images/generated/scene-3.jpg";
 }
