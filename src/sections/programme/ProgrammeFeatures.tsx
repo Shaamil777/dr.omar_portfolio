@@ -77,6 +77,8 @@ function featurePhoto(slug: string, title: string, image?: string) {
       return "/images/programmes/bcc-global-mastermind.webp";
     if (title === "Strategic Mentorship" && image === "/images/generated/scene-3.jpg")
       return "/images/programmes/bcc-strategic-mentorship.webp";
+    if (title === "Valuation Restructuring" && image === "/images/generated/scene-4.jpg")
+      return "/images/programmes/bcc-valuation-restructuring.webp";
   }
   return image || "/images/generated/scene-3.jpg";
 }
