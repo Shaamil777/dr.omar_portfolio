@@ -57,7 +57,7 @@ export const DEFAULT_VENTURES: Venture[] = [
     name: "BUSINESS IMMERSION",
     description:
       "A residential program exclusively designed for business owners and leaders, focusing on productivity and leadership.",
-    image: "/images/programmes/highlite1.webp",
+    image: "/images/home/business-immersion.webp",
     logo: "/logos/BI/bi_light.png",
     color: "#1B2E3C",
     imagePosition: "center 30%",

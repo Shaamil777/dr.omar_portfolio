@@ -8,6 +8,13 @@ import type { CompanyData, StoryChapter } from "@/constants/companies";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Keep older BCC entries in sync without replacing custom chapter uploads.
+const bccStoryPhotos: Record<number, [string, string]> = {
+  0: ["/images/about/brandmount.webp", "/images/programmes/bcc-omar-stage.webp"],
+  2: ["/images/about/SSK04519.webp", "/images/programmes/bcc-global-ecosystem.webp"],
+  3: ["/images/about/travel.webp", "/images/programmes/bcc-lasting-legacy.webp"],
+};
+
 export default function ProgrammeStory({ company }: { company: CompanyData }) {
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
@@ -157,8 +164,8 @@ export default function ProgrammeStory({ company }: { company: CompanyData }) {
         <div className="flex flex-col gap-24 md:gap-36 lg:gap-24 xl:gap-28 2xl:gap-40 relative">
           
           {chapters.map((chapter, idx) => {
-            const useBccPhoto = company.slug === "bcc" && idx === 0 &&
-              chapter.image === "/images/about/brandmount.webp";
+            const replacement = company.slug === "bcc" ? bccStoryPhotos[idx] : undefined;
+            const photo = replacement && chapter.image === replacement[0] ? replacement[1] : chapter.image;
             const isEven = idx % 2 === 0;
 
             return (
@@ -205,8 +212,8 @@ export default function ProgrammeStory({ company }: { company: CompanyData }) {
                       <div className="p-2 sm:p-3 bg-white rounded-sm border border-black/10 shadow-[0_20px_50px_rgba(0,0,0,0.06)] transition-all duration-700 group-hover:shadow-[0_25px_60px_rgba(0,0,0,0.12)] group-hover:border-black/20">
                         <div className="relative overflow-hidden aspect-[4/3] md:aspect-[16/11] bg-zinc-100 rounded-sm">
                           <Image
-                            src={useBccPhoto ? "/images/programmes/bcc-omar-stage.webp" : chapter.image}
-                            alt={useBccPhoto ? "Dr. Abdussalam Omar speaking at Business Coaching Club" : "Story imagery"}
+                            src={photo}
+                            alt={photo === "/images/programmes/bcc-omar-stage.webp" ? "Dr. Abdussalam Omar speaking at Business Coaching Club" : chapter.title || "Story imagery"}
                             fill
                             style={{
                               objectPosition:

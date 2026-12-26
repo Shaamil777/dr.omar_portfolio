@@ -257,7 +257,7 @@ export const allCatalogCompanies: CompanyData[] = [
           title: "A Mastermind of Over 8,000 Visionaries",
           description: "Today, BCC has grown into one of the most respected private business ecosystems in the region. Spanning more than 100 restructured enterprises, international executive retreats, and closed-door mastermind sessions, the collective strength of BCC members fosters cross-border partnerships and institutional funding.",
           quote: "You are the average of the room you inhabit. When that room is filled with ethical visionaries, the impossible becomes standard.",
-          image: "/images/about/SSK04519.webp",
+          image: "/images/programmes/bcc-global-ecosystem.webp",
           caption: "OVER 8,000 FOUNDERS EMPOWERED ACROSS ASIA & MIDDLE EAST"
         },
         {
@@ -266,7 +266,7 @@ export const allCatalogCompanies: CompanyData[] = [
           title: "Building Institutions That Outlast Generations",
           description: "The ultimate destination of the BCC journey is generational continuity. By aligning capital growth with humanitarian values and family leadership, graduates of the program create enduring family offices, philanthropic trusts, and enterprises built to thrive for decades to come.",
           quote: "Legacy is not what you leave behind for people; it is what you leave inside people.",
-          image: "/images/about/travel.webp",
+          image: "/images/programmes/bcc-lasting-legacy.webp",
           caption: "EXCELLENCE HONORED AT GLOBAL RETREAT"
         }
       ]
